@@ -5,6 +5,8 @@ All notable changes to the Teacher Operating System (TOS) ecosystem. Format foll
 
 ## [Unreleased]
 
+## [1.11.0] — 2026-11-28
+
 ### Added
 - **TOS on Google, documented** (`implementation/gemini/README.md`, replacing an empty placeholder):
   the Antigravity plugin and the Gem pack, with the Gemini CLI retirement noted. The ChatGPT guide

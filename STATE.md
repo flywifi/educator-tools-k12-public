@@ -1,8 +1,20 @@
-<!-- last_reviewed: 2026-08-16 | owner: repo-maintainer -->
+<!-- last_reviewed: 2026-11-28 | owner: repo-maintainer -->
 # STATE.md
 ## Teacher Operating System — Live Status & Recovery
 Update at every phase boundary and after each skill ships. Recovery package = the charters + Quality
 Gates 001–100 + `TOS_ECOSYSTEM_BUILD_OUTLINE.md` + this file.
+
+## 2026-11-28 — Cross-vendor readiness: ChatGPT/Codex, Antigravity and Gemini routes (v1.11.0)
+- **Shipped:** complete teacher packs (whole skill folders + shared code, never `*.local.*`); a
+  native Antigravity plugin; release zips and a `teacher-packs` branch behind the Codex marketplace
+  (`.agents/plugins/marketplace.json`); watcher findings open a tracking issue; per-vendor eval
+  evidence arms + `tools/eval_vendor_run.py`; `AGENTS.md`; the official Agent Skills validator in CI;
+  the macOS build on `macos-15` (GitHub retired `macos-14`).
+- **Tested:** full CI battery, bisect-walk, real pack build, `skills-ref` 62/62, OpenAI Agents SDK
+  and Gemini adapter against the real server; frozen-build green on all three OSes.
+- **Open:** live installs in ChatGPT desktop, Codex and Antigravity (no accounts yet); real GPT and
+  Gemini eval runs; Codex may list TOS twice (legacy `.claude-plugin` marketplace); the Linux build's
+  `ubuntu-22.04` runner is unsupported from 2027-04-17.
 
 ## 2026-10-04 — R8: local tools with nothing to install; the offline ladder (v1.10.0)
 - **Shipped on the branch:** compiled per-OS launcher (Level 0 = nothing installed); runtime
