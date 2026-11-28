@@ -1,0 +1,21 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "teacher-operating-system",
+  "displayName": "Teacher Operating System",
+  "version": "1.11.0",
+  "description": "62 governed K-12 teacher skills plus the tos-tools local server (verified Florida standards lookups; fabricated codes flagged). Drafts for teacher review — human_review_required on every artifact.",
+  "license": "MIT",
+  "repository": "https://github.com/flywifi/educator-tools-k12-public",
+  "keywords": [
+    "education",
+    "k-12",
+    "teaching",
+    "lesson-planning",
+    "standards"
+  ],
+  "suggestedPrompts": [
+    "Write a 3rd grade fractions lesson plan aligned to a verified Florida standard",
+    "Is MA.3.NSO.9.99 a real Florida standard? Check it with the TOS tools",
+    "Turn this lesson into a differentiated version for English learners"
+  ]
+}

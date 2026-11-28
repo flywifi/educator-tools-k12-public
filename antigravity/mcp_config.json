@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "tos-tools": {
+      "command": "python3",
+      "args": [
+        "${PLUGIN_ROOT}/tools/mcp_server.py"
+      ]
+    }
+  }
+}

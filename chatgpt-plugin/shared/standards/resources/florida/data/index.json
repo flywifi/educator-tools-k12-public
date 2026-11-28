@@ -1,0 +1,61 @@
+{
+  "state": "Florida",
+  "note": "Full enumerated FL standards extracted from the stored documents; every statement verified equal to CPALMS's official text (ledger/cpalms-run-manifest.json is the live coverage record; tools/audit_overlays.py re-proves it in CI). CPALMS remains the live authority: https://www.cpalms.org/search/Standard",
+  "subjects": {
+    "math": {
+      "file": "data/math.json",
+      "format": "docx",
+      "reader": "docintel",
+      "count": 1127,
+      "benchmarks": 635,
+      "access_points": 485,
+      "practices": 7
+    },
+    "ela": {
+      "file": "data/ela.json",
+      "format": "docx",
+      "reader": "docintel",
+      "count": 719,
+      "benchmarks": 329,
+      "access_points": 384,
+      "practices": 6
+    },
+    "science": {
+      "file": "data/science.json",
+      "format": "docx",
+      "reader": "docintel",
+      "count": 1450,
+      "benchmarks": 498,
+      "access_points": 952,
+      "practices": 0
+    },
+    "computer_science": {
+      "file": "data/computer_science.json",
+      "format": "doc",
+      "reader": "legacy-doc",
+      "count": 560,
+      "benchmarks": 553,
+      "access_points": 0,
+      "practices": 7
+    },
+    "eld": {
+      "file": "data/eld.json",
+      "format": "docx",
+      "reader": "docintel",
+      "count": 5,
+      "benchmarks": 0,
+      "access_points": 0,
+      "practices": 5
+    },
+    "social_studies": {
+      "file": "data/social_studies.json",
+      "format": "doc",
+      "reader": "legacy-doc",
+      "count": 2713,
+      "benchmarks": 1432,
+      "access_points": 1281,
+      "practices": 0
+    }
+  },
+  "total": 6574
+}
