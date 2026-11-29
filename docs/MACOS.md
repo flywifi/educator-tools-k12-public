@@ -1,4 +1,4 @@
-<!-- last_reviewed: 2026-10-03 | owner: macos-maintainer -->
+<!-- last_reviewed: 2026-11-29 | owner: macos-maintainer -->
 # macOS support + `mac-lint` — maintainer notes & findings log
 
 Home for the repo's macOS cross-platform work: the `mac-lint` static guard and a **living log** of
@@ -44,6 +44,18 @@ placement works).
 3. It's already wired into `sync_check` check 19 — no further wiring needed; a new check class starts
    gating automatically once `scan()` returns it and the tree is clean.
 4. Add a throwaway-injection test to your verification (inject a violation → guard fires → revert).
+
+## Which Macs CI tests (build old, test new)
+- **Every push and PR** (`ci.yml`, job `macos`): the Mac-sensitive checks run on `macos-26` (the
+  newest generally available GitHub runner, what a new MacBook Pro runs) and `macos-15` (the oldest
+  GitHub still supports). The full battery stays on Linux.
+- **Release build** (`frozen-build.yml`): the executable is built on `macos-15`, so it runs on
+  macOS 11 and later, then job `smoke-newest-mac` runs that same build on `macos-26` with an empty
+  PATH before the bundle is packed.
+- Runner labels are pinned, not `macos-latest`, so the OS changes only by a reviewed commit.
+  GitHub retired `macos-14` on 2026-11-02; a retired label cancels the job before its first step.
+- **macOS 27** (2026-11-29): GitHub's image is still in beta. When its label ships, add it to the `macos`
+  matrix with `continue-on-error: true` first, then make it blocking.
 
 ## Findings log (update as you test)
 Confirmed macOS defects and status. Status vocabulary — **RESOLVED** (correction landed AND

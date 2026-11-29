@@ -85,8 +85,30 @@ jobs:
           path: dist/frozen/tos-tools/
           if-no-files-found: error
 
-  bundle:
+  # Build old, test new: the Mac executable is BUILT on macos-15 so it keeps running on older Macs,
+  # then RUN here on the newest generally available macOS (what a new MacBook Pro ships with),
+  # with an empty PATH like a teacher who has nothing installed. The bundle waits for this, so a
+  # release cannot ship a Mac build that fails on the newest OS.
+  smoke-newest-mac:
     needs: build
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: tos-tools-darwin
+          path: dist/frozen/tos-tools
+      - name: Run the macos-15 build on the newest macOS (empty PATH, real server, fabrication check)
+        run: |
+          sw_vers
+          chmod +x dist/frozen/tos-tools/tos-tools
+          python3 tools/build_frozen.py --smoke-only --strip-path
+
+  bundle:
+    needs: [build, smoke-newest-mac]
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4

@@ -208,6 +208,49 @@ jobs:
           fi
       # Phase A+: add eval smoke tests here (skill triggering + Quality Gates pass).
 
+  # The same tools on real Macs. `checks` (Linux) runs the whole battery; this job re-runs the
+  # parts where macOS can behave differently (paths, case-insensitive disks, subprocess spawning,
+  # local servers, the packs). macos-26 is the newest generally available runner — what a new
+  # MacBook Pro runs — and macos-15 the oldest GitHub still supports. Both are pinned rather than
+  # macos-latest so the OS only changes when this file does. Add macOS 27 (non-blocking first) once
+  # GitHub ships its runner label.
+  macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, macos-15]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # sync_check's git-dated checks need full history (see `checks`)
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Which Mac is this
+        run: sw_vers && uname -m && python3 --version
+      - name: mac-lint (cross-platform safety)
+        run: python3 tools/mac_audit.py
+      - name: Drift guard (sync_check)
+        run: python3 tools/sync_check.py
+      - name: Local tool server (self-test + smoke)
+        run: |
+          python3 tools/mcp_server.py --self-test
+          python3 tools/mcp_smoke.py
+      - name: Teacher packs build and every packed script runs
+        run: python3 tools/build_teacher_pack.py --self-test
+      - name: Tools that spawn processes or open local servers
+        run: |
+          python3 tools/eval_vendor_run.py --self-test
+          python3 tools/watch_issue.py --self-test
+          python3 tools/platform_watch.py --self-test
+      - name: Cross-platform core self-tests
+        run: |
+          python3 tools/verify_standards.py --self-test
+          python3 tools/run_evals.py --self-test
+          python3 tools/eval_evidence.py --self-test
+          python3 tools/feeds_update.py --self-test
+
   supply-chain:
     runs-on: ubuntu-latest
     steps:
