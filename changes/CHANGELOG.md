@@ -5,6 +5,12 @@ All notable changes to the Teacher Operating System (TOS) ecosystem. Format foll
 
 ## [Unreleased]
 
+### Added
+- **CI now runs on real Macs.** `ci.yml` gains a `macos` job on `macos-26` (the newest generally
+  available runner, what a new MacBook Pro runs) and `macos-15`, re-running the Mac-sensitive checks
+  on every push and PR. `frozen-build.yml` gains `smoke-newest-mac`: the executable built on
+  `macos-15` is run on `macos-26` with an empty PATH before the bundle is packed (`docs/MACOS.md`).
+
 ## [1.11.0] — 2026-11-28
 
 ### Added
