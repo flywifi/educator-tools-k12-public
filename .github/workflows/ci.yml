@@ -212,13 +212,13 @@ jobs:
   # parts where macOS can behave differently (paths, case-insensitive disks, subprocess spawning,
   # local servers, the packs). macos-26 is the newest generally available runner — what a new
   # MacBook Pro runs — and macos-15 the oldest GitHub still supports. Both are pinned rather than
-  # macos-latest so the OS only changes when this file does. Add macOS 27 (non-blocking first) once
-  # GitHub ships its runner label.
+  # macos-latest so the OS only changes when this file does. xcode-27 is GitHub's macOS 27 image
+  # (arm64, generally available since 2026-10-15) — the newest MacBook Pro OS.
   macos:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-26, macos-15]
+        os: [xcode-27, macos-26, macos-15]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -250,6 +250,46 @@ jobs:
           python3 tools/run_evals.py --self-test
           python3 tools/eval_evidence.py --self-test
           python3 tools/feeds_update.py --self-test
+
+  # The same subset on Windows, where the release build was the only thing that ever ran.
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        # Not the default pwsh: it fails a step only on its LAST command's exit code, so a failing
+        # first line of a multi-line step would pass. bash here is -eo pipefail (as frozen-build.yml).
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # sync_check's git-dated checks need full history (see `checks`)
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Which Windows is this
+        run: python -c "import platform, sys; print(platform.platform(), sys.version)"
+      - name: mac-lint (cross-platform safety)
+        run: python tools/mac_audit.py
+      - name: Drift guard (sync_check)
+        run: python tools/sync_check.py
+      - name: Local tool server (self-test + smoke)
+        run: |
+          python tools/mcp_server.py --self-test
+          python tools/mcp_smoke.py
+      - name: Teacher packs build and every packed script runs
+        run: python tools/build_teacher_pack.py --self-test
+      - name: Tools that spawn processes or open local servers
+        # Not watch_issue.py: it only runs in the ubuntu watch workflows, and its self-test fakes
+        # `gh` with a shebang script, which Windows can't execute (it would find the real gh.exe).
+        run: |
+          python tools/eval_vendor_run.py --self-test
+          python tools/platform_watch.py --self-test
+      - name: Cross-platform core self-tests
+        run: |
+          python tools/verify_standards.py --self-test
+          python tools/run_evals.py --self-test
+          python tools/eval_evidence.py --self-test
+          python tools/feeds_update.py --self-test
 
   supply-chain:
     runs-on: ubuntu-latest

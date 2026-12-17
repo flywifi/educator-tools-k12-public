@@ -6,10 +6,20 @@ All notable changes to the Teacher Operating System (TOS) ecosystem. Format foll
 ## [Unreleased]
 
 ### Added
+- **CI on macOS 27 and Windows** (`ci.yml`): the `macos` job adds GitHub's `xcode-27` image, and a new
+  `windows` job runs the same subset (bar the Linux-only watcher). **`SECURITY.md`** gives a private way to report a vulnerability.
+  The security scanners are pinned to exact versions (`tools/requirements-security.txt`).
 - **CI now runs on real Macs.** `ci.yml` gains a `macos` job on `macos-26` (the newest generally
   available runner, what a new MacBook Pro runs) and `macos-15`, re-running the Mac-sensitive checks
   on every push and PR. `frozen-build.yml` gains `smoke-newest-mac`: the executable built on
   `macos-15` is run on `macos-26` with an empty PATH before the bundle is packed (`docs/MACOS.md`).
+
+### Fixed
+- **Hosting image builds again** (`deploy/mcp/Dockerfile`): it still copied two files removed with the
+  retired Custom GPT leg, so `docker build` failed. **Watcher issues report the right count**
+  (`tools/watch_issue.py`: '3 need a look' was reported as 1 item). The README now covers Google,
+  says nine tools, and says verified data is Florida-only; `docs/MACOS.md` no longer says macOS 27
+  can't be tested.
 
 ## [1.11.0] — 2026-11-28
 

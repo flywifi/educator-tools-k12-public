@@ -37,7 +37,7 @@ Gates 001–100 + `TOS_ECOSYSTEM_BUILD_OUTLINE.md` + this file.
   record (stale / orphan / FAIL / protocol bar) and never calls a model.
 - **Survey finding:** 29 of 73 "model-facing" cases tested deterministic tools — now CI-executed
   (159 executed, 0 fail). The 44 left are genuinely model behaviour.
-- **Open:** 0 / 44 recorded. Next: the recording campaign (8 full-protocol boundary cases first,
+- **Open (as of that date):** 0 / 44 recorded; the live count is `python3 tools/eval_evidence.py --check`. Next: the recording campaign (8 full-protocol boundary cases first,
   3 runs each + second-judge sampling). 3 feed-curator cases need a fixture-registry parameter on
   `tools/seed_curator.py`; 2 skill-repair cases remain UNRUNNABLE (need a `--json` mode).
 
