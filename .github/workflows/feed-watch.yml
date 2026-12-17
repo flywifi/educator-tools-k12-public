@@ -29,4 +29,4 @@ jobs:
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 tools/watch_issue.py --report watch.md --label feed-watch --title "Feed catalog needs a look" --findings '\b[1-9][0-9]* need a look\b'
+        run: python3 tools/watch_issue.py --report watch.md --label feed-watch --title "Feed catalog needs a look" --findings '\b([1-9][0-9]*) need a look\b'

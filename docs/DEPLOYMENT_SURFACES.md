@@ -1,4 +1,4 @@
-<!-- last_reviewed: 2026-11-25 | owner: deployment-maintainer -->
+<!-- last_reviewed: 2026-12-17 | owner: deployment-maintainer -->
 # DEPLOYMENT_SURFACES.md — where the TOS runs (and how data is handled per surface)
 
 > Teacher-friendly version of this: [`implementation/claude/README.md`](../implementation/claude/README.md).
@@ -71,7 +71,9 @@ that boundary (found by adversarial audit, mitigations in place):
   block, not your shell `PATH`, so `command: "python3"` (or any bare `soffice`/`node`) is "not
   found". Use an **absolute interpreter path** (e.g. `/opt/homebrew/bin/python3`) and set
   `env.PATH` to include `/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin`. (Config lives at
-  `~/Library/Application Support/Claude/claude_desktop_config.json`.)
+  `~/Library/Application Support/Claude/claude_desktop_config.json`.) **Not on Windows:** there the
+  app already passes your real `PATH` and an `env.PATH` would replace it, so leave `env` out
+  (`--print-config desktop` does this for you).
 - **Line endings:** the content-hash guards (`offline_index.py`, `registry_currency.py`) normalize
   CRLF→LF before hashing, and `.gitattributes` pins `*.json/*.py/*.md/*.yaml` to `eol=lf`, so a
   Windows `autocrlf` checkout does **not** false-trip the freshness gate. Don't remove either.

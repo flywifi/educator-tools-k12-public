@@ -1,11 +1,12 @@
-<!-- last_reviewed: 2026-08-11 | owner: tos-maintainer -->
+<!-- last_reviewed: 2026-12-17 | owner: tos-maintainer -->
 # Teacher Operating System (TOS)
 
 A set of AI assistants that help K–12 teachers create and double-check the everyday materials of
 teaching — lesson and unit plans, assessments and rubrics, slide decks, curriculum maps, IEP/504
 supports, intervention (MTSS) plans, family messages, and coaching/PD resources.
 
-Everything it makes is aligned to your state's standards, built with differentiation in mind, and
+Everything it makes is aligned to standards (verified data ships for **Florida** today; teachers
+elsewhere should check codes against their own state's site), built with differentiation in mind, and
 **flagged for your review** — it's a strong starting point, not a final decision. It never uses real
 student information; examples use placeholders only.
 
@@ -26,15 +27,18 @@ You don't need to be technical to use it.
 
 ## How you use it
 Ask in plain language — e.g., *"Make me a 5th-grade fractions lesson aligned to my standards"* — and
-the right assistant takes it from there. Two doors in, both written for non-technical readers:
+the right assistant takes it from there. Pick your app; each guide is written for non-technical readers:
 
 - **On Claude** (Claude Code or the Cowork desktop app — same plugin; or claude.ai in the
   browser): **[implementation/claude/README.md](implementation/claude/README.md)** — the full
   experience, including the setup wizard and your personal requirements map.
 - **On ChatGPT**: **[implementation/gpt/web/README.md](implementation/gpt/web/README.md)** — one
   file to drag in, plus an optional Reference Pack with the verified Florida data.
-- **Verified tools inside either chat** (optional, ~2 minutes):
-  **[implementation/mcp/README.md](implementation/mcp/README.md)** — give your assistant eight
+- **On Google** (Antigravity, or Gemini in the browser):
+  **[implementation/gemini/README.md](implementation/gemini/README.md)** — the Antigravity plugin, or
+  a Gem pack for the browser.
+- **Verified tools inside your chat** (optional, ~2 minutes):
+  **[implementation/mcp/README.md](implementation/mcp/README.md)** — give your assistant nine
   read-only tools so it *looks standards up* instead of recalling them: search the verified
   corpus, check that a cited code is real, catch a misquoted standard, validate an artifact.
   Four ways in, depending on which app you use.

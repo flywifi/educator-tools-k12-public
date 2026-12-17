@@ -35,6 +35,11 @@ def _gh(args: list[str], input_text: str | None = None) -> str:
 def run(report: str, label: str, title: str, findings_re: str, run_url: str = "") -> str:
     text = Path(report).read_text(encoding="utf-8", errors="replace")
     hits = [l for l in text.splitlines() if re.search(findings_re, l)]
+    # A findings pattern with a capture group names the count itself ("3 need a look" -> 3);
+    # without one, each matching line is one finding.
+    nums = [int(m.group(1)) for l in hits for m in [re.search(findings_re, l)]
+            if m and m.groups() and (m.group(1) or "").isdigit()]
+    count = sum(nums) if nums else len(hits)
     open_issues = json.loads(_gh(["issue", "list", "--label", label, "--state", "open",
                                   "--json", "number", "--limit", "5"]) or "[]")
     number = open_issues[0]["number"] if open_issues else None
@@ -44,7 +49,7 @@ def run(report: str, label: str, title: str, findings_re: str, run_url: str = ""
         _gh(["issue", "close", str(number), "--comment",
              f"This week's run came back clean{(' (' + run_url + ')') if run_url else ''}. Closing."])
         return f"clean: closed #{number}"
-    body = (f"The weekly `{label}` run found {len(hits)} item(s) to review"
+    body = (f"The weekly `{label}` run found {count} item(s) to review"
             f"{(' — [run log](' + run_url + ')') if run_url else ''}.\n\n"
             "Close this issue by acting on the findings (update the record they describe, then "
             "commit). It closes itself after the next clean run.\n\n"
@@ -53,9 +58,9 @@ def run(report: str, label: str, title: str, findings_re: str, run_url: str = ""
         _gh(["label", "create", label, "--color", "BFD4F2", "--force",
              "--description", f"Opened by the weekly {label} workflow"])
         _gh(["issue", "create", "--title", title, "--label", label, "--body-file", "-"], body)
-        return f"findings: created issue ({len(hits)} item(s))"
+        return f"findings: created issue ({count} item(s))"
     _gh(["issue", "edit", str(number), "--body-file", "-"], body)
-    return f"findings: updated #{number} ({len(hits)} item(s))"
+    return f"findings: updated #{number} ({count} item(s))"
 
 
 def self_test() -> int:
@@ -98,8 +103,9 @@ def self_test() -> int:
         ck("clean run + no issue -> nothing", r4.startswith("clean: no open issue"))
         rep.write_text("x\n" * 100 + "| `ed-gov-news` | unreachable | 403 |\n3 need a look\n", encoding="utf-8")
         state.write_text("[]", encoding="utf-8")
-        r5 = run(str(rep), "feed-watch", "Feed catalog", r"\b[1-9][0-9]* need a look\b")
-        ck("feed-watch pattern: 'N need a look' (N>0) opens an issue", r5.startswith("findings: created"))
+        r5 = run(str(rep), "feed-watch", "Feed catalog", r"\b([1-9][0-9]*) need a look\b")
+        ck("feed-watch pattern: 'N need a look' (N>0) opens an issue and reports N, not 1 line",
+           r5 == "findings: created issue (3 item(s))")
         rep.write_text("12 feeds checked: 12 healthy, 0 need a look.\n", encoding="utf-8")
         ck("feed-watch pattern: '0 need a look' is clean",
            run(str(rep), "feed-watch", "Feed catalog", r"\b[1-9][0-9]* need a look\b").startswith("clean"))
