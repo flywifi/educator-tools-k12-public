@@ -15,6 +15,9 @@ All notable changes to the Teacher Operating System (TOS) ecosystem. Format foll
   `macos-15` is run on `macos-26` with an empty PATH before the bundle is packed (`docs/MACOS.md`).
 
 ### Fixed
+- **`--print-config desktop` on Windows** (`tools/mcp_server.py`): it always emitted a Mac-style
+  `env.PATH`, which replaced the real Windows `PATH` (the MCP client overlays `env` on its default
+  environment). Windows now gets no `env`; macOS/Linux unchanged. Self-test checks both shapes.
 - **Hosting image builds again** (`deploy/mcp/Dockerfile`): it still copied two files removed with the
   retired Custom GPT leg, so `docker build` failed. **Watcher issues report the right count**
   (`tools/watch_issue.py`: '3 need a look' was reported as 1 item). The README now covers Google,

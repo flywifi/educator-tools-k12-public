@@ -1,8 +1,42 @@
-<!-- last_reviewed: 2026-11-28 | owner: repo-maintainer -->
+<!-- last_reviewed: 2026-12-17 | owner: repo-maintainer -->
 # STATE.md
 ## Teacher Operating System — Live Status & Recovery
 Update at every phase boundary and after each skill ships. Recovery package = the charters + Quality
 Gates 001–100 + `TOS_ECOSYSTEM_BUILD_OUTLINE.md` + this file.
+
+## 2026-12-17 — Production readiness: macOS 27 + Windows in CI, hosting image, SECURITY.md
+- **Shipped (PR #29):** CI on `xcode-27` (macOS 27) and a `windows` job (bash, so a failing line
+  fails the step); watcher issues report the real count; the hosting image's Dockerfile no longer
+  copies deleted files; security scanners pinned; `SECURITY.md`; vendor-watch baseline re-saved
+  after all 13 changes were read; `--print-config desktop` on Windows no longer replaces the real
+  `PATH` with a Mac one.
+- **Owner decisions (2026-12-17):** only the newest release gets security fixes (kept as written).
+  Private vulnerability reporting is off; **the owner will turn it on** (Settings → Advanced
+  Security → Private vulnerability reporting). Until then `SECURITY.md`'s fallback applies. No CI
+  build for the hosting image: TOS is for teachers' own apps, not self-hosting.
+- **Next phase (owner, 2026-12-17): fix the data the registry re-check found wrong** (checked against
+  FLDOE's MSID School Verification Report 2026-27 and the NCES directory):
+  - `canonical-sources/schools/ocps/schools.json`: 17 schools carry the MSID of a same-name school
+    at another level (e.g. Conway Middle 480551 → 481391, Dr. Phillips High 481591 → 480931);
+    OCVS has 480206 (a closed charter; OCVS is 4870xx); 9 schools listed open are closed (Bonneville,
+    Chickasaw, Eccleston, Meadow Woods ES closed 2026-06-30; Durrance, Fern Creek, Grand Avenue,
+    Pine Castle, Nap Ford earlier); placeholders include renamed schools (Clarcona → Prairie Lake
+    480941, Stonewall Jackson → Roberto Clemente 481111, Cypress Park → Sally Ride 480741); two
+    schools appear twice (480133, 480172). Re-derive from the official file, not by hand.
+  - Root cause, `tools/msid_lookup.py`: it strips "Elementary/Middle/High" before matching, so
+    same-name schools at different levels collide. Keep level words; read FLDOE's MSID download
+    (eds.fldoe.org/EDS/MasterSchoolID → Downloads), which its docstring says doesn't exist.
+  - Source registries: FEAPs URL `.stm` → `.stml`; FAST URL → `.../k-12-student-assessment/best/`
+    (clear the wrong "archived" flag); MSID URL → `https://eds.fldoe.org/EDS/MasterSchoolID/`;
+    FL House Education & Employment Committee → CommitteeId 3389 (IDs change every two-year term);
+    `fl-admin-code-6a` is chapter 6A-1 Finance and Administration (fix the label; its "repealed"
+    alert is a false alarm); ASN is live (clear "likely defunct").
+  - Then the owner re-approves the 12 registry snapshots (`registry_currency.py
+    --update-baselines`). The standards file list is intact (103/103 fingerprints match); its live
+    re-check was blocked from the cloud (fldoe.org denies the IP, CPALMS shows a CAPTCHA), so run
+    `tools/standards_refresh.py --crawl` from the owner's PC or approve on the record.
+- **Open:** 36 model-facing eval cases unrun (proposed: a local runner the owner starts on their
+  PC with Claude Code, so the records carry the runtime's model ID).
 
 ## 2026-11-28 — Cross-vendor readiness: ChatGPT/Codex, Antigravity and Gemini routes (v1.11.0)
 - **Shipped:** complete teacher packs (whole skill folders + shared code, never `*.local.*`); a

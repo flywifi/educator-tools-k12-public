@@ -39,6 +39,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import traceback
 from pathlib import Path
@@ -183,12 +184,20 @@ def _recover_id(raw: str):
 
 
 # --------------------------------------------------------------------------------- setup output
+def _server_entry(windows: bool) -> dict:
+    """The stdio entry. `command` is THIS interpreter's absolute path. A macOS GUI app has no shell
+    PATH (the E2 finding), so PATH is set explicitly there. On Windows the client already passes
+    the user's real PATH (the MCP SDK's default environment inherits it) and overlays `env` on top,
+    so an `env.PATH` would REPLACE it: none is set."""
+    entry = {"command": sys.executable, "args": [str((ROOT / "tools" / "mcp_server.py").resolve())]}
+    if not windows:
+        entry["env"] = {"PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"}
+    return entry
+
+
 def print_config(kind: str) -> int:
-    """Emit an exact, absolute-path config fragment. The GUI has no shell PATH (the E2
-    finding), so `command` is THIS interpreter's absolute path and PATH is set explicitly."""
-    server = str((ROOT / "tools" / "mcp_server.py").resolve())
-    entry = {"command": sys.executable, "args": [server],
-             "env": {"PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"}}
+    """Emit an exact, absolute-path config fragment for this computer."""
+    entry = _server_entry(os.name == "nt")
     if kind == "desktop":
         print(json.dumps({"mcpServers": {"tos-tools": entry}}, indent=2))
         print("\nMerge into claude_desktop_config.json "
@@ -361,9 +370,15 @@ def self_test() -> int:
     finally:
         sys.stdout = real
     cfg = json.loads(cfg_out.getvalue())
-    ck("--print-config desktop: absolute command + explicit PATH env (the E2 rule)",
-       Path(cfg["mcpServers"]["tos-tools"]["command"]).is_absolute()
-       and cfg["mcpServers"]["tos-tools"]["env"]["PATH"].startswith("/opt/homebrew/bin"))
+    ent = cfg["mcpServers"]["tos-tools"]
+    ck("--print-config desktop: absolute command; explicit PATH only off Windows (the E2 rule)",
+       Path(ent["command"]).is_absolute()
+       and (("env" not in ent) if os.name == "nt" else ent["env"]["PATH"].startswith("/opt/homebrew/bin")))
+    mac, win = _server_entry(False), _server_entry(True)
+    ck("macOS/Linux entry sets PATH explicitly (a GUI app has no shell PATH)",
+       mac["env"]["PATH"].startswith("/opt/homebrew/bin"))
+    ck("Windows entry sets no env, so the real Windows PATH is not replaced",
+       "env" not in win and win["command"] == mac["command"] and win["args"] == mac["args"])
 
     print(f"self-test: {fails} failure(s)")
     return 1 if fails else 0
