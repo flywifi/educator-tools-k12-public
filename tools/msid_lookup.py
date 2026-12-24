@@ -43,8 +43,8 @@ school may simply have been renamed: see "Not in the report" in canonical-source
 Usage:
   python3 tools/msid_lookup.py --fetch
   python3 tools/msid_lookup.py --inspect   --district 48
-  python3 tools/msid_lookup.py --reconcile --district 48 --as-of 2026-12-23            # dry-run
-  python3 tools/msid_lookup.py --reconcile --district 48 --as-of 2026-12-23 --confirm  # write
+  python3 tools/msid_lookup.py --reconcile --district 48            # dry-run
+  python3 tools/msid_lookup.py --reconcile --district 48 --confirm  # write
   python3 tools/msid_lookup.py --self-test
 
 Pass --msid-file to use a file other than the cached report.
@@ -246,12 +246,13 @@ def _status_col(row: dict) -> str:
 
 def _iso(d: str | None) -> str | None:
     """'06/30/2026' -> '2026-06-30', and the '2026-06-30 00:00:00' an Excel date cell gives; anything
-    else -> None."""
+    else, and a date that does not exist, -> None."""
     d = (d or "").strip()
     m = re.fullmatch(r"(\d{1,2})/(\d{1,2})/(\d{4})", d)
     if m:
-        return f"{m.group(3)}-{int(m.group(1)):02d}-{int(m.group(2)):02d}"
-    return d[:10] if re.fullmatch(r"\d{4}-\d{2}-\d{2}( 00:00:00)?", d) else None
+        d = f"{m.group(3)}-{int(m.group(1)):02d}-{int(m.group(2)):02d}"
+    d = d.removesuffix(" 00:00:00")
+    return d if _valid_date(d) else None
 
 
 _ACTIVITY = {"a": "open", "c": "closed", "f": "planned"}
@@ -375,8 +376,32 @@ def _district_folder(district_number: str) -> Path | None:
     return None
 
 
+def _text(data: dict) -> str:
+    return json.dumps(data, indent=2, ensure_ascii=False) + "\n"
+
+
 def _write(path: Path, data: dict) -> None:
-    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    path.write_text(_text(data), encoding="utf-8")
+
+
+def _write_all(new: dict[Path, str]) -> None:
+    """Every file or none: write all of them beside the old ones first, then swap them in. If anything
+    fails, the ones already swapped go back to what they were."""
+    parts, was = {p: p.with_name(p.name + ".new") for p in new}, {}
+    try:
+        for p, part in parts.items():
+            part.write_text(new[p], encoding="utf-8")
+        for p, part in parts.items():
+            old = p.read_bytes()
+            os.replace(part, p)
+            was[p] = old
+    except BaseException:
+        for p, old in was.items():
+            p.write_bytes(old)
+        raise
+    finally:
+        for part in parts.values():
+            part.unlink(missing_ok=True)
 
 
 # ---------------------------------------------------------------------------
@@ -454,7 +479,7 @@ def reconcile(schools_path: Path, msid_rows: list[dict], as_of: str,
     A name that also fits another open school is never settled by passes 2 and 3.
 
     The brake: nothing is written, even with confirm, when the source carries no open/closed
-    information (a names-only list can only preview), when it is older than the district's last
+    information (a names-only list can only preview) or lacks it for over 10% of the schools, when it is older than the district's last
     check, when two entries would carry one MSID, or when more than `max_changed` of the district's
     schools would change or could not be re-confirmed. That is what a damaged, cut-off or
     reformatted file looks like."""
@@ -463,7 +488,7 @@ def reconcile(schools_path: Path, msid_rows: list[dict], as_of: str,
     rows = [r for r in msid_rows if _district_col(r) == dist and _school_col(r)]
     if not rows:
         return {"district": dist, "error": f"no named rows for district {dist} in the MSID source"}
-    has_status = any(_official_status(r)[0] for r in rows)
+    has_status = sum(1 for r in rows if _official_status(r)[0]) >= 0.9 * len(rows)      # Florida gives every row one
     by_id: dict[str, dict] = {}
     for r in rows:
         by_id.setdefault(_msid_col(r), r)
@@ -493,6 +518,9 @@ def reconcile(schools_path: Path, msid_rows: list[dict], as_of: str,
             s["status"] = status
             if not when and s.get("status_effective"):
                 s["status_effective"] = None          # the old date belonged to the old status
+        elif status and when and s.get("status_effective") not in (None, "", when):
+            out["status_changed"].append({"msid": s["msid"], "school": s["school_name"], "to": status,
+                                          "from": f"{status} {s['status_effective']}", "effective": when})
         if status and when:
             s["status_effective"] = when
         s["verified"] = as_of
@@ -532,9 +560,14 @@ def reconcile(schools_path: Path, msid_rows: list[dict], as_of: str,
     exact = {i: _exact_rows(s, rows) for i, s in enumerate(schools) if i not in noted}
 
     for i in protected:                                               # verified on an earlier run
-        s, r, ex = schools[i], cur_row[i], exact[i]
-        twin = _msid_col(ex[0]) if len(ex) == 1 and _msid_col(ex[0]) != s["msid"] else None
+        s, r = schools[i], cur_row[i]
         ours, now = _tokens(s["school_name"]), _cand_tokens(r) if r is not None else frozenset()
+        # The same name on another ID: ours ("Evans High"), or else Florida's for this ID ("MAYNARD EVANS HIGH").
+        theirs = now or _tokens(s.get("official_name") or "")
+        ex = [x for x in exact[i] if _msid_col(x) != s["msid"]] or [
+            x for x in rows if theirs and _cand_tokens(x) == theirs and _msid_col(x) != s["msid"]
+            and _official_status(x)[0] == "open"]
+        twin = _msid_col(ex[0]) if len(ex) == 1 else None
         if r is None:
             why = "this ID is not in the file" + (f"; this exact name is now on {twin}" if twin else "")
         elif twin and _official_status(r)[0] == "closed" and _official_status(ex[0])[0] == "open":
@@ -622,8 +655,8 @@ def reconcile(schools_path: Path, msid_rows: list[dict], as_of: str,
         "touched": touched, "details": {**out, "removed": {schools[i]["school_name"]: m for i, m in removed.items()}},
     }
     if not has_status:
-        summary["blocked"] = ("this file has no open/closed column, so it can only preview. Use FLDOE's "
-                              "School Verification Report (--fetch).")
+        summary["blocked"] = ("this file does not say whether schools are open or closed (no such column, or mostly "
+                              "empty), so it can only preview. Use FLDOE's School Verification Report (--fetch).")
     elif as_of < last_check:
         summary["blocked"] = (f"this file is from {as_of}, older than the district's last check ({last_check}). "
                               "Download a fresh one (--fetch).")
@@ -634,7 +667,7 @@ def reconcile(schools_path: Path, msid_rows: list[dict], as_of: str,
         summary["blocked"] = (f"{touched} of {len(schools)} schools would change or could not be re-confirmed "
                               f"(limit {max_changed:.0%}). Check the file; if it is right, re-run with a "
                               f"higher --max-changed.")
-    if confirm and "blocked" not in summary:
+    if "blocked" not in summary:
         auth = data.get("authority")
         if isinstance(auth, dict):
             # The state, not this run's changes: a second run on the same file must not alter a byte.
@@ -643,8 +676,10 @@ def reconcile(schools_path: Path, msid_rows: list[dict], as_of: str,
                 f"({EDS_HOME} → Downloads) by tools/msid_lookup.py --reconcile: "
                 f"{summary['confirmed'] + summary['corrected']} MSIDs verified, "
                 f"{summary['review']} listed for review.")
-        _write(schools_path, data)
-        summary["written"] = True
+        summary["new_text"] = _text(data)              # what would be written; main() writes all districts at once
+        if confirm:
+            _write_all({schools_path: summary["new_text"]})
+            summary["written"] = True
     return summary
 
 
@@ -729,6 +764,8 @@ def self_test() -> int:
            and _levels(_tokens("Lake Jr./Sr. High")) == frozenset({"middle", "high"}))
         ck("dates: FLDOE's 06/30/2026 and an Excel cell's 2026-06-30 00:00:00",
            _iso("06/30/2026") == _iso("2026-06-30 00:00:00") == "2026-06-30" and _iso("soon") is None)
+        ck("dates: one that does not exist (30/06/2026, day first) is dropped, never stored",
+           _iso("30/06/2026") is None and _iso("2026-30-06") is None)
         ck("--as-of: a date that does not exist is refused", _valid_date("2026-12-31") and not _valid_date("2026-13-45"))
 
         sj = tmp / "schools.json"
@@ -919,10 +956,25 @@ def self_test() -> int:
            saved()["Conway Elementary School"]["msid"] == "480551"
            and saved()["Conway Elementary School"]["status"] == "open"
            and any("489551" in x["why"] for x in res5["details"]["review"]))
+        maxey = variant() + [{"district": "48", "school": "9321", "school_name_long": "WILLIAM S MAXEY ELEMENTARY",
+                              "activity_code": "A", "date_opened": "", "date_closed": ""}]
+        for r1 in maxey:
+            if r1["school"] == "1321":
+                r1.update(activity_code="C", date_closed="06/30/2027")
+        ck("...also when Florida's name for the school is not the one we use ('Maxey Elementary')",
+           any(x["msid"] == "481321" and "489321" in x["why"]
+               for x in reconcile(sj, maxey, "2027-07-01")["details"]["review"])
+           and any(x["msid"] == "481321" and "489321" in x["why"] for x in reconcile(
+               sj, [r1 for r1 in maxey if r1["school"] != "1321"], "2027-07-01")["details"]["review"]))
         doc = json.loads(sj.read_text(encoding="utf-8"))
         doc["schools"].insert(0, {"msid": "480551", "school_name": "Conway Elementary School", "status": "open"})
         _write(sj, doc)
         res6 = reconcile(sj, variant(), "2027-07-01")
+        moved = variant()
+        next(r1 for r1 in moved if r1["school"] == "1041")["date_closed"] = "07/31/2026"
+        ck("a new closing date is listed, not changed in silence", any(
+            (x["from"], x["to"], x["effective"]) == ("closed 2026-06-30", "closed", "2026-07-31")
+            for x in reconcile(sj, moved, "2027-07-01")["details"]["status_changed"]))
         ck("an entry added twice loses the ID it does not own; the verified one keeps it",
            "blocked" not in res6 and res6["removed"] == 1
            and any("listed here already" in x["that_id_is"] for x in res6["details"]["unresolved"]))
@@ -954,6 +1006,12 @@ def self_test() -> int:
         names_only = variant(drop=("activity_code", "date_opened", "date_closed"))
         res4 = reconcile(sj, names_only, "2027-08-01", confirm=True)
         ck("brake: a names-only list (no open/closed column) can preview but never write",
+           "blocked" in res4 and "written" not in res4 and sj.read_text(encoding="utf-8") == frozen)
+        some = variant()
+        for r1 in some[3:]:
+            r1["activity_code"] = ""
+        res4 = reconcile(sj, some, "2027-08-01", confirm=True)
+        ck("brake: ...and neither can a file where most open/closed codes are missing",
            "blocked" in res4 and "written" not in res4 and sj.read_text(encoding="utf-8") == frozen)
         sj.write_text(before, encoding="utf-8")                # the unverified fixture again
         prev = reconcile(sj, names_only, "2027-08-01")
@@ -990,6 +1048,36 @@ def self_test() -> int:
             code, text = cli(good[:12], "--reconcile", "--confirm")            # Lake is missing from the file
             ck("all or nothing: one district refused means none is written, exit code 2",
                code == 2 and disk() == start and "[NOT WRITTEN]" in text and "BLOCKED" in text)
+            real_replace, swaps = os.replace, []
+
+            def second_fails(a, b):
+                swaps.append(b)
+                if len(swaps) == 2:
+                    raise PermissionError("in use")
+                real_replace(a, b)
+            os.replace = second_fails
+            try:
+                code, text = cli(good, "--reconcile", "--confirm")
+            finally:
+                os.replace = real_replace
+            ck("all or nothing: a file that cannot be written means none is changed, and no half-written file stays",
+               code == 2 and disk() == start and "could not be written" in text and "[WRITTEN]" not in text
+               and len(list(SCHOOLS_DIR.rglob("*"))) == 4)
+
+            class Closed(io.StringIO):
+                def write(self, s):
+                    raise BrokenPipeError
+            import contextlib
+            try:
+                with contextlib.redirect_stdout(Closed()), contextlib.redirect_stderr(io.StringIO()):
+                    main(["--district", "48,35", "--no-index", "--as-of", "2027-08-31", "--msid-file", str(src),
+                          "--reconcile", "--confirm"])
+            except BrokenPipeError:
+                pass
+            ck("all or nothing: when nobody reads the output (| head), every district is still written",
+               all(a != b for a, b in zip(disk(), start)))
+            for a, was in zip(("ocps", "lake"), start):
+                (SCHOOLS_DIR / a / "schools.json").write_text(was, encoding="utf-8")
             code, text = cli(good, "--match", "--apply", "--confirm", "--force")
             ck("the 2026-06 flags run the same check, and every status change is printed by name",
                code == 0 and disk() != start and text.count("  STATUS  ") == 2
@@ -1178,12 +1266,23 @@ def main(argv: list[str] | None = None) -> int:
         refused += "error" in res or "blocked" in res
         found.append((d, path, res))
     write = args.confirm and not refused
+    new = {path: res.pop("new_text", "") for _, path, res in found}
+    if write:
+        # Write before printing: whoever reads the output may stop early ("| head"), and that ends this
+        # process at its next print.
+        try:
+            _write_all(new)
+        except OSError as exc:
+            print(f"  BLOCKED  the new files could not be written ({exc}). Nothing was changed, in any district.")
+            return 2
+        for _, _, res in found:
+            res["written"] = True
+        if not args.no_index:           # an index source changed: rebuild so offline.db + manifest stay fresh
+            rebuild_index(ROOT)
     for d, path, res in found:
         if "error" in res:
             print(f"District {d}: {res['error']}")
             continue
-        if write:
-            res = reconcile(path, msid_rows, as_of, threshold=args.threshold, max_changed=args.max_changed, confirm=True)
         if args.stats:
             print(json.dumps(res, indent=2, ensure_ascii=False))
         _print_result(d, res, "[WRITTEN]" if res.get("written") else "[BLOCKED]" if "blocked" in res else
@@ -1193,9 +1292,6 @@ def main(argv: list[str] | None = None) -> int:
               f"{'was' if args.confirm else 'would be'} written for any of them. Fix the file, or run the "
               "others on their own with --district.")
 
-    # a real write to schools.json changes an index source — rebuild so offline.db + manifest stay fresh
-    if write and not args.no_index:
-        rebuild_index(ROOT)
     return 2 if (refused and args.confirm) else 0        # 2 = refused; nothing was written, nothing lost
 
 

@@ -58,7 +58,7 @@ All notable changes to the Teacher Operating System (TOS) ecosystem. Format foll
   downloads it, and `--self-test` runs in CI on Linux, Windows and macOS. A verified ID is never changed
   or cleared: a rename, a new number or a missing ID is listed for review. Nothing is written, for any
   district, from a names-only list, from a file older than the last check, or when over 10% of a district
-  would change. The old `--match`, `--apply` and `--force` flags now run the same check.
+  would change; if one district's file can't be written, none is. The old `--match`, `--apply` and `--force` flags now run the same check.
 - **Both harvest runners** use that check, name every school that changes or needs a person, prefer the
   newest report over an old one left in the inbox, and never push a refused run. The raw report lists
   staff: it is cached under the ignored `.harvest-cache/`, outside every packaged folder.
