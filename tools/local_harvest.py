@@ -107,18 +107,15 @@ def harvest(districts: list[str], do_resources: bool, do_push: bool) -> None:
         note("  " + (out.strip().splitlines()[-1] if out.strip() else ""))
 
     # --- Step 2: match + apply MSIDs per district -------------------------------
-    before = {DISTRICTS[d]: _district_stats(DISTRICTS[d]) for d in districts if d in DISTRICTS}
+    before = {DISTRICTS[d]: _district_stats(DISTRICTS[d]) for d in districts}
     refused = False                    # the check refused the file or could not run: nothing is pushed
 
     if msid_ok:
         note("\n## Step 2 - check every school's MSID against the report")
-        for d in districts:
-            if d not in DISTRICTS:
-                note(f"  unknown district {d}, skipping")
         # One call for all of them: the check writes every district or none.
         rc, out = _run([
             sys.executable, str(TOOLS / "msid_lookup.py"),
-            "--reconcile", "--district", ",".join(d for d in districts if d in DISTRICTS), "--confirm",
+            "--reconcile", "--district", ",".join(districts), "--confirm",
         ])
         refused = rc != 0
         for line in out.splitlines():          # the summaries, every change, every school a person must look at
@@ -129,7 +126,7 @@ def harvest(districts: list[str], do_resources: bool, do_push: bool) -> None:
     else:
         note("\n## Step 2 - SKIPPED (no MSID file)")
 
-    after = {DISTRICTS[d]: _district_stats(DISTRICTS[d]) for d in districts if d in DISTRICTS}
+    after = {DISTRICTS[d]: _district_stats(DISTRICTS[d]) for d in districts}
 
     # --- Step 3: OCPS resources crawl (only if OCPS in scope) -------------------
     if do_resources and "48" in districts:
@@ -231,10 +228,14 @@ def main(argv: list[str] | None = None) -> int:
                    help="git add+commit+push results to the current branch (reports back to Claude)")
     args = p.parse_args(argv)
 
-    if args.district:
-        districts = [d.strip().zfill(2) for d in args.district.split(",") if d.strip()]
-    else:
+    if args.district is None:
         districts = list(DISTRICTS.keys())
+    else:
+        districts = [d.strip().zfill(2) for d in args.district.split(",") if d.strip()]
+        wrong = [d for d in districts if d not in DISTRICTS]
+        if wrong or not districts:
+            p.error(f"--district: {', '.join(wrong) or 'nothing given'}; this repository has "
+                    + ", ".join(f"{d} ({name})" for d, name in DISTRICTS.items()))
 
     harvest(districts, do_resources=not args.no_resources, do_push=args.push)
     return 0

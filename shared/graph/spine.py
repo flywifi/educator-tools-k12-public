@@ -50,15 +50,35 @@ def _resolve_school(msid: str | None) -> dict | None:
 
 
 _SAME = {"hs": "high", "ms": "middle", "es": "elementary", "elem": "elementary", "jr": "junior", "sr": "senior",
-         "mt": "mount", "st": "saint", "ft": "fort", "acad": "academy", "ctr": "center"}
+         "mt": "mount", "st": "saint", "street": "saint", "ft": "fort", "acad": "academy", "ctr": "center",
+         "prep": "preparatory", "tech": "technical"}
 
 
-def _words(name: str | None) -> set[str]:
-    """The name's word set, the way people vary it: "Boone HS" is "Boone High School", "Hunters" is
+def _words(name: str | None) -> list[str]:
+    """The name's words in order, the way people vary them: "Boone HS" is "Boone High School", "Hunters" is
     "Hunter's", "NE Roberts" is "N.E. Roberts"."""
     n = re.sub(r"[^a-z0-9]+", " ", re.sub(r"['\u2019]", "", (name or "").lower()))
     n = re.sub(r"\b([a-z]) (?=[a-z]\b)", r"\1", n)             # runs of initials
-    return {_SAME.get(w, w) for w in n.split()} - {"school", "the", "of"}
+    n = re.sub(r"\bk (\d+)\b", r"k\1", n)                      # "K-8" is "K8"
+    return [_SAME.get(w, w) for w in n.split() if w not in ("school", "the", "of")]
+
+
+def _names(school: dict) -> list[str]:
+    return [n for n in [school.get("school_name"), school.get("school_display_name"), school.get("official_name"),
+                        *(school.get("former_names") or [])] if n]
+
+
+def _exactly(school: dict, saved_name: str | None) -> dict | None:
+    """The other open school of this district that has exactly the saved name, when this one does not. The
+    looser comparison in _school_doubts cannot tell "Mater Brighton Lakes Academy" (a K-8) from "Mater
+    Brighton Lakes Academy Preparatory High School", which had the K-8's ID until December 2026."""
+    import schools  # type: ignore
+    mine = _words(saved_name)
+    if not mine or mine in map(_words, _names(school)):
+        return None
+    hits = [s for s in schools.schools(school.get("_district_key")) if s.get("msid") != school.get("msid")
+            and s.get("status") == "open" and mine in map(_words, _names(s))]
+    return hits[0] if len(hits) == 1 else None
 
 
 def _school_doubts(school: dict, saved_name: str | None, msid: str | None) -> list[str]:
@@ -69,10 +89,11 @@ def _school_doubts(school: dict, saved_name: str | None, msid: str | None) -> li
         # entry had before another one turned out to fit as well. The note says which; the teacher decides.
         return [f"{msid} is one of several state IDs for {school.get('school_name')}. {school.get('id_note', '')}"]
     out = []
-    names = [school.get("school_name"), school.get("school_display_name"), school.get("official_name"),
-             *(school.get("former_names") or [])]
-    mine = _words(saved_name)
-    if mine and not any(mine <= _words(n) or _words(n) <= mine for n in names if n):
+    mine, other = set(_words(saved_name)), _exactly(school, saved_name)
+    if other:
+        out.append(f"the saved ID now belongs to {school.get('school_name')}; {other['school_name']} is listed with "
+                   f"the ID {other['msid']}")
+    elif mine and not any(mine <= set(_words(n)) or set(_words(n)) <= mine for n in _names(school)):
         out.append(f"the saved ID now belongs to {school.get('school_name')}, and the profile says {saved_name}")
     if school.get("status") not in (None, "open"):
         out.append(f"{school.get('school_name')} is {school.get('status')}"
@@ -203,6 +224,13 @@ def self_test() -> int:
     ck("...nor under the short name people use", "480111", "Boone HS")
     ck("...nor with other punctuation", "481191", "Hunters Creek Elementary")
     ck("...nor with initials written together", "531851", "NE Roberts Elementary")
+    ck("...nor with K8 for K-8", "480631", "Blankner K8")
+    ck("...nor with St., Prep or Tech", "480511", "Dillard St. Elementary")
+    ck("a school whose old ID is a namesake's now is flagged, with its own ID", "490163",
+       "Mater Brighton Lakes Academy Preparatory High School", "now belongs to", "490971")
+    ck("...also when the two names have the same words", "480133", "Cornerstone Charter Academy", "480146")
+    ck("...but the namesake itself is not", "480146", "Cornerstone Charter Academy")
+    ck("...and under a name no school has exactly", "350551", "Tavares Senior High School", "the profile says Tavares Senior")
     ck("an ID that is another school's now is flagged", "350551", "Tavares High School", "now belongs to Tavares Elementary")
     ck("...also when the saved name is a short one", "350551", "Tavares HS", "now belongs to Tavares Elementary")
     ck("a closed school is flagged, with the date", "481041", "Meadow Woods Elementary School", "closed since 2026-06-30")
@@ -210,6 +238,15 @@ def self_test() -> int:
     ck("...so a closed one is not taken for an open school", "597006", "Seminole County Virtual School", "597006, closed")
     ck("...and an ID withdrawn as uncertain is not passed over", "531621", "Edward W. Bok Academy", "531601 Bok Academy")
     ck("a placeholder never resolves", "48XXXX", "Pinecrest Academy of Orlando", "unresolved")
+    import schools  # type: ignore
+    real = schools.schools
+    schools.schools = lambda district=None: real(district) + [{"msid": "489999", "school_name": "Orange Center Elementary School",
+                                                              "status": "open"}]
+    try:
+        ck("a former name that a new school has taken over is still this school's too", "481331",
+           "Orange Center Elementary School")
+    finally:
+        schools.schools = real
     print(f"spine self-test: {fails} failure(s)")
     return 1 if fails else 0
 

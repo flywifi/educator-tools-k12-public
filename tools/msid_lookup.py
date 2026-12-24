@@ -1045,6 +1045,15 @@ def self_test() -> int:
                 return [(SCHOOLS_DIR / a / "schools.json").read_text(encoding="utf-8") for a in ("ocps", "lake")]
 
             start = disk()
+            src.write_text(_TSV_HEADER + "".join(good), encoding="utf-8")
+            import contextlib
+            try:
+                with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                    main(["--reconcile", "--confirm", "--no-index", "--msid-file", str(src), "--district", ""])
+                stopped = False
+            except SystemExit:
+                stopped = True
+            ck("an empty --district is an error, never 'all of them'", stopped and disk() == start)
             code, text = cli(good[:12], "--reconcile", "--confirm")            # Lake is missing from the file
             ck("all or nothing: one district refused means none is written, exit code 2",
                code == 2 and disk() == start and "[NOT WRITTEN]" in text and "BLOCKED" in text)
@@ -1228,8 +1237,10 @@ def main(argv: list[str] | None = None) -> int:
 
     msid_rows = load_msid_csv(cache_file)
     print(f"Loaded {len(msid_rows)} MSID rows from {cache_file} (as of {as_of})", file=sys.stderr)
-    districts = [d.strip().zfill(2) for d in (args.district or "").split(",") if d.strip()] \
-        or list(DISTRICT_NAMES.keys())
+    districts = list(DISTRICT_NAMES) if args.district is None else \
+        [d.strip().zfill(2) for d in args.district.split(",") if d.strip()]
+    if not districts:
+        p.error("--district is empty; leave it out to check every district")
 
     if args.inspect:
         cols = list(msid_rows[0].keys()) if msid_rows else []
