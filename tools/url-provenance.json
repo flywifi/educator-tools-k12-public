@@ -176,32 +176,6 @@
       "note": "Confirmed LIVE (HTTP 200) by seed_probe on the user's machine 2026-06-28."
     },
     {
-      "url": "https://www.fldoe.org/accountability/data-sys/school-fin-data/master-school-id-files.stml",
-      "status": "exists_bot_blocked",
-      "checked": "2026-08-16",
-      "note": "Real FLDOE page but returns HTTP 403 to scripts (bot protection) — confirmed by seed_probe 2026-06-28. NOT the MSID data itself; the authoritative machine-readable source is the eds.fldoe.org EDS app (browser-save). Do NOT present as a download.",
-      "observed": {
-        "http_status": 403,
-        "title": null,
-        "reason": "HTTP 403 — confirms the recorded bot-blocked status",
-        "checked_at": "2026-08-16T23:08:25Z",
-        "by": "tools/verify_urls.py"
-      }
-    },
-    {
-      "url": "https://www.fldoe.org/core/fileparse.php/7584/urlt/MasterSchoolID.csv",
-      "status": "unverified",
-      "note": "FABRICATED FLDOE download URL. 403s / does not exist. Retained only so the auto-fetch path is honestly flagged; the reliable path is the saved EDS page.",
-      "checked": "2026-08-16",
-      "observed": {
-        "http_status": 403,
-        "title": null,
-        "reason": "HTTP 403 — the host refuses scripted clients, which is NOT evidence the path exists; this host 403s unknown paths identically",
-        "checked_at": "2026-08-16T23:08:27Z",
-        "by": "tools/verify_urls.py"
-      }
-    },
-    {
       "url": "https://www.ed.gov/feed",
       "status": "unverified",
       "note": "Example/placeholder feed URL in verify_feeds.py; not confirmed.",

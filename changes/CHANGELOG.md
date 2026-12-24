@@ -32,6 +32,10 @@ All notable changes to the Teacher Operating System (TOS) ecosystem. Format foll
   `macos-15` is run on `macos-26` with an empty PATH before the bundle is packed (`docs/MACOS.md`).
 
 ### Fixed
+- **Source registries re-checked** (`canonical-sources/registries/`): the MSID source points at
+  FLDOE's EDS (the old page is 404); FAST at its current `/best/` page; the House education committee
+  at its 2026-2028 ID; ASN marked live (it was wrongly 'likely defunct'); the 6A entry relabelled to the
+  chapter it is (6A-1); the FEAPs entry noted as live. Two dead MSID addresses dropped from `tools/url-provenance.json`.
 - **School IDs re-checked against FLDOE and the federal school lists** (all 7 district `schools.json`,
   2026-12-24). Before: 55 state IDs sat on two or more schools. Now every ID belongs to one school; 23
   schools are marked closed and 3 consolidated, with dates. 12 schools the matcher couldn't place were

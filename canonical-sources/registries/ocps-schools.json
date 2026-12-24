@@ -2,7 +2,7 @@
   "_comment": "Source-currency registry (domain: ocps-schools). Watches the authoritative sources behind the OCPS school + program index (canonical-sources/schools/ocps/) so open/close + magnet/choice program changes are caught between refreshes. tools/source_currency.py classifies each source's freshness; standards/program changes stay ADVISORY + human-verified. FLDOE MSID is canonical for the school list/status; OCPS School Choice for programs.",
   "domain": "ocps-schools",
   "version": "0.1.0",
-  "updated": "2026-06-26",
+  "updated": "2026-12-24",
   "authority_note": "FLDOE MSID is authoritative for the FL school list + open/closed status; OCPS School Choice is authoritative for magnet/choice programs. Confirm any open/close or program change on these PRIMARY sources before updating the index.",
   "freshness_policy": {
     "stale_age_days": 180,
@@ -22,8 +22,8 @@
   "sources": [
     {
       "id": "fldoe-msid",
-      "url": "https://www.fldoe.org/accountability/data-sys/school-fin-data/master-school-id-files.stml",
-      "label": "FLDOE Master School ID (MSID) files",
+      "url": "https://eds.fldoe.org/EDS/MasterSchoolID/",
+      "label": "FLDOE Master School ID (EDS) — School Verification Report download",
       "category": "directory",
       "authority": "primary",
       "type": "page",
@@ -31,15 +31,15 @@
         "etag": null,
         "last_modified": null,
         "content_sha256": null,
-        "last_checked": "2026-06-28T00:00:00+00:00",
-        "last_status": null,
+        "last_checked": "2026-12-24T00:00:00+00:00",
+        "last_status": 200,
         "effective_date": null,
         "superseded_by": null,
-        "fetch_prong": null,
-        "last_checked_note": "normalised 2026-08-16 from the bare date 2026-06-28; midnight UTC is what the age math already inferred"
+        "fetch_prong": "direct",
+        "last_checked_note": "URL updated 2026-12-24; content baseline pending owner approval"
       },
-      "probe_status": "needs_browser_save",
-      "probe_note": "[2026-06-28] direct fetch fails (bot-blocked, no archive); MSID DATA is obtained via the eds.fldoe.org EDS app browser-save — see canonical-sources/schools/HARVESTING.md",
+      "probe_status": "live_page_no_feed",
+      "probe_note": "[2026-12-24] live (200, direct request): the old fldoe.org MSID page is 404. Downloads -> 'School Verification Report' is the full list (tools/msid_lookup.py --fetch); it lists staff, so never commit it.",
       "verified": false
     },
     {

@@ -2,7 +2,7 @@
   "_comment": "Source-currency registry (domain: florida-standards). The EXTERNAL counterpart to tools/registry-sources.json (which watches internal files): this lists authoritative WEB sources to monitor for freshness. tools/source_currency.py fetches each (conditional GET), classifies a freshness state (current/changed/superseded/removed_404/stale_age/unreachable/uncertain), and reports a stale-source list with a reason + recommended action. Standards/legal/program changes are ADVISORY + human-verified — never auto-applied, never fabricated. Seeded from shared/standards/resources/florida/sources.json watch_pages. After a human approves a change, run `source_currency.py --update-baselines --domain florida-standards` to record the new etag/last_modified/content_sha256.",
   "domain": "florida-standards",
   "version": "0.1.0",
-  "updated": "2026-06-27",
+  "updated": "2026-12-24",
   "authority_note": "PRIMARY sources only count for a confirmed change (CPALMS, FLDOE, FL Legislature, FL Admin Code, WIDA, district boards). Secondary sources are discovery-only and route to gaps, never results.",
   "freshness_policy": {
     "stale_age_days": 365,
@@ -110,14 +110,13 @@
         "fetch_prong": "wayback",
         "last_checked_note": "normalised 2026-08-16 from the bare date 2026-06-28; midnight UTC is what the age math already inferred"
       },
-      "probe_status": "archived_recent",
-      "probe_note": "[2026-06-28] direct fetch blocked; usable RECENT Wayback snapshot (44d old) — re-verify against live before relying",
-      "verified": false,
-      "url_moved_to": "http://web.archive.org/web/20260515174726/https://www.fldoe.org/teaching/professional-dev/the-fl-educator-accomplished-practices.stml"
+      "probe_status": "live_page_no_feed",
+      "probe_note": "[2026-12-24] live (200, read through a crawler service): the page is there (fldoe.org refuses scripted requests from cloud IPs). An observation: the state above, from June's archived copy, was not updated.",
+      "verified": false
     },
     {
       "id": "fldoe-fast",
-      "url": "https://www.fldoe.org/accountability/assessments/k-12-student-assessment/fast/",
+      "url": "https://www.fldoe.org/accountability/assessments/k-12-student-assessment/best/",
       "label": "Florida Assessment of Student Thinking (FAST) — statewide progress monitoring",
       "category": "standards",
       "authority": "primary",
@@ -125,26 +124,22 @@
       "state": {
         "etag": null,
         "last_modified": null,
-        "content_sha256": "bb8120740def2f25a46dbf244c48ed14933b44695d380737b99319b10ef87537",
-        "last_checked": "2026-06-28T00:00:00+00:00",
+        "content_sha256": null,
+        "last_checked": "2026-12-24T00:00:00+00:00",
         "last_status": 200,
         "effective_date": null,
         "superseded_by": null,
-        "fetch_prong": "browser_headers",
-        "last_checked_note": "normalised 2026-08-16 from the bare date 2026-06-28; midnight UTC is what the age math already inferred"
+        "fetch_prong": "crawler",
+        "last_checked_note": "URL updated 2026-12-24; content baseline pending owner approval"
       },
-      "probe_status": "redirected",
-      "probe_note": "[2026-06-28] redirected to https://www.fldoe.org/accountability/assessments/k-12-student-assessment/best/ (HTML, not a feed)",
-      "verified": false,
-      "url_moved_to": "https://www.fldoe.org/accountability/assessments/k-12-student-assessment/best/",
-      "supersession_flag": [
-        "archived"
-      ]
+      "probe_status": "live_page_no_feed",
+      "probe_note": "[2026-12-24] live (200, read through a crawler service): FAST now lives at /best/ (page title 'FAST Assessments'); FAST is current, so the 2026-06 'archived' flag was wrong.",
+      "verified": false
     },
     {
       "id": "fl-admin-code-6a",
       "url": "https://www.flrules.org/gateway/ChapterHome.asp?Chapter=6A-1",
-      "label": "FL Administrative Code Chapter 6A — Education rules",
+      "label": "FL Administrative Code Chapter 6A-1 — Finance and Administration (State Board of Education rules)",
       "category": "legislation",
       "authority": "primary",
       "type": "page",
@@ -160,10 +155,7 @@
         "last_checked_note": "normalised 2026-08-16 from the bare date 2026-06-28; midnight UTC is what the age math already inferred"
       },
       "probe_status": "redirected",
-      "probe_note": "[2026-06-28] redirected to https://flrules.org/gateway/ChapterHome.asp?Chapter=6A-1 (HTML, not a feed)",
-      "supersession_flag": [
-        "repealed"
-      ],
+      "probe_note": "[2026-12-24] live (200, read through a crawler service); an observation, so the state above was not updated. This is chapter 6A-1 only. Its page lists individual repealed rules, which trips the 'repealed' keyword; the chapter itself is current.",
       "verified": false,
       "url_moved_to": "https://flrules.org/gateway/ChapterHome.asp?Chapter=6A-1"
     },
@@ -191,26 +183,25 @@
     },
     {
       "id": "fl-house-education",
-      "url": "https://www.myfloridahouse.gov/Sections/Committees/committeesdetail.aspx?CommitteeId=3210",
-      "label": "FL House Education & Employment Committee — bill filings and hearing agendas",
+      "url": "https://www.flhouse.gov/Sections/Committees/committeesdetail.aspx?CommitteeId=3389",
+      "label": "FL House Education & Employment Committee (2026-2028 term) — bill filings and hearing agendas",
       "category": "legislation",
       "authority": "secondary",
       "type": "page",
       "state": {
         "etag": null,
         "last_modified": null,
-        "content_sha256": "f1f6e48c34a6747025cb35dc9da450aba75246fe970f4d6e9cf3502486f6f1eb",
-        "last_checked": "2026-06-28T00:00:00+00:00",
+        "content_sha256": null,
+        "last_checked": "2026-12-24T00:00:00+00:00",
         "last_status": 200,
         "effective_date": null,
         "superseded_by": null,
-        "fetch_prong": "browser_headers",
-        "last_checked_note": "normalised 2026-08-16 from the bare date 2026-06-28; midnight UTC is what the age math already inferred"
+        "fetch_prong": "crawler",
+        "last_checked_note": "URL updated 2026-12-24; content baseline pending owner approval"
       },
-      "probe_status": "redirected",
-      "probe_note": "[2026-06-28] redirected to https://www.flhouse.gov/ (HTML, not a feed)",
-      "verified": false,
-      "url_moved_to": "https://www.flhouse.gov/"
+      "probe_status": "live_page_no_feed",
+      "probe_note": "[2026-12-24] live (200, read through a crawler service): the 2026-2028 Education & Employment Committee page. The House renumbers committees every two-year term, so this ID changes each November of an even year.",
+      "verified": false
     },
     {
       "id": "wida-standards",
@@ -236,7 +227,7 @@
     },
     {
       "id": "asn-standards",
-      "url": "http://asn.desire2learn.com/resources/ASNJurisdiction/FL",
+      "url": "https://asn.desire2learn.com/resources/ASNJurisdiction/FL",
       "label": "Achievement Standards Network — FL jurisdiction (machine-readable RDF/JSON-LD)",
       "category": "standards",
       "authority": "secondary",
@@ -244,18 +235,17 @@
       "state": {
         "etag": null,
         "last_modified": null,
-        "content_sha256": "6469eec0d297ff4a5f82444c1f32d4c78ec8085e5d93853a7150e22066bf38cd",
-        "last_checked": "2026-06-28T00:00:00+00:00",
+        "content_sha256": null,
+        "last_checked": "2026-12-24T00:00:00+00:00",
         "last_status": 200,
         "effective_date": null,
         "superseded_by": null,
-        "fetch_prong": "wayback",
-        "last_checked_note": "normalised 2026-08-16 from the bare date 2026-06-28; midnight UTC is what the age math already inferred"
+        "fetch_prong": "direct",
+        "last_checked_note": "URL updated 2026-12-24; content baseline pending owner approval"
       },
-      "probe_status": "archived_only_stale",
-      "probe_note": "[2026-06-28] recovered ONLY from an OLD Wayback snapshot (4136d old) — STALE, likely defunct",
-      "verified": false,
-      "url_moved_to": "http://web.archive.org/web/20150302080252/http://asn.desire2learn.com:80/resources/ASNJurisdiction/FL"
+      "probe_status": "live_page_no_feed",
+      "probe_note": "[2026-12-24] live (200, direct request): last modified 2026-08-20. ASN is active; the 2026-06 'likely defunct' note came from a failed direct fetch.",
+      "verified": false
     }
   ]
 }
