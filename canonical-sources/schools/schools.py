@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -51,8 +52,31 @@ def schools(district: str | None = None) -> list[dict]:
             s["_district"] = idx.get("district_name")
             s["_district_key"] = idx["_district_key"]
             s["_completeness"] = idx.get("completeness", "seed")
+            # Volusia's file lists programs as plain names; every reader expects objects.
+            s["programs"] = [p if isinstance(p, dict) else {"program_name": str(p)} for p in s.get("programs") or []]
             rows.append(s)
     return rows
+
+
+def by_msid(msid: str | None) -> dict | None:
+    """The one school with this state ID. A placeholder (DDXXXX) or a blank never resolves: several
+    schools share each placeholder, so the first match would be somebody else's school."""
+    msid = str(msid or "").strip()
+    if not re.fullmatch(r"[0-9]{6}", msid):
+        return None
+    hits = [s for s in schools() if s.get("msid") == msid]
+    return hits[0] if len(hits) == 1 else None
+
+
+def listed_in(msid: str | None) -> dict | None:
+    """The entry without an ID of its own whose note lists this state ID: 480065 is one campus of
+    "UCP Charter School - Orlando". Used when by_msid() finds no entry of its own."""
+    msid = str(msid or "").strip()
+    if not re.fullmatch(r"[0-9]{6}", msid):
+        return None
+    hits = [s for s in schools() if not re.fullmatch(r"[0-9]{6}", s.get("msid") or "")
+            and msid in re.findall(r"\b[0-9]{6}\b", s.get("id_note") or "")]
+    return hits[0] if len(hits) == 1 else None
 
 
 def _has_program(s: dict, ptypes: set[str]) -> bool:
@@ -71,7 +95,9 @@ def query(district=None, level=None, type=None, status=None, magnet=False, find=
         rows = [s for s in rows if _has_program(s, {"magnet", "choice"})]
     if find:
         q = find.lower()
-        rows = [s for s in rows if q in (s.get("school_name", "").lower()) or q == s.get("msid", "")]
+        rows = [s for s in rows if q == s.get("msid", "") or any(
+            q in n.lower() for n in [s.get("school_name", ""), s.get("school_display_name") or "",
+                                     s.get("official_name") or "", *(s.get("former_names") or [])])]
     return rows
 
 
@@ -95,7 +121,10 @@ def stats() -> dict:
 
 def _fmt(s: dict) -> str:
     progs = ", ".join(p.get("program_name", "?") for p in s.get("programs", [])) or "-"
-    return f"{s.get('msid','?'):8} [{s.get('status','?'):10}] {s.get('school_name','?')}  ({'/'.join(s.get('levels') or [])})  programs: {progs}"
+    extra = "".join(f"  {k}: {v}" for k, v in (("since", s.get("status") != "open" and s.get("status_effective")),
+                                               ("formerly", "; ".join(s.get("former_names") or [])),
+                                               ("note", s.get("id_note"))) if v)
+    return f"{s.get('msid','?'):8} [{s.get('status','?'):12}] {s.get('school_name','?')}  ({'/'.join(s.get('levels') or [])})  programs: {progs}{extra}"
 
 
 def main(argv) -> int:

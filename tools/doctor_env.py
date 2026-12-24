@@ -219,10 +219,11 @@ def check_mcp() -> dict:
     # fresh clone with no database at all.
     try:
         sys.path.insert(0, str(ROOT / "tools"))
-        from offline_index import drift_report
+        from offline_index import OLD_DB, db_current, drift_report
         rep = drift_report()
         why = rep.get("reason") or "sources changed since the manifest was written"
-        out["offline_index_fresh"] = ("yes — sources match the committed manifest"
+        out["offline_index_fresh"] = (f"NO — {OLD_DB}" if not rep.get("stale") and db_current() is False else
+                                      "yes — sources match the committed manifest"
                                       if not rep.get("stale") else
                                       f"NO — {why}; run: python tools/offline_index.py --build "
                                       f"&& commit index-manifest.json")

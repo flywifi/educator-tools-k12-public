@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -41,12 +42,31 @@ def _resolve_school(msid: str | None) -> dict | None:
         return None
     try:
         import schools  # type: ignore
-        for s in schools.schools():
-            if s.get("msid") == msid:
-                return s
+        # A placeholder (DDXXXX) never resolves: several schools share it. An ID that only an entry's
+        # note lists (one campus of a school with several official IDs) resolves to that entry.
+        return schools.by_msid(msid) or schools.listed_in(msid)
     except Exception:
         return None
-    return None
+
+
+def _words(name: str | None) -> set[str]:
+    return set(re.findall(r"[a-z0-9]+", (name or "").lower())) - {"school", "the", "of"}
+
+
+def _school_doubts(school: dict, saved_name: str | None) -> list[str]:
+    """What a teacher should look at about a saved school that does resolve. State IDs were corrected
+    in December 2026, so an ID saved before that can now belong to a differently named school."""
+    out = []
+    names = [school.get("school_name"), school.get("school_display_name"), school.get("official_name"),
+             *(school.get("former_names") or [])]
+    mine = _words(saved_name)
+    if mine and not any(mine <= _words(n) or _words(n) <= mine for n in names if n):
+        out.append(f"the saved ID now belongs to {school.get('school_name')}, and the profile says {saved_name}")
+    if school.get("status") not in (None, "open"):
+        out.append(f"{school.get('school_name')} is {school.get('status')}"
+                   + (f" since {school['status_effective']}" if school.get("status_effective") else "")
+                   + (f". {school['id_note']}" if school.get("id_note") else ""))
+    return out
 
 
 def _resolve_handoffs(profile: dict) -> list[dict]:
@@ -84,7 +104,8 @@ def snapshot() -> dict:
         "teacher": {"display_name": teacher.get("display_name"), "district": teacher.get("district"),
                     "school_msid": teacher.get("school_msid")},
         "school": ({"msid": school.get("msid"), "name": school.get("school_name"),
-                    "status": school.get("status"), "programs": [p.get("program_name") for p in school.get("programs", [])]}
+                    "status": school.get("status"),
+                    "doubts": _school_doubts(school, teacher.get("school_name")), "programs": [p.get("program_name") for p in school.get("programs", [])]}
                    if school else {"resolved": False, "gap": "school_msid not found in canonical-sources/schools/"}),
         "roles": [{"role": r.get("role"), "primary": r.get("primary", False),
                    "provenance": r.get("provenance"), "confidence": r.get("confidence")} for r in roles],
@@ -141,6 +162,8 @@ def confirmation_checklist(snap: dict | None = None) -> dict:
     if not snap["school"].get("name"):
         items.append({"field": "school", "why": snap["school"].get("gap", "unresolved"),
                       "action": "set a valid school_msid (canonical-sources/schools/)"})
+    items += [{"field": "school", "why": why, "action": "look the school up again and confirm it"}
+              for why in snap["school"].get("doubts") or []]
     for h in snap["handoffs"]:
         if h["gap"]:
             items.append({"field": f"handoff: {h['what']} -> {h['counterparty_role']}", "why": h["gap"],

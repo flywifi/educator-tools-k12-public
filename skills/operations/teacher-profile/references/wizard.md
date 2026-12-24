@@ -18,6 +18,9 @@ Keep it short — smaller is more robust; depth can be added later.
 ## Flow
 1. **Who & where** — display name; school (offer a lookup by name → MSID via
    `python3 tools/offline_index.py --school "<name>"`; data: `canonical-sources/schools/`); district.
+   If the row isn't `status=open`, or has an `id_note`, read that out and confirm before saving the MSID.
+   Never save an ID that ends in `XXXX`: several schools share it. Save one of the IDs the note lists, or
+   leave the MSID empty.
    **Always ask school type** (public / magnet / charter / virtual / home-ed / private — and if
    private, whether it enrolls FL scholarship students); resolve the rule-set from
    `canonical-sources/school-types.json` and tell the teacher what it means for her (why: standards

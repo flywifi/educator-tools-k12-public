@@ -6,6 +6,17 @@ All notable changes to the Teacher Operating System (TOS) ecosystem. Format foll
 ## [Unreleased]
 
 ### Added
+- **School lookups show open/closed status and find former names** (`tools/offline_index.py --school`,
+  the `lookup_school` tool, `schools.py --find`). Until now a closed school came back looking open, and a
+  renamed school couldn't be found under the name people still use. New optional fields in
+  `schools.json`: `former_names`, `official_name`, `id_note`, `id_evidence`, `decision_id`. The setup
+  wizard confirms a school that isn't open and never saves a placeholder ID.
+- **The local index rebuilds itself when it is older than the data** (`tools/offline_index.py`). After an
+  update, a copy run from a git checkout kept answering from its old index while `--verify` said
+  "fresh". Lookups and the tool server now notice and rebuild; the bundle and pack builders refresh it
+  before copying; packaged copies are left alone.
+- **The setup check flags a saved school that changed** (`shared/graph/spine.py --confirm`): the saved ID
+  now belongs to a differently named school, or the school has closed.
 - **CI on macOS 27 and Windows** (`ci.yml`): the `macos` job adds GitHub's `xcode-27` image, and a new
   `windows` job runs the same subset (bar the Linux-only watcher). **`SECURITY.md`** gives a private way to report a vulnerability.
   The security scanners are pinned to exact versions (`tools/requirements-security.txt`).
@@ -15,6 +26,9 @@ All notable changes to the Teacher Operating System (TOS) ecosystem. Format foll
   `macos-15` is run on `macos-26` with an empty PATH before the bundle is packed (`docs/MACOS.md`).
 
 ### Fixed
+- **A placeholder school ID no longer resolves to the wrong school** (`schools.by_msid`,
+  `shared/graph/spine.py`): a profile that had saved `48XXXX` resolved to whichever entry came first.
+- **`harvest_all.py` no longer reports codes as missing when it could not read the index**: it says so.
 - **School IDs: level-aware matching that is safe to re-run** (`tools/msid_lookup.py`). The 2026-06
   matcher stripped "Elementary/Middle/High" before matching, so same-name schools at different levels
   collided: 55 state IDs sat on two or more schools, in all seven districts. Levels are now kept, exact

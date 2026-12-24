@@ -27,6 +27,7 @@ in CI and on a fresh clone, not silently served from an out-of-date index.
 CLI:
   python3 tools/offline_index.py --build                       # rebuild db + write the manifest
   python3 tools/offline_index.py --verify                      # exit 1 if the index is stale
+  python3 tools/offline_index.py --self-test                   # offline checks of the stale-index rebuild
   python3 tools/offline_index.py --stats                       # row counts + token-savings + freshness
   python3 tools/offline_index.py --course "Precalculus"
   python3 tools/offline_index.py --school "Boone" --district 48
@@ -40,8 +41,10 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import sqlite3
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -171,10 +174,98 @@ def drift_report() -> dict:
             "added": sorted(added), "removed": sorted(removed), "current": sorted(unchanged)}
 
 
+def _fingerprint(files: dict) -> str:
+    """One hash over {source path: sha256} and over this builder: new data or a new index layout
+    both make an existing db out of date."""
+    try:
+        builder = _sha256(Path(__file__))
+    except OSError:                       # a compiled copy has no .py beside it
+        builder = "compiled"
+    h = hashlib.sha256(builder.encode("ascii") + b"\n")
+    for rel in sorted(files):
+        h.update(f"{rel}\0{files[rel]}\n".encode("utf-8"))
+    return h.hexdigest()
+
+
+OLD_DB = ("sources match the manifest, but offline.db was built from OLDER data — run --build "
+          "(a lookup, or the tool server at start-up, rebuilds it by itself).")
+
+
+def fingerprint() -> str:
+    """What a db built right now, from the source files on disk, would record."""
+    return _fingerprint({p.relative_to(ROOT).as_posix(): _sha256(p) for p in source_files()})
+
+
+def packaged(man: dict | None = None) -> bool:
+    """A shipped copy (Desktop bundle, teacher pack): it carries the db and the manifest but not all
+    of the sources, and it is not a git checkout. Nothing can be rebuilt there."""
+    man = man or read_manifest() or {}
+    return not (ROOT / ".git").exists() and any(not (ROOT / rel).exists() for rel in man.get("sources", {}))
+
+
+def db_current() -> bool | None:
+    """Was offline.db built from the data beside it? In a checkout that is the source files on disk;
+    in a packaged copy it is the manifest that shipped with it. A db that cannot be read (cut short,
+    damaged) counts as not current. None = cannot tell: no db, a db another program has locked, or a
+    source file that cannot be read."""
+    if not DB.exists():
+        return None
+    man = read_manifest()
+    try:
+        want = (_fingerprint({rel: x.get("sha256", "") for rel, x in man["sources"].items()})
+                if packaged(man) else fingerprint())
+    except OSError:
+        return None
+    try:
+        conn = sqlite3.connect(DB)
+        try:
+            row = conn.execute("SELECT value FROM idx_meta WHERE key='fingerprint'").fetchone()
+        finally:
+            conn.close()
+    except sqlite3.Error as exc:
+        return None if "locked" in str(exc) else False
+    return bool(row) and row[0] == want
+
+
+def ensure_current() -> bool:
+    """Rebuild a db that is older than the data beside it: the state `git pull` leaves behind, where
+    the sources and the manifest are new but the gitignored db is not, so every lookup kept serving
+    the old data while --verify said "fresh". Builds beside the db and swaps it in, so a reader sees
+    the old index or the new one, never half of one. Returns True if it rebuilt. Never raises,
+    whatever goes wrong: an old answer with a warning beats no answer."""
+    fresh = DB.with_name(f"offline.new.{os.getpid()}.db")       # two rebuilds at once never share a file
+    try:
+        if db_current() is not False:
+            return False
+        if packaged():
+            print("[offline_index] this copy's index does not match the data it shipped with; "
+                  "install it again.", file=sys.stderr)
+            return False
+        for left in DB.parent.glob("offline.new.*.db"):         # a rebuild that was killed
+            if time.time() - left.stat().st_mtime > 600:
+                left.unlink(missing_ok=True)
+        import contextlib
+        with contextlib.redirect_stdout(sys.stderr):          # stdout may be a protocol wire
+            build(fresh)
+        os.replace(fresh, DB)
+        print("[offline_index] the index was older than the data; rebuilt it.", file=sys.stderr)
+        return True
+    except Exception as exc:
+        print(f"[offline_index] the index is older than the data and could not be rebuilt "
+              f"({exc.__class__.__name__}: {exc}); run: python3 tools/offline_index.py --build", file=sys.stderr)
+        return False
+    finally:
+        try:
+            fresh.unlink(missing_ok=True)
+        except OSError:
+            pass
+
+
 def verify(as_json: bool = False) -> int:
     rep = drift_report()
+    old_db = db_current() is False
     if as_json:
-        print(json.dumps(rep, indent=2))
+        print(json.dumps({**rep, "db_current": db_current()}, indent=2))
     elif rep.get("reason"):
         print(f"index freshness: {rep['reason']}")
     elif rep["stale"]:
@@ -182,17 +273,23 @@ def verify(as_json: bool = False) -> int:
         for k in ("changed", "added", "removed"):
             if rep[k]:
                 print(f"  {k}: {', '.join(rep[k])}")
+    elif old_db:
+        print(OLD_DB)
     else:
         note = "" if DB.exists() else "  (note: sources match, but offline.db is not built here — run --build)"
         print("index fresh — all sources match the manifest." + note)
-    return 1 if rep.get("stale") else 0
+    return 1 if (rep.get("stale") or old_db) else 0
 
 
 # --------------------------------------------------------------------------- build
-def build() -> int:
-    DB.parent.mkdir(parents=True, exist_ok=True)
-    DB.unlink(missing_ok=True)
-    conn = sqlite3.connect(DB)
+def build(target: Path | None = None) -> int:
+    """Build the index into offline.db and write the manifest. With `target`, build the same index
+    into that file and leave the manifest alone: an automatic rebuild (ensure_current) must never
+    touch a committed file."""
+    db = target or DB
+    db.parent.mkdir(parents=True, exist_ok=True)
+    db.unlink(missing_ok=True)
+    conn = sqlite3.connect(db)
     fts = _fts5_ok(conn)
     V = "VIRTUAL TABLE" if fts else "TABLE"
     using = "USING fts5" if fts else ""
@@ -231,9 +328,13 @@ def build() -> int:
         counts["courses"] = n
 
         # ---- schools ----
-        conn.execute(f"CREATE {V} schools {using}(msid UNINDEXED, school_name, district UNINDEXED, "
+        # `status` carries its date ("closed 2026-06-30"). `aka` holds display, official and former names
+        # and IS searched, so "Cypress Park" finds Sally Ride Elementary. `id_note` is the line a teacher needs
+        # when a school merged, reopened under a new ID, or covers several official IDs.
+        conn.execute(f"CREATE {V} schools {using}(msid UNINDEXED, school_name, status UNINDEXED, aka, "
+                     f"id_note UNINDEXED, district UNINDEXED, "
                      f"type UNINDEXED, levels UNINDEXED, grades UNINDEXED, locale, programs)" if fts else
-                     "CREATE TABLE schools (msid TEXT, school_name TEXT, district TEXT, type TEXT, levels TEXT, grades TEXT, locale TEXT, programs TEXT)")
+                     "CREATE TABLE schools (msid TEXT, school_name TEXT, status TEXT, aka TEXT, id_note TEXT, district TEXT, type TEXT, levels TEXT, grades TEXT, locale TEXT, programs TEXT)")
         n = 0
         for sf in _school_files():
             doc = json.loads(sf.read_text(encoding="utf-8"))
@@ -242,9 +343,16 @@ def build() -> int:
                 progs = ", ".join(
                     (p.get("program_name", "") if isinstance(p, dict) else str(p))
                     for p in s.get("programs", []))
-                conn.execute("INSERT INTO schools VALUES (?,?,?,?,?,?,?,?)",
-                             (s.get("msid", ""), s.get("school_name", ""), dnum, s.get("type", ""),
-                              ",".join(s.get("levels", [])), s.get("grades", ""), s.get("locale", "") or "", progs))
+                name, status = s.get("school_name", ""), s.get("status", "") or ""
+                if status != "open" and s.get("status_effective"):
+                    status += " " + s["status_effective"]
+                aka = "; ".join(dict.fromkeys(
+                    n for n in [s.get("school_display_name"), s.get("official_name"),
+                                *(s.get("former_names") or [])] if n and n != name))
+                conn.execute("INSERT INTO schools VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                             (s.get("msid", ""), name, status, aka, s.get("id_note", "") or "", dnum,
+                              s.get("type", ""), ",".join(s.get("levels", [])), s.get("grades", ""),
+                              s.get("locale", "") or "", progs))
                 n += 1
         counts["schools"] = n
 
@@ -302,12 +410,16 @@ def build() -> int:
         conn.execute("INSERT INTO idx_meta VALUES ('built_at', ?)", (built_at,))
         conn.execute("INSERT INTO idx_meta VALUES ('engine', ?)", (engine,))
         conn.execute("INSERT INTO idx_meta VALUES ('counts', ?)", (json.dumps(counts),))
+        conn.execute("INSERT INTO idx_meta VALUES ('fingerprint', ?)", (fingerprint(),))
         conn.commit()
     finally:
         conn.close()
+    total = sum(counts.values())
+    if target is not None:
+        print(f"Built {db.name} [{engine}] — {total} rows: {counts}")
+        return 0
     # commit-tracked fingerprint of exactly what we just indexed (the freshness baseline)
     write_manifest(counts)
-    total = sum(counts.values())
     print(f"Built {DB.relative_to(ROOT)} [{engine}] — {total} rows: {counts}; "
           f"wrote {MANIFEST.relative_to(ROOT)}")
     return 0
@@ -365,6 +477,100 @@ def _q(table, search_cols, text, filters, limit):
         conn.close()
 
 
+def compact_schools(rows: list[dict]) -> list[dict]:
+    """Drop `aka` and `id_note` when empty (nearly always), so an ordinary school row stays short."""
+    return [{k: v for k, v in r.items() if v or k not in ("aka", "id_note")} for r in rows]
+
+
+def self_test() -> int:
+    """Offline. Builds the real corpus twice into a temp folder; touches nothing in the repo."""
+    import shutil
+    import tempfile
+    global DB, MANIFEST, ROOT
+    fails = 0
+
+    def ck(name: str, ok: bool) -> None:
+        nonlocal fails
+        print(("PASS " if ok else "FAIL ") + name)
+        fails += 0 if ok else 1
+
+    def meta(sql: str) -> None:
+        conn = sqlite3.connect(DB)
+        conn.execute(sql)
+        conn.commit()
+        conn.close()
+
+    real_db, real_manifest, real_root = DB, MANIFEST, ROOT
+    tmp = Path(tempfile.mkdtemp(prefix="index-st-"))
+    try:
+        DB = tmp / "db" / "offline.db"
+        MANIFEST = tmp / "index-manifest.json"        # lists what is on disk here, so this also runs in a packaged copy
+        MANIFEST.write_text(json.dumps({"sources": {p.relative_to(ROOT).as_posix(): {"sha256": _sha256(p)}
+                                                    for p in source_files()}}), encoding="utf-8")
+        before = MANIFEST.read_bytes()
+        ck("no db here: cannot tell, so nothing is rebuilt", db_current() is None and ensure_current() is False)
+        import contextlib
+        import io
+        with contextlib.redirect_stdout(io.StringIO()):
+            build(DB)
+        ck("a build into another file is current, and does not rewrite the committed manifest",
+           db_current() is True and ensure_current() is False and MANIFEST.read_bytes() == before)
+        meta("UPDATE idx_meta SET value='built-from-older-data' WHERE key='fingerprint'")
+        ck("an index built from older data is noticed", db_current() is False)
+
+        def refresh() -> tuple[bool, str, str]:
+            out, err = io.StringIO(), io.StringIO()
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                did = ensure_current()
+            return did, out.getvalue(), err.getvalue()
+
+        old_bytes, real_replace = DB.read_bytes(), os.replace
+
+        def refuse(*_a):
+            raise PermissionError("in use")
+        os.replace = refuse
+        try:
+            did, out, err = refresh()
+        finally:
+            os.replace = real_replace
+        ck("a rebuild that fails raises nothing, keeps the old index, says so, and leaves no file behind",
+           not did and "could not be rebuilt" in err and DB.read_bytes() == old_bytes
+           and [f.name for f in DB.parent.iterdir()] == ["offline.db"])
+        killed = DB.parent / "offline.new.1.db"
+        killed.write_bytes(b"left by a killed rebuild")
+        os.utime(killed, (time.time() - 3600,) * 2)
+        did, out, err = refresh()
+        ck("...and rebuilt on the next lookup: the manifest untouched, a killed rebuild's file cleared away",
+           did and db_current() is True and [f.name for f in DB.parent.iterdir()] == ["offline.db"]
+           and MANIFEST.read_bytes() == before)
+        ck("a rebuild writes nothing to stdout (it can be the tool server's protocol wire)", out == "" and err)
+        meta("DELETE FROM idx_meta WHERE key='fingerprint'")
+        ck("an index from before this check existed counts as out of date", db_current() is False)
+        DB.write_bytes(b"cut short")
+        ck("an index that cannot be read (cut short, damaged) is rebuilt too",
+           db_current() is False and refresh()[0] and db_current() is True)
+        same_data, real_sha = fingerprint(), _sha256
+        globals()["_sha256"] = lambda p: "another builder" if p == Path(__file__) else real_sha(p)
+        try:
+            ck("a changed index builder counts as out of date even when no data changed",
+               fingerprint() != same_data and db_current() is False)
+        finally:
+            globals()["_sha256"] = real_sha
+        # A packaged copy: no .git, and the manifest lists sources that are not in it.
+        man = {"sources": {"not/in/this/copy.json": {"sha256": "0", "bytes": 0}}}
+        MANIFEST.write_text(json.dumps(man), encoding="utf-8")
+        ROOT = tmp
+        ck("a packaged copy whose index does not match its manifest says so, and is never rebuilt",
+           packaged() and db_current() is False and refresh()[0] is False and "install it again" in refresh()[2])
+        meta("UPDATE idx_meta SET value='" + _fingerprint({"not/in/this/copy.json": "0"}) + "' WHERE key='fingerprint'")
+        ck("a packaged copy whose index matches its manifest is current", db_current() is True)
+    finally:
+        DB, MANIFEST, ROOT = real_db, real_manifest, real_root
+        shutil.rmtree(tmp, ignore_errors=True)
+    print(f"offline_index self-test: {fails} failure(s)")
+    return 1 if fails else 0
+
+
 # --------------------------------------------------------------------------- stats + token quantification
 def _bytes_to_tokens(b: int) -> int:
     return round(b / CHARS_PER_TOKEN)
@@ -408,7 +614,7 @@ def stats() -> int:
           f"~{(1-250/_bytes_to_tokens(tot_corpus))*100:.2f}% reduction per reference need")
     rep = drift_report()
     fresh = ("no manifest (run --build)" if not rep.get("built")
-             else "STALE — run --build" if rep["stale"] else "fresh")
+             else "STALE — run --build" if rep["stale"] else OLD_DB if db_current() is False else "fresh")
     print(f"\nfreshness: {fresh} (vs {MANIFEST.relative_to(ROOT)})")
     return 0
 
@@ -426,21 +632,27 @@ def main(argv) -> int:
     ap.add_argument("--district"); ap.add_argument("--grade"); ap.add_argument("--subject")
     ap.add_argument("--limit", type=int, default=10)
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--self-test", action="store_true",
+                    help="offline checks of the out-of-date-index rebuild (temp folder only)")
     a = ap.parse_args(argv)
 
+    if a.self_test:
+        return self_test()
     if a.build:
         return build()
     if a.verify:
         return verify(as_json=a.json)
     if a.stats:
         return stats()
+    ensure_current()        # after an update, never answer from an index older than the data
     rows, label = None, ""
     try:
         if a.course is not None:
             rows = _q("courses", ["course_number", "title"], a.course, [], a.limit); label = "courses"
         elif a.school is not None:
             filt = [("district", a.district)] if a.district else []
-            rows = _q("schools", ["school_name", "locale", "programs"], a.school, filt, a.limit); label = "schools"
+            rows = compact_schools(_q("schools", ["school_name", "aka", "locale", "programs"],
+                                      a.school, filt, a.limit)); label = "schools"
         elif a.private is not None:
             rows = _q("private_schools", ["school_name", "head"], a.private, [], a.limit); label = "private_schools"
         elif a.standards is not None:
@@ -467,7 +679,8 @@ def main(argv) -> int:
     else:
         print(f"{len(rows)} {label} match(es):")
         for r in rows:
-            print("  " + "  ".join(f"{k}={v}" for k, v in r.items() if v)[:200])
+            # An id_note must arrive whole: "reopened as ..." cut short is worse than no note.
+            print("  " + "  ".join(f"{k}={v}" for k, v in r.items() if v)[:480 if label == "schools" else 200])
     return 0
 
 

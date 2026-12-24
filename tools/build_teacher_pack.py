@@ -250,8 +250,11 @@ def build_all(dist: Path = DIST) -> None:
     # committed sources. Same self-heal as mcp_server._ensure_index: build once, never assume.
     # W3 (R5.1): the first version copied it blind and died on the runner with FileNotFoundError.
     import offline_index
-    if not (ROOT / "canonical-sources" / "index" / "offline.db").exists():
+    if not (ROOT / "canonical-sources" / "index" / "offline.db").exists() or offline_index.drift_report().get("stale"):
         offline_index.build()
+    offline_index.ensure_current()      # an existing db can predate the data, and a pack cannot rebuild itself
+    if offline_index.db_current() is not True:
+        raise SystemExit("offline.db does not match the data; run: python3 tools/offline_index.py --build")
     if dist.exists():
         shutil.rmtree(dist)
     build_chatgpt(dist / "chatgpt-plugin")

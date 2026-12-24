@@ -17,6 +17,20 @@ campus, a transfer's destination). It is reference data, not a system of record.
 - `canonical-sources/schools/schools.py` — offline loader + query (list/filter by level/type/status, magnet lookup,
   MSID/name find, coverage stats).
 
+## Names, status and IDs
+- `school_name` is the name TOS shows. Where it differs from FLDOE's, FLDOE's is kept as
+  `official_name` ("WILLIAM S MAXEY ELEMENTARY" for Maxey Elementary School), and the re-check uses
+  it to tell a rename from an everyday name. `former_names` and `school_display_name` keep what
+  people still call the school. Both lookups search all of these.
+- `status` is `open`, `closed`, `planned`, or `consolidated` for a school that lives on inside
+  another (`id_note` says where); `status_effective` is the date.
+- An entry with no ID of its own (a virtual school with four official programs, a ninth-grade
+  campus) keeps the `DDXXXX` placeholder, and `id_note` lists the official IDs. A placeholder never
+  resolves to a school (`schools.by_msid`), because several entries share each one.
+- `id_evidence` says where a reviewed ID or name came from. When sources disagreed, or several
+  official schools fit, `decision_id` points to the decision record and its minority report in
+  `school-decisions.json` (`shared/context/minority-report.md`).
+
 ## How it stays current
 Schools open and close regularly, so the index is **monitored, not assumed**: the source-currency engine
 (`tools/source_currency.py` + `canonical-sources/registries/ocps-schools.json`) watches the MSID file and the OCPS

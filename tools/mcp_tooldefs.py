@@ -116,11 +116,14 @@ def _lookup_school(args: dict) -> dict:
         label = "private_schools"
     else:
         filters = [("district", str(args["district"]))] if args.get("district") else []
-        rows = _index_rows("schools", ["school_name", "locale", "programs"],
+        rows = _index_rows("schools", ["school_name", "aka", "locale", "programs"],
                            str(args["query"]), filters, _clamp_limit(args))
         label = "schools"
     if isinstance(rows, dict):
         return rows
+    if label == "schools":
+        import offline_index
+        rows = offline_index.compact_schools(rows)
     return {"index": label, "count": len(rows), "results": rows,
             "advisory": "Public, non-PII school/program data — confirm with the school."}
 
@@ -201,6 +204,11 @@ def _index_status(args: dict) -> dict:
             out["drift"] = offline_index.drift_report()
         except Exception as exc:
             out["drift"] = {"error": f"{exc.__class__.__name__}: {exc}"}
+        out["db_current"] = offline_index.db_current()      # False = built from older data than is here
+        if out["db_current"] is False and "error" not in out:
+            out["fix"] = ("this copy's index does not match the data it shipped with — install it again"
+                          if offline_index.packaged() else
+                          "the index is older than the data beside it — run: python3 tools/offline_index.py --build")
     else:
         out["fix"] = "run: python3 tools/offline_index.py --build"
     out["advisory"] = ("If drift shows changed/missing sources, results may be stale — "
@@ -473,6 +481,12 @@ def self_test() -> int:  # noqa: C901
                  "'CLARIFICATION-MUST-NEVER-LEAK','math','3')")
     conn.execute("CREATE TABLE courses (course_number TEXT, title TEXT)")
     conn.execute("INSERT INTO courses VALUES ('1200310','Algebra 1')")
+    conn.execute("CREATE TABLE schools (msid TEXT, school_name TEXT, status TEXT, aka TEXT, "
+                 "id_note TEXT, district TEXT, locale TEXT, programs TEXT)")
+    conn.execute("INSERT INTO schools VALUES ('480741','Sally Ride Elementary School','open',"
+                 "'Cypress Park Elementary School','','48','Orlando','')")
+    conn.execute("INSERT INTO schools VALUES ('481041','Meadow Woods Elementary School',"
+                 "'closed 2026-06-30','','','48','Orlando','')")
     conn.commit(), conn.close()
     real_db = offline_index.DB
     offline_index.DB = fixture_db
@@ -492,6 +506,15 @@ def self_test() -> int:  # noqa: C901
            and _clamp_limit({"limit": "x"}) == 5)
         ck("lookup_course_code works on the fixture",
            call_tool("lookup_course_code", {"query": "Algebra"})["count"] == 1)
+        r = call_tool("lookup_school", {"query": "Cypress Park"})
+        ck("lookup_school finds a school by its FORMER name", r["count"] == 1
+           and r["results"][0]["msid"] == "480741" and "id_note" not in r["results"][0])
+        r = call_tool("lookup_school", {"query": "Meadow Woods"})
+        ck("lookup_school shows a closed school as closed, with the date (empty aka dropped)",
+           r["results"][0]["status"] == "closed 2026-06-30" and "aka" not in r["results"][0])
+        r = call_tool("index_status", {})
+        ck("index_status: an index with no record of what it was built from is reported out of date",
+           r["db_current"] is False and ("--build" in r["fix"] or "install it again" in r["fix"]))
         ck("unknown tool -> structured error with the available list",
            "available" in call_tool("frobnicate", {}))
         ck("missing required arg -> structured error",

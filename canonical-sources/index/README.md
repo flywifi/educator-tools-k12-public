@@ -1,4 +1,4 @@
-<!-- last_reviewed: 2026-07-15 | owner: index-maintainer -->
+<!-- last_reviewed: 2026-12-24 | owner: index-maintainer -->
 # Offline reference index — zero-token lookups
 
 `tools/offline_index.py` builds a local SQLite **FTS5** index (`offline.db`, a gitignored,
@@ -12,7 +12,7 @@ python3 tools/offline_index.py --verify    # is the index stale vs its sources? 
 python3 tools/offline_index.py --stats     # row counts + token-savings + freshness
 python3 tools/offline_index.py --course "Precalculus Honors"
 python3 tools/offline_index.py --standards "fractions" --grade 3 --subject math
-python3 tools/offline_index.py --school "Boone" --district 48
+python3 tools/offline_index.py --school "Boone" --district 48   # former names match; shows open/closed
 python3 tools/offline_index.py --resource SC.5.P.10.1     # CPALMS toolkit links for a standard
 python3 tools/offline_index.py --source assessment        # authoritative data endpoints
 ```
@@ -48,7 +48,7 @@ chars/token), against the corpus you would otherwise have to load:
 | lookup | corpus tokens (if loaded) | measured lookup tokens | reduction |
 |---|---|---|---|
 | course code ("Precalculus") | 272,579 | **244** | 99.91% |
-| school ("Boone", district 48) | 93,728 | **95** | 99.90% |
+| school ("Boone", district 48) | 93,728 | **101** | 99.89% |
 | standards ("fractions", gr 3) | 469,986 | **344** | 99.93% |
 | toolkit resources (SC.5.P.10.1) | 169,368 | **191** | 99.89% |
 | data source ("assessment") | 7,236 | **155** | 97.86% |
@@ -78,8 +78,14 @@ indexed. Three things then keep the db honest:
 2. **The drift guard** (`tools/sync_check.py`, a CI hard gate) fails the build if the index is stale,
    naming the changed files and the one-line fix.
 3. **Producers self-heal:** the tools that regenerate an index source (`parse_fl_standards.py`,
-   `msid_lookup.py --apply`, and the harvest orchestrators) rebuild the index automatically, so the
+   `msid_lookup.py --reconcile --confirm`, and the harvest orchestrators) rebuild the index automatically, so the
    manifest travels with the data change.
+4. **Lookups self-heal:** the db records a fingerprint of the sources it was built from. A lookup
+   (`offline_index.py --school ...`) or the tool server at start-up rebuilds a db that is older than
+   the data beside it, which is what `git pull` leaves behind: new sources, new manifest, old db.
+   `--verify`, `--stats` and the `index_status` tool report that state too. A packaged copy (no git
+   checkout, some sources missing) is never rebuilt; it reports when its db and manifest disagree. The
+   bundle and pack builders refresh the db before they copy it.
 
 **The rule:** after editing any source in the table above, run `python3 tools/offline_index.py
 --build` and **commit `index-manifest.json`** alongside the data change. (Most producers do this for
@@ -112,7 +118,7 @@ you; the guard catches it if something didn't.)
   `sync_check` fails. Do not "soften" this back to a note — that reopens a silent bypass
   (`git rm` the manifest → guard goes quiet).
 - **Producers rebuild non-fatally with a `--no-index` escape hatch.** `parse_fl_standards.py`,
-  `msid_lookup.py --apply`, and the harvest tools rebuild after writing a source. `--no-index`
+  `msid_lookup.py --reconcile --confirm`, and the harvest tools rebuild after writing a source. `--no-index`
   skips it (for parse-only runs) — but then YOU must rebuild + commit the manifest, or CI reddens.
   A build hiccup only warns; it never fails the producer.
 - **`--build` is destructive + non-atomic:** it `unlink`s and fully recreates `offline.db`, and

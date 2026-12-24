@@ -97,6 +97,9 @@ jobs:
       - name: MCP tool-registry self-test (detail-strip, clamps, fabricated-code block, twins)
         run: python3 tools/mcp_tooldefs.py --self-test
 
+      - name: Offline-index self-test (an index older than its data is noticed and rebuilt; a packaged copy is not)
+        run: python3 tools/offline_index.py --self-test
+
       - name: MCP stdio-server self-test (frame shapes, error codes, stdout-purity twin)
         run: python3 tools/mcp_server.py --self-test
 
@@ -254,6 +257,8 @@ jobs:
           python3 tools/eval_evidence.py --self-test
           python3 tools/feeds_update.py --self-test
           python3 tools/msid_lookup.py --self-test
+          python3 tools/mcp_tooldefs.py --self-test
+          python3 tools/offline_index.py --self-test
 
   # The same subset on Windows, where the release build was the only thing that ever ran.
   windows:
@@ -295,6 +300,8 @@ jobs:
           python tools/eval_evidence.py --self-test
           python tools/feeds_update.py --self-test
           python tools/msid_lookup.py --self-test
+          python tools/mcp_tooldefs.py --self-test
+          python tools/offline_index.py --self-test
 
   supply-chain:
     runs-on: ubuntu-latest
