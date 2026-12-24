@@ -83,9 +83,10 @@ indexed. Three things then keep the db honest:
 4. **Lookups self-heal:** the db records a fingerprint of the sources it was built from. A lookup
    (`offline_index.py --school ...`) or the tool server at start-up rebuilds a db that is older than
    the data beside it, which is what `git pull` leaves behind: new sources, new manifest, old db.
-   `--verify`, `--stats` and the `index_status` tool report that state too. A packaged copy (no git
-   checkout, some sources missing) is never rebuilt; it reports when its db and manifest disagree. The
-   bundle and pack builders refresh the db before they copy it.
+   `--verify`, `--stats` and the `index_status` tool report that state too. Where files the manifest
+   lists are missing (a bundle, a pack, a sparse checkout) nothing is rebuilt by itself, because the db
+   there is the only copy of that data; a lookup says when the two disagree. The bundle and pack
+   builders refresh the db before they copy it.
 
 **The rule:** after editing any source in the table above, run `python3 tools/offline_index.py
 --build` and **commit `index-manifest.json`** alongside the data change. (Most producers do this for
@@ -121,10 +122,13 @@ you; the guard catches it if something didn't.)
   `msid_lookup.py --reconcile --confirm`, and the harvest tools rebuild after writing a source. `--no-index`
   skips it (for parse-only runs) — but then YOU must rebuild + commit the manifest, or CI reddens.
   A build hiccup only warns; it never fails the producer.
-- **`--build` is destructive + non-atomic:** it `unlink`s and fully recreates `offline.db`, and
-  `write_text` on the manifest isn't atomic. A crash mid-build leaves a partial db (fine — it's
-  regenerable) and an *unchanged* manifest (write happens only after a clean build), so `--verify`
-  correctly still reports stale. Don't move `write_manifest()` inside the build's `try` block.
-- **"index fresh" ≠ "db exists."** `--verify` checks sources-vs-manifest, not the db. On a fresh
-  clone it can say fresh before any `--build`; the query path still errors `index not built` until
-  you build. This is intended.
+- **Every build goes through `_swap_in()`:** it writes `offline.new.<pid>.db` and moves it over
+  `offline.db` when it is finished. Never write `offline.db` in place: a lookup that runs meanwhile takes
+  a half-written file for an old index and swaps its own over it, which wrecked both. A crash mid-build
+  leaves the old db and an *unchanged* manifest (written only after a clean build), so `--verify`
+  correctly still reports stale.
+- **The source hashes are taken before the first source is read**, and go into both the db and the
+  manifest. Taken afterwards, a file that changed during the build was recorded as indexed when it wasn't.
+- **"index fresh" ≠ "db exists."** `--verify` compares the sources with the manifest, and the db with
+  the sources when there is a db. On a fresh clone it can say fresh before any `--build`; the query path
+  still errors `index not built` until you build. This is intended.

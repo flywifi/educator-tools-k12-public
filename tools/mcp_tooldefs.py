@@ -206,9 +206,7 @@ def _index_status(args: dict) -> dict:
             out["drift"] = {"error": f"{exc.__class__.__name__}: {exc}"}
         out["db_current"] = offline_index.db_current()      # False = built from older data than is here
         if out["db_current"] is False and "error" not in out:
-            out["fix"] = ("this copy's index does not match the data it shipped with — install it again"
-                          if offline_index.packaged() else
-                          "the index is older than the data beside it — run: python3 tools/offline_index.py --build")
+            out["fix"] = offline_index.fix_hint()
     else:
         out["fix"] = "run: python3 tools/offline_index.py --build"
     out["advisory"] = ("If drift shows changed/missing sources, results may be stale — "

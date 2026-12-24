@@ -108,18 +108,21 @@ def _sha256(p: Path) -> str:
     return hashlib.sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
-def write_manifest(counts: dict) -> None:
+def _sources() -> dict:
+    """{path: {sha256, bytes}} of every source file on disk now. POSIX-style keys (forward slashes) so a
+    manifest built on Windows and verified on Linux/CI (or vice-versa) compares equal: str(relative_to)
+    would emit backslashes on Windows and make every path read as changed."""
+    return {p.relative_to(ROOT).as_posix(): {"sha256": _sha256(p), "bytes": p.stat().st_size}
+            for p in source_files()}
+
+
+def write_manifest(counts: dict, sources: dict) -> None:
     """Commit-tracked source-fingerprint for the gitignored offline.db (see module docstring).
     Deliberately contains ONLY source-derived, environment-independent data — the per-file sha256s
     and the (deterministic) row counts — and NOT the build timestamp or the fts5/like engine (both
     live in the db's idx_meta). That keeps the committed manifest stable: it changes if and only if a
     source's content changes, so a rebuild with no source change produces no diff and its git history
     means exactly "the index inputs changed here."""
-    # POSIX-style keys (forward slashes) so a manifest built on Windows and verified on Linux/CI
-    # (or vice-versa) compares equal — str(relative_to) would emit backslashes on Windows and make
-    # every path read as changed.
-    sources = {p.relative_to(ROOT).as_posix(): {"sha256": _sha256(p), "bytes": p.stat().st_size}
-               for p in source_files()}
     MANIFEST.write_text(json.dumps({
         "_comment": "Source-fingerprint manifest for the gitignored offline.db. Written by "
                     "tools/offline_index.py --build; enforced by tools/sync_check.py and "
@@ -174,16 +177,16 @@ def drift_report() -> dict:
             "added": sorted(added), "removed": sorted(removed), "current": sorted(unchanged)}
 
 
-def _fingerprint(files: dict) -> str:
-    """One hash over {source path: sha256} and over this builder: new data or a new index layout
+def _fingerprint(sources: dict) -> str:
+    """One hash over the source files' hashes and over this builder: new data or a new index layout
     both make an existing db out of date."""
     try:
         builder = _sha256(Path(__file__))
     except OSError:                       # a compiled copy has no .py beside it
         builder = "compiled"
     h = hashlib.sha256(builder.encode("ascii") + b"\n")
-    for rel in sorted(files):
-        h.update(f"{rel}\0{files[rel]}\n".encode("utf-8"))
+    for rel in sorted(sources):
+        h.update(f"{rel}\0{sources[rel].get('sha256', '')}\n".encode("utf-8"))
     return h.hexdigest()
 
 
@@ -193,27 +196,37 @@ OLD_DB = ("sources match the manifest, but offline.db was built from OLDER data 
 
 def fingerprint() -> str:
     """What a db built right now, from the source files on disk, would record."""
-    return _fingerprint({p.relative_to(ROOT).as_posix(): _sha256(p) for p in source_files()})
+    return _fingerprint(_sources())
 
 
-def packaged(man: dict | None = None) -> bool:
-    """A shipped copy (Desktop bundle, teacher pack): it carries the db and the manifest but not all
-    of the sources, and it is not a git checkout. Nothing can be rebuilt there."""
-    man = man or read_manifest() or {}
-    return not (ROOT / ".git").exists() and any(not (ROOT / rel).exists() for rel in man.get("sources", {}))
+def missing_sources() -> list[str]:
+    """Files the manifest lists that are not here. A shipped copy (Desktop bundle, teacher pack) carries
+    the db but not all of its sources; so do a sparse checkout and one where a file was deleted. A db
+    built from what is left would silently lose whole tables, so nothing is rebuilt there by itself."""
+    return [rel for rel in (read_manifest() or {}).get("sources", {}) if not (ROOT / rel).exists()]
+
+
+def fix_hint() -> str:
+    """What to do about a db that does not match the data beside it."""
+    gone = len(missing_sources())
+    return ("the index does not match the data beside it, and "
+            f"{gone} of the files it is built from {'is' if gone == 1 else 'are'} not here. An installed copy: "
+            "install it again. A git checkout: restore the files, or run python3 tools/offline_index.py --build "
+            "if you deleted them on purpose" if gone else
+            "the index is older than the data beside it; run: python3 tools/offline_index.py --build")
 
 
 def db_current() -> bool | None:
-    """Was offline.db built from the data beside it? In a checkout that is the source files on disk;
-    in a packaged copy it is the manifest that shipped with it. A db that cannot be read (cut short,
-    damaged) counts as not current. None = cannot tell: no db, a db another program has locked, or a
-    source file that cannot be read."""
-    if not DB.exists():
-        return None
+    """Was offline.db built from the data beside it? That is the source files on disk; where some are
+    not here (missing_sources), the manifest speaks for those. A db that cannot be read (cut short,
+    damaged) counts as not current. None = cannot tell: no db, no readable manifest, a db another
+    program has locked, or a source file that cannot be read."""
     man = read_manifest()
+    if not DB.exists() or man is None:
+        return None
     try:
-        want = (_fingerprint({rel: x.get("sha256", "") for rel, x in man["sources"].items()})
-                if packaged(man) else fingerprint())
+        gone = missing_sources()
+        want = _fingerprint({**_sources(), **{rel: man["sources"][rel] for rel in gone}})
     except OSError:
         return None
     try:
@@ -230,35 +243,26 @@ def db_current() -> bool | None:
 def ensure_current() -> bool:
     """Rebuild a db that is older than the data beside it: the state `git pull` leaves behind, where
     the sources and the manifest are new but the gitignored db is not, so every lookup kept serving
-    the old data while --verify said "fresh". Builds beside the db and swaps it in, so a reader sees
-    the old index or the new one, never half of one. Returns True if it rebuilt. Never raises,
-    whatever goes wrong: an old answer with a warning beats no answer."""
-    fresh = DB.with_name(f"offline.new.{os.getpid()}.db")       # two rebuilds at once never share a file
+    the old data while --verify said "fresh". Returns True if it rebuilt. Never raises, whatever goes
+    wrong: an old answer with a warning beats no answer. Reports on stderr only: stdout may be a
+    protocol wire."""
     try:
-        if db_current() is not False:
+        current = db_current()
+        if current is None and DB.exists() and read_manifest() is None:
+            print(f"[offline_index] {MANIFEST.name} is missing or damaged, so nobody can tell whether this index is "
+                  "current. Restore it, or install this copy again.", file=sys.stderr)
+        if current is not False:
             return False
-        if packaged():
-            print("[offline_index] this copy's index does not match the data it shipped with; "
-                  "install it again.", file=sys.stderr)
+        if missing_sources():
+            print(f"[offline_index] {fix_hint()}.", file=sys.stderr)
             return False
-        for left in DB.parent.glob("offline.new.*.db"):         # a rebuild that was killed
-            if time.time() - left.stat().st_mtime > 600:
-                left.unlink(missing_ok=True)
-        import contextlib
-        with contextlib.redirect_stdout(sys.stderr):          # stdout may be a protocol wire
-            build(fresh)
-        os.replace(fresh, DB)
+        _swap_in()
         print("[offline_index] the index was older than the data; rebuilt it.", file=sys.stderr)
         return True
     except Exception as exc:
         print(f"[offline_index] the index is older than the data and could not be rebuilt "
               f"({exc.__class__.__name__}: {exc}); run: python3 tools/offline_index.py --build", file=sys.stderr)
         return False
-    finally:
-        try:
-            fresh.unlink(missing_ok=True)
-        except OSError:
-            pass
 
 
 def verify(as_json: bool = False) -> int:
@@ -282,14 +286,52 @@ def verify(as_json: bool = False) -> int:
 
 
 # --------------------------------------------------------------------------- build
-def build(target: Path | None = None) -> int:
-    """Build the index into offline.db and write the manifest. With `target`, build the same index
-    into that file and leave the manifest alone: an automatic rebuild (ensure_current) must never
-    touch a committed file."""
-    db = target or DB
-    db.parent.mkdir(parents=True, exist_ok=True)
+def _swap_in() -> tuple[dict, str, dict]:
+    """Build a new index beside offline.db and put it in its place when it is finished, so a lookup that
+    runs meanwhile reads the old index or the new one, never half of one. Every build goes this way:
+    when --build still wrote offline.db in place, a lookup at that moment took the half-written file for
+    an old index, swapped its own over it, and both broke."""
+    DB.parent.mkdir(parents=True, exist_ok=True)
+    for left in DB.parent.glob("offline.new.*"):              # a build that was killed
+        try:
+            if time.time() - left.stat().st_mtime > 600:
+                left.unlink(missing_ok=True)
+        except OSError:                                         # another build just finished with it
+            pass
+    fresh = DB.with_name(f"offline.new.{os.getpid()}.db")       # two builds at once never share a file
+    try:
+        built = _build_into(fresh)
+        os.replace(fresh, DB)
+        return built
+    finally:
+        try:
+            fresh.unlink(missing_ok=True)
+        except OSError:
+            pass
+
+
+def build() -> int:
+    """--build: rebuild offline.db, then write the committed manifest from the same hashes."""
+    try:
+        counts, engine, sources = _swap_in()
+    except PermissionError as exc:
+        print(f"offline.db could not be replaced ({exc}). Close the program that is using it and run --build again.",
+              file=sys.stderr)
+        return 1
+    write_manifest(counts, sources)
+    print(f"Built {DB.relative_to(ROOT)} [{engine}] — {sum(counts.values())} rows: {counts}; "
+          f"wrote {MANIFEST.relative_to(ROOT)}")
+    return 0
+
+
+def _build_into(db: Path) -> tuple[dict, str, dict]:
+    """Write a complete index into `db`: (row counts, engine, the source hashes it stands for). Prints
+    nothing. The hashes are taken BEFORE the first file is read: a source that changes during the build
+    then leaves an index that counts as out of date, never old text under a new hash."""
+    sources = _sources()
     db.unlink(missing_ok=True)
     conn = sqlite3.connect(db)
+    conn.execute("PRAGMA journal_mode=MEMORY")                  # no journal file to leave behind if killed
     fts = _fts5_ok(conn)
     V = "VIRTUAL TABLE" if fts else "TABLE"
     using = "USING fts5" if fts else ""
@@ -410,19 +452,11 @@ def build(target: Path | None = None) -> int:
         conn.execute("INSERT INTO idx_meta VALUES ('built_at', ?)", (built_at,))
         conn.execute("INSERT INTO idx_meta VALUES ('engine', ?)", (engine,))
         conn.execute("INSERT INTO idx_meta VALUES ('counts', ?)", (json.dumps(counts),))
-        conn.execute("INSERT INTO idx_meta VALUES ('fingerprint', ?)", (fingerprint(),))
+        conn.execute("INSERT INTO idx_meta VALUES ('fingerprint', ?)", (_fingerprint(sources),))
         conn.commit()
     finally:
         conn.close()
-    total = sum(counts.values())
-    if target is not None:
-        print(f"Built {db.name} [{engine}] — {total} rows: {counts}")
-        return 0
-    # commit-tracked fingerprint of exactly what we just indexed (the freshness baseline)
-    write_manifest(counts)
-    print(f"Built {DB.relative_to(ROOT)} [{engine}] — {total} rows: {counts}; "
-          f"wrote {MANIFEST.relative_to(ROOT)}")
-    return 0
+    return counts, engine, sources
 
 
 # --------------------------------------------------------------------------- query
@@ -483,10 +517,12 @@ def compact_schools(rows: list[dict]) -> list[dict]:
 
 
 def self_test() -> int:
-    """Offline. Builds the real corpus twice into a temp folder; touches nothing in the repo."""
+    """Offline. Builds the real corpus a few times into a temp folder; touches nothing in the repo."""
+    import contextlib
+    import io
     import shutil
     import tempfile
-    global DB, MANIFEST, ROOT
+    global DB, MANIFEST
     fails = 0
 
     def ck(name: str, ok: bool) -> None:
@@ -500,72 +536,119 @@ def self_test() -> int:
         conn.commit()
         conn.close()
 
-    real_db, real_manifest, real_root = DB, MANIFEST, ROOT
+    def refresh() -> tuple[bool, str, str]:
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            did = ensure_current()
+        return did, out.getvalue(), err.getvalue()
+
+    def files() -> list[str]:
+        return sorted(f.name for f in DB.parent.iterdir())
+
+    @contextlib.contextmanager
+    def patched(obj, name: str, new):
+        was = getattr(obj, name)
+        setattr(obj, name, new)
+        try:
+            yield was
+        finally:
+            setattr(obj, name, was)
+
+    me = sys.modules[__name__]
+    real_db, real_manifest = DB, MANIFEST
     tmp = Path(tempfile.mkdtemp(prefix="index-st-"))
     try:
         DB = tmp / "db" / "offline.db"
         MANIFEST = tmp / "index-manifest.json"        # lists what is on disk here, so this also runs in a packaged copy
-        MANIFEST.write_text(json.dumps({"sources": {p.relative_to(ROOT).as_posix(): {"sha256": _sha256(p)}
-                                                    for p in source_files()}}), encoding="utf-8")
+        listed = {"sources": _sources()}
+        MANIFEST.write_text(json.dumps(listed), encoding="utf-8")
         before = MANIFEST.read_bytes()
         ck("no db here: cannot tell, so nothing is rebuilt", db_current() is None and ensure_current() is False)
-        import contextlib
-        import io
-        with contextlib.redirect_stdout(io.StringIO()):
-            build(DB)
-        ck("a build into another file is current, and does not rewrite the committed manifest",
+        _swap_in()
+        ck("a fresh index is current, and building it does not rewrite the committed manifest",
            db_current() is True and ensure_current() is False and MANIFEST.read_bytes() == before)
+        full = DB.read_bytes()
         meta("UPDATE idx_meta SET value='built-from-older-data' WHERE key='fingerprint'")
         ck("an index built from older data is noticed", db_current() is False)
 
-        def refresh() -> tuple[bool, str, str]:
-            out, err = io.StringIO(), io.StringIO()
-            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
-                did = ensure_current()
-            return did, out.getvalue(), err.getvalue()
-
-        old_bytes, real_replace = DB.read_bytes(), os.replace
+        old_bytes = DB.read_bytes()
 
         def refuse(*_a):
             raise PermissionError("in use")
-        os.replace = refuse
-        try:
+        with patched(os, "replace", refuse):
             did, out, err = refresh()
-        finally:
-            os.replace = real_replace
+            with contextlib.redirect_stderr(io.StringIO()) as told:
+                code = build()
         ck("a rebuild that fails raises nothing, keeps the old index, says so, and leaves no file behind",
-           not did and "could not be rebuilt" in err and DB.read_bytes() == old_bytes
-           and [f.name for f in DB.parent.iterdir()] == ["offline.db"])
-        killed = DB.parent / "offline.new.1.db"
-        killed.write_bytes(b"left by a killed rebuild")
-        os.utime(killed, (time.time() - 3600,) * 2)
+           not did and "could not be rebuilt" in err and DB.read_bytes() == old_bytes and files() == ["offline.db"])
+        ck("...and --build says the index is in use, exits 1 and leaves the manifest alone",
+           code == 1 and "could not be replaced" in told.getvalue() and MANIFEST.read_bytes() == before)
+        for name in ("offline.new.1.db", "offline.new.1.db-journal"):
+            (DB.parent / name).write_bytes(b"left by a killed rebuild")
+            os.utime(DB.parent / name, (time.time() - 3600,) * 2)
         did, out, err = refresh()
-        ck("...and rebuilt on the next lookup: the manifest untouched, a killed rebuild's file cleared away",
-           did and db_current() is True and [f.name for f in DB.parent.iterdir()] == ["offline.db"]
-           and MANIFEST.read_bytes() == before)
+        ck("...and rebuilt on the next lookup: the manifest untouched, a killed rebuild's files cleared away",
+           did and db_current() is True and files() == ["offline.db"] and MANIFEST.read_bytes() == before)
         ck("a rebuild writes nothing to stdout (it can be the tool server's protocol wire)", out == "" and err)
         meta("DELETE FROM idx_meta WHERE key='fingerprint'")
         ck("an index from before this check existed counts as out of date", db_current() is False)
         DB.write_bytes(b"cut short")
         ck("an index that cannot be read (cut short, damaged) is rebuilt too",
            db_current() is False and refresh()[0] and db_current() is True)
-        same_data, real_sha = fingerprint(), _sha256
-        globals()["_sha256"] = lambda p: "another builder" if p == Path(__file__) else real_sha(p)
-        try:
-            ck("a changed index builder counts as out of date even when no data changed",
-               fingerprint() != same_data and db_current() is False)
-        finally:
-            globals()["_sha256"] = real_sha
-        # A packaged copy: no .git, and the manifest lists sources that are not in it.
-        man = {"sources": {"not/in/this/copy.json": {"sha256": "0", "bytes": 0}}}
-        MANIFEST.write_text(json.dumps(man), encoding="utf-8")
-        ROOT = tmp
-        ck("a packaged copy whose index does not match its manifest says so, and is never rebuilt",
-           packaged() and db_current() is False and refresh()[0] is False and "install it again" in refresh()[2])
-        meta("UPDATE idx_meta SET value='" + _fingerprint({"not/in/this/copy.json": "0"}) + "' WHERE key='fingerprint'")
-        ck("a packaged copy whose index matches its manifest is current", db_current() is True)
+
+        # A lookup in the middle of --build: it must read the finished old index, and break nothing.
+        seen = []
+
+        def lookup_meanwhile(conn):                    # _fts5_ok: the first step after the new file is opened
+            fts = first_step(conn)
+            seen.append((files(), db_current(), refresh()[0], len(_q("standards", ["statement"], "fractions", None, 5))))
+            return fts
+        with patched(me, "_fts5_ok", lookup_meanwhile) as first_step:
+            _swap_in()
+        ck("a lookup during a build reads the whole old index, and the build still finishes",
+           seen and seen[0][0] == ["offline.db", f"offline.new.{os.getpid()}.db"] and seen[0][1] is True
+           and seen[0][2] is False and seen[0][3] > 0 and db_current() is True and files() == ["offline.db"])
+
+        # A source that changes while the index is being built.
+        with patched(me, "_sha256", _sha256) as real_sha:
+            first = source_files()[0]
+
+            def edit_meanwhile(conn):
+                me._sha256 = lambda p: "edited" if p == first else real_sha(p)
+                return first_step(conn)
+            with patched(me, "_fts5_ok", edit_meanwhile) as first_step:
+                _swap_in()
+            ck("a source changed during the build: the index counts as out of date, so the next lookup rebuilds it",
+               db_current() is False)
+            me._sha256 = real_sha
+            ck("...and without the change it is current", db_current() is True)
+            me._sha256 = lambda p: "another builder" if p == Path(__file__) else real_sha(p)
+            ck("a changed index builder counts as out of date even when no data changed", db_current() is False)
+
+        # Copies that do not hold every source: a bundle or pack (with or without a .git folder in it), a
+        # sparse checkout, a deleted file. The index there is the only copy of that data.
+        gone = "not/in/this/copy.json"
+        MANIFEST.write_text(json.dumps({"sources": {**listed["sources"], gone: {"sha256": "0"}}}), encoding="utf-8")
+        held = DB.read_bytes()
+        did, out, err = refresh()
+        ck("sources missing, index does not match: it is left as it is, with a line saying what to do",
+           missing_sources() == [gone] and db_current() is False and not did
+           and "install it again" in err and DB.read_bytes() == held)
+        meta("UPDATE idx_meta SET value='" + _fingerprint({**listed["sources"], gone: {"sha256": "0"}})
+             + "' WHERE key='fingerprint'")
+        ck("sources missing, index matches the manifest: current, and nothing is said", db_current() is True
+           and refresh() == (False, "", ""))
+        with patched(me, "_sha256", _sha256) as real_sha:
+            me._sha256 = lambda p: "edited" if p == first else real_sha(p)
+            ck("sources missing and another one edited: the lookup says the index does not hold the edit",
+               db_current() is False and "does not match" in refresh()[2])
+        DB.write_bytes(full)
+        MANIFEST.write_text('{"sources": {', encoding="utf-8")
+        did, out, err = refresh()
+        ck("a damaged manifest: the index is left as it is, and the lookup says it cannot tell",
+           db_current() is None and not did and "missing or damaged" in err and DB.read_bytes() == full)
     finally:
-        DB, MANIFEST, ROOT = real_db, real_manifest, real_root
+        DB, MANIFEST = real_db, real_manifest
         shutil.rmtree(tmp, ignore_errors=True)
     print(f"offline_index self-test: {fails} failure(s)")
     return 1 if fails else 0

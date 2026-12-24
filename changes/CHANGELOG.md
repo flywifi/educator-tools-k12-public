@@ -20,7 +20,9 @@ All notable changes to the Teacher Operating System (TOS) ecosystem. Format foll
 - **The local index rebuilds itself when it is older than the data** (`tools/offline_index.py`). After an
   update, a copy run from a git checkout kept answering from its old index while `--verify` said
   "fresh". Lookups and the tool server now notice and rebuild; the bundle and pack builders refresh it
-  before copying; packaged copies are left alone.
+  before copying. Every build, `--build` included, now writes a new file and swaps it in, so a lookup at
+  the same moment never sees half an index. Where source files are missing (a bundle, a pack) the index
+  is never replaced, because it is the only copy of that data.
 - **The setup check flags a saved school that changed** (`shared/graph/spine.py --confirm`): the saved ID
   now belongs to a differently named school, or the school has closed.
 - **CI on macOS 27 and Windows** (`ci.yml`): the `macos` job adds GitHub's `xcode-27` image, and a new
