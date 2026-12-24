@@ -4,7 +4,7 @@
   "counts": {
     "standards": 6574,
     "courses": 4607,
-    "schools": 712,
+    "schools": 705,
     "private_schools": 508,
     "toolkit_resources": 1445,
     "data_sources": 62
@@ -35,32 +35,32 @@
       "bytes": 882431
     },
     "canonical-sources/schools/brevard/schools.json": {
-      "sha256": "3b79aecc3a722e76c2600adbf446e480176bf5b374d77ef1cf158f547d37163e",
-      "bytes": 47311
+      "sha256": "4f581604af96c0c021833c3ab7403f1864c23553da265fda8f0533aee5aa9948",
+      "bytes": 50134
     },
     "canonical-sources/schools/lake/schools.json": {
-      "sha256": "cc580eb5ee6de7a19965788f1ef0721d48d9fe51e8d6760d3d8a12264cf0f69d",
-      "bytes": 29645
+      "sha256": "eaca59a830b6f48a58ed175733cfb4ffb52d3fed7dcfe8cb345aac0492353c09",
+      "bytes": 30787
     },
     "canonical-sources/schools/ocps/schools.json": {
-      "sha256": "e001ca5d311ae8607e7e9663c3f342c52072d1a554772f4fabbf0eba1373fab9",
-      "bytes": 106336
+      "sha256": "383200c52b2821f347bc274ac9ec76f66f3c9513c217ec88c8812a1423ada979",
+      "bytes": 110581
     },
     "canonical-sources/schools/osceola/schools.json": {
-      "sha256": "68acfb74bc8e5c0a3b16275d645bd04070d29b88f2548a36275440d6e305fe6b",
-      "bytes": 43608
+      "sha256": "f97c1157c5d7fed6da1baffe395dc504e76518a82c75ba8f6a439682a2e8f367",
+      "bytes": 46264
     },
     "canonical-sources/schools/polk/schools.json": {
-      "sha256": "15bed7fae3a4e2391313a945f20084d9d94795ff8dcc7bf1f033312b5271f0ee",
-      "bytes": 69225
+      "sha256": "2c7b99d0bd2ad06d35d9dffc244f10f91f5b311095cb5e71516815d593b59cc0",
+      "bytes": 73987
     },
     "canonical-sources/schools/seminole/schools.json": {
-      "sha256": "88e7bd96b404d1a5b7cf4507ae0dbbf34b9ae4c1493cab1d4a896f3bff5d9367",
-      "bytes": 41335
+      "sha256": "8b4af12b64c9b78de98fd6d2d865c5b1edb7945b07497a01693d6be11bd406c2",
+      "bytes": 43771
     },
     "canonical-sources/schools/volusia/schools.json": {
-      "sha256": "aabf99839a34354e7e03fc89075cab5ecb568d994c145d3cf1655de052733bde",
-      "bytes": 37453
+      "sha256": "8bfdda99f97ce088dce6adb527610e1922cd2c1c7aa217b9cff64a70747488ee",
+      "bytes": 38661
     },
     "canonical-sources/schools/private/private-schools-consolidated.json": {
       "sha256": "414d8bcf6a514f2c0d71e4bb9db8621fcbb7bb957c501bcf053af8c2e1c26946",

@@ -6,6 +6,12 @@ All notable changes to the Teacher Operating System (TOS) ecosystem. Format foll
 ## [Unreleased]
 
 ### Added
+- **Decision records with minority reports for contested schools**
+  (`canonical-sources/schools/school-decisions.json`, 31 records): where sources disagreed or several
+  official schools fit, the choice, the reason, the reading that was not chosen and who could settle it.
+  `canonical-sources/schools/decide.py` builds one; `shared/context/source-roles.json` gains a
+  `school_identity` claim type. **`schools.py --check`** runs in CI: no ID on two schools, every entry
+  without an ID says why, every decision link and record is sound.
 - **School lookups show open/closed status and find former names** (`tools/offline_index.py --school`,
   the `lookup_school` tool, `schools.py --find`). Until now a closed school came back looking open, and a
   renamed school couldn't be found under the name people still use. New optional fields in
@@ -26,6 +32,15 @@ All notable changes to the Teacher Operating System (TOS) ecosystem. Format foll
   `macos-15` is run on `macos-26` with an empty PATH before the bundle is packed (`docs/MACOS.md`).
 
 ### Fixed
+- **School IDs re-checked against FLDOE and the federal school lists** (all 7 district `schools.json`,
+  2026-12-24). Before: 55 state IDs sat on two or more schools. Now every ID belongs to one school; 23
+  schools are marked closed and 3 consolidated, with dates. 12 schools the matcher couldn't place were
+  found under another name, 4 took FLDOE's current name, 7 old-name duplicates were merged (old names
+  stay searchable), 14 entries with no single ID say why and name the official IDs, and 20 schools got
+  the town FLDOE gives. **If you set up a profile before this release, pick your school again: the saved
+  ID may belong to another school.** The raw FLDOE file is not committed (it lists staff).
+- **`schools.py --status`, `--magnet` and `--find` no longer stop with an error** on Volusia schools whose
+  programs are listed as plain names.
 - **A placeholder school ID no longer resolves to the wrong school** (`schools.by_msid`,
   `shared/graph/spine.py`): a profile that had saved `48XXXX` resolved to whichever entry came first.
 - **`harvest_all.py` no longer reports codes as missing when it could not read the index**: it says so.

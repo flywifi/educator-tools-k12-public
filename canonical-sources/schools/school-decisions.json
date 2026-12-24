@@ -1,0 +1,1206 @@
+{
+  "_comment": "Decision records for school entries where sources disagreed or several official schools fit, each with the reading that was not chosen (its minority report). A person decided each one; canonical-sources/schools/decide.py puts it in the shape of shared/context/decision.schema.json and ranks disagreeing sources through shared/context/sot_resolver.py (claim type school_identity). A school entry points here with decision_id. A record whose entry was removed says so and stays, so the removal can be re-examined. `escalate` marks the ones an office or person outside this repo still has to answer. A correction is a new record, not an edit. Policy: shared/context/minority-report.md.",
+  "updated": "2026-12-24",
+  "human_review_required": true,
+  "decisions": [
+    {
+      "decision_id": "dec-school-48-orange-county-virtual-school-ocvs",
+      "claim": "Which state ID belongs to 'Orange County Virtual School (OCVS)' (Orange County)?",
+      "claim_type": "school_identity",
+      "context_ref": null,
+      "decision_log": {
+        "chosen_interpretation": "None of its own. Four state IDs: 487023 OCVS Digital Academy, 487004 Virtual Franchise, 487001 Virtual Instruction Program, 487006 course offerings.",
+        "why_it_won": "Each official ID is its own school or program in FLDOE's list, and one entry cannot carry several. By source: fldoe_msid outranks seed_list for this claim type.",
+        "winning_scope": "state",
+        "winning_source": "fldoe_msid",
+        "supporting_claim_ids": [],
+        "supporting_source_ids": [
+          "FLDOE School Verification Report, 2026-12-24"
+        ],
+        "confidence": "high"
+      },
+      "conflicts": [
+        {
+          "source_a": "fldoe_msid (FLDOE School Verification Report, 2026-12-24)",
+          "source_b": "seed_list (the 2026-06 seed list in this repository)",
+          "conflict_summary": "None of its own. Four state IDs: 487023 OCVS Digital Academy, 487004 Virtual Franchise, 487001 Virtual Instruction Program, 487006 course offerings.  VS  480206, as the 2026-06 list had it. FLDOE gives that ID to ORANGE COUNTY PREPARATORY ACADEMY CHARTER.",
+          "materiality": "low",
+          "affected_claim_ids": []
+        }
+      ],
+      "failed_to_merge": [
+        {
+          "interpretation_a": "None of its own. Four state IDs: 487023 OCVS Digital Academy, 487004 Virtual Franchise, 487001 Virtual Instruction Program, 487006 course offerings.",
+          "interpretation_b": "One entry for each official ID.",
+          "why_not_mergeable": "Each official ID is its own school or program in Florida's list. One entry cannot carry several, and picking one would be a guess."
+        }
+      ],
+      "residual_uncertainty": [
+        {
+          "statement": "A teacher there has no state ID to save that leads back to this entry.",
+          "what_would_resolve_it": "Split the entry into its official schools when the missing schools are added.",
+          "impact_if_wrong": "Their profile shows no school status or programs."
+        }
+      ],
+      "minority_report_required": true,
+      "escalate": false,
+      "resolved_by": "maintainer review, 2026-12-24; sources ranked by shared/context/sot_resolver.py",
+      "human_review_required": true
+    },
+    {
+      "decision_id": "dec-school-48-orlando-science-charter-schools",
+      "claim": "Which state ID belongs to 'Orlando Science Charter Schools' (Orange County)?",
+      "claim_type": "school_identity",
+      "context_ref": null,
+      "decision_log": {
+        "chosen_interpretation": "None of its own. Three schools: 480200 Elementary, 480103 K-8, 480089 Middle/High.",
+        "why_it_won": "Each official ID is its own school or program in FLDOE's list, and one entry cannot carry several. By source: fldoe_msid outranks seed_list for this claim type.",
+        "winning_scope": "state",
+        "winning_source": "fldoe_msid",
+        "supporting_claim_ids": [],
+        "supporting_source_ids": [
+          "FLDOE School Verification Report, 2026-12-24"
+        ],
+        "confidence": "high"
+      },
+      "conflicts": [
+        {
+          "source_a": "fldoe_msid (FLDOE School Verification Report, 2026-12-24)",
+          "source_b": "seed_list (the 2026-06 seed list in this repository)",
+          "conflict_summary": "None of its own. Three schools: 480200 Elementary, 480103 K-8, 480089 Middle/High.  VS  480200, as the 2026-06 list had it. FLDOE gives that ID to ORLANDO SCIENCE ELEMENTARY CHARTER.",
+          "materiality": "low",
+          "affected_claim_ids": []
+        }
+      ],
+      "failed_to_merge": [
+        {
+          "interpretation_a": "None of its own. Three schools: 480200 Elementary, 480103 K-8, 480089 Middle/High.",
+          "interpretation_b": "One entry for each official ID.",
+          "why_not_mergeable": "Each official ID is its own school or program in Florida's list. One entry cannot carry several, and picking one would be a guess."
+        }
+      ],
+      "residual_uncertainty": [
+        {
+          "statement": "A teacher there has no state ID to save that leads back to this entry.",
+          "what_would_resolve_it": "Split the entry into its official schools when the missing schools are added.",
+          "impact_if_wrong": "Their profile shows no school status or programs."
+        }
+      ],
+      "minority_report_required": true,
+      "escalate": false,
+      "resolved_by": "maintainer review, 2026-12-24; sources ranked by shared/context/sot_resolver.py",
+      "human_review_required": true
+    },
+    {
+      "decision_id": "dec-school-48-ucp-charter-school-orlando",
+      "claim": "Which state ID belongs to 'UCP Charter School - Orlando' (Orange County)?",
+      "claim_type": "school_identity",
+      "context_ref": null,
+      "decision_log": {
+        "chosen_interpretation": "None of its own. Seven campuses, each with its own state ID: 480065 Downtown, 480070 Pine Hills, 480068 West Orange, 480090 East, 480184 Bailes, 480183 Transitional Learning, 481013 Immersive Learning.",
+        "why_it_won": "Each official ID is its own school or program in FLDOE's list, and one entry cannot carry several.",
+        "winning_scope": "state",
+        "winning_source": "fldoe_msid",
+        "supporting_claim_ids": [],
+        "supporting_source_ids": [
+          "FLDOE School Verification Report, 2026-12-24"
+        ],
+        "confidence": "high"
+      },
+      "conflicts": [],
+      "failed_to_merge": [
+        {
+          "interpretation_a": "None of its own. Seven campuses, each with its own state ID: 480065 Downtown, 480070 Pine Hills, 480068 West Orange, 480090 East, 480184 Bailes, 480183 Transitional Learning, 481013 Immersive Learning.",
+          "interpretation_b": "One entry for each official ID.",
+          "why_not_mergeable": "Each official ID is its own school or program in Florida's list. One entry cannot carry several, and picking one would be a guess."
+        }
+      ],
+      "residual_uncertainty": [
+        {
+          "statement": "A teacher there has no state ID to save that leads back to this entry.",
+          "what_would_resolve_it": "Split the entry into its official schools when the missing schools are added.",
+          "impact_if_wrong": "Their profile shows no school status or programs."
+        }
+      ],
+      "minority_report_required": true,
+      "escalate": false,
+      "resolved_by": "maintainer review, 2026-12-24; sources ranked by shared/context/sot_resolver.py",
+      "human_review_required": true
+    },
+    {
+      "decision_id": "dec-school-48-alternative-education-center",
+      "claim": "Which state ID belongs to 'Alternative Education Center' (Orange County)?",
+      "claim_type": "school_identity",
+      "context_ref": null,
+      "decision_log": {
+        "chosen_interpretation": "None of its own. An umbrella: each alternative site has its own state ID, for example 481811 Acceleration East and 481841 Acceleration West.",
+        "why_it_won": "Each official ID is its own school or program in FLDOE's list, and one entry cannot carry several.",
+        "winning_scope": "state",
+        "winning_source": "fldoe_msid",
+        "supporting_claim_ids": [],
+        "supporting_source_ids": [
+          "FLDOE School Verification Report, 2026-12-24",
+          "the OCPS website, as the 2026-06 list cited it (page and date not recorded)"
+        ],
+        "confidence": "medium"
+      },
+      "conflicts": [],
+      "failed_to_merge": [
+        {
+          "interpretation_a": "None of its own. An umbrella: each alternative site has its own state ID, for example 481811 Acceleration East and 481841 Acceleration West.",
+          "interpretation_b": "One entry for each official ID.",
+          "why_not_mergeable": "Each official ID is its own school or program in Florida's list. One entry cannot carry several, and picking one would be a guess."
+        }
+      ],
+      "residual_uncertainty": [
+        {
+          "statement": "A teacher there has no state ID to save that leads back to this entry.",
+          "what_would_resolve_it": "Split the entry into its official schools when the missing schools are added.",
+          "impact_if_wrong": "Their profile shows no school status or programs."
+        }
+      ],
+      "minority_report_required": true,
+      "escalate": false,
+      "resolved_by": "maintainer review, 2026-12-24; sources ranked by shared/context/sot_resolver.py",
+      "human_review_required": true
+    },
+    {
+      "decision_id": "dec-school-48-pinecrest-academy-of-orlando",
+      "claim": "Which state ID belongs to 'Pinecrest Academy of Orlando' (Orange County)?",
+      "claim_type": "school_identity",
+      "context_ref": null,
+      "decision_log": {
+        "chosen_interpretation": "None of its own. Florida lists four open Pinecrest schools in Orlando and none has this name: 480155 Pinecrest Preparatory Charter, 480203 Pinecrest Creek Charter, 480238 Pinecrest Academy Avalon, 480283 Pinecrest Collegiate Academy. A fifth, 480162, closed in 2012.",
+        "why_it_won": "The name points to two of the four schools and the grade span to a third, so any ID would be a guess.",
+        "winning_scope": "state",
+        "winning_source": "fldoe_msid",
+        "supporting_claim_ids": [],
+        "supporting_source_ids": [
+          "FLDOE School Verification Report, 2026-12-24",
+          "NCES Common Core of Data school directory, every school year 1986 to 2023, read 2026-12-24"
+        ],
+        "confidence": "medium"
+      },
+      "conflicts": [],
+      "failed_to_merge": [
+        {
+          "interpretation_a": "None of its own. Florida lists four open Pinecrest schools in Orlando and none has this name: 480155 Pinecrest Preparatory Charter, 480203 Pinecrest Creek Charter, 480238 Pinecrest Academy Avalon, 480283 Pinecrest Collegiate Academy. A fifth, 480162, closed in 2012.",
+          "interpretation_b": "480238 Pinecrest Academy Avalon or 480283 Pinecrest Collegiate Academy: of the four, their names are the closest.",
+          "why_not_mergeable": "They are different schools from the one the grade span points to."
+        },
+        {
+          "interpretation_a": "None of its own. Florida lists four open Pinecrest schools in Orlando and none has this name: 480155 Pinecrest Preparatory Charter, 480203 Pinecrest Creek Charter, 480238 Pinecrest Academy Avalon, 480283 Pinecrest Collegiate Academy. A fifth, 480162, closed in 2012.",
+          "interpretation_b": "480155 Pinecrest Preparatory Charter: the entry says K-8, and by FLDOE's grade codes 480155 is the only K-8 of the four.",
+          "why_not_mergeable": "It is a different school from the two the name points to."
+        }
+      ],
+      "residual_uncertainty": [
+        {
+          "statement": "Which of the four the 2026-06 list meant is unknown.",
+          "what_would_resolve_it": "The OCPS charter-school list, or someone who knows the school.",
+          "impact_if_wrong": "A teacher there has no ID to save until this is settled."
+        }
+      ],
+      "minority_report_required": true,
+      "escalate": true,
+      "resolved_by": "maintainer review, 2026-12-24; sources ranked by shared/context/sot_resolver.py",
+      "human_review_required": true
+    },
+    {
+      "decision_id": "dec-school-49-osceola-technical-college",
+      "claim": "Which state ID belongs to 'Osceola Technical College' (Osceola County)?",
+      "claim_type": "school_identity",
+      "context_ref": null,
+      "decision_log": {
+        "chosen_interpretation": "None of its own. Three campuses: 490861 Kissimmee, 490950 St. Cloud, 490951 Poinciana.",
+        "why_it_won": "Each official ID is its own school or program in FLDOE's list, and one entry cannot carry several. By source: fldoe_msid outranks seed_list for this claim type.",
+        "winning_scope": "state",
+        "winning_source": "fldoe_msid",
+        "supporting_claim_ids": [],
+        "supporting_source_ids": [
+          "FLDOE School Verification Report, 2026-12-24"
+        ],
+        "confidence": "high"
+      },
+      "conflicts": [
+        {
+          "source_a": "fldoe_msid (FLDOE School Verification Report, 2026-12-24)",
+          "source_b": "seed_list (the 2026-06 seed list in this repository)",
+          "conflict_summary": "None of its own. Three campuses: 490861 Kissimmee, 490950 St. Cloud, 490951 Poinciana.  VS  490081, as the 2026-06 list had it. FLDOE gives that ID to OSCEOLA HIGH SCHOOL.",
+          "materiality": "low",
+          "affected_claim_ids": []
+        }
+      ],
+      "failed_to_merge": [
+        {
+          "interpretation_a": "None of its own. Three campuses: 490861 Kissimmee, 490950 St. Cloud, 490951 Poinciana.",
+          "interpretation_b": "One entry for each official ID.",
+          "why_not_mergeable": "Each official ID is its own school or program in Florida's list. One entry cannot carry several, and picking one would be a guess."
+        }
+      ],
+      "residual_uncertainty": [
+        {
+          "statement": "A teacher there has no state ID to save that leads back to this entry.",
+          "what_would_resolve_it": "Split the entry into its official schools when the missing schools are added.",
+          "impact_if_wrong": "Their profile shows no school status or programs."
+        }
+      ],
+      "minority_report_required": true,
+      "escalate": false,
+      "resolved_by": "maintainer review, 2026-12-24; sources ranked by shared/context/sot_resolver.py",
+      "human_review_required": true
+    },
+    {
+      "decision_id": "dec-school-49-osceola-virtual-school",
+      "claim": "Which state ID belongs to 'Osceola Virtual School' (Osceola County)?",
+      "claim_type": "school_identity",
+      "context_ref": null,
+      "decision_log": {
+        "chosen_interpretation": "None of its own. Three state IDs: 497001 Virtual Instruction Program, 497004 Virtual Franchise (secondary), 497006 course offerings.",
+        "why_it_won": "Each official ID is its own school or program in FLDOE's list, and one entry cannot carry several. By source: fldoe_msid outranks seed_list for this claim type.",
+        "winning_scope": "state",
+        "winning_source": "fldoe_msid",
+        "supporting_claim_ids": [],
+        "supporting_source_ids": [
+          "FLDOE School Verification Report, 2026-12-24"
+        ],
+        "confidence": "high"
+      },
+      "conflicts": [
+        {
+          "source_a": "fldoe_msid (FLDOE School Verification Report, 2026-12-24)",
+          "source_b": "seed_list (the 2026-06 seed list in this repository)",
+          "conflict_summary": "None of its own. Three state IDs: 497001 Virtual Instruction Program, 497004 Virtual Franchise (secondary), 497006 course offerings.  VS  490081, as the 2026-06 list had it. FLDOE gives that ID to OSCEOLA HIGH SCHOOL.",
+          "materiality": "low",
+          "affected_claim_ids": []
+        }
+      ],
+      "failed_to_merge": [
+        {
+          "interpretation_a": "None of its own. Three state IDs: 497001 Virtual Instruction Program, 497004 Virtual Franchise (secondary), 497006 course offerings.",
+          "interpretation_b": "One entry for each official ID.",
+          "why_not_mergeable": "Each official ID is its own school or program in Florida's list. One entry cannot carry several, and picking one would be a guess."
+        }
+      ],
+      "residual_uncertainty": [
+        {
+          "statement": "A teacher there has no state ID to save that leads back to this entry.",
+          "what_would_resolve_it": "Split the entry into its official schools when the missing schools are added.",
+          "impact_if_wrong": "Their profile shows no school status or programs."
+        }
+      ],
+      "minority_report_required": true,
+      "escalate": false,
+      "resolved_by": "maintainer review, 2026-12-24; sources ranked by shared/context/sot_resolver.py",
+      "human_review_required": true
+    },
+    {
+      "decision_id": "dec-school-05-brevard-virtual-school",
+      "claim": "Which state ID belongs to 'Brevard Virtual School' (Brevard County)?",
+      "claim_type": "school_identity",
+      "context_ref": null,
+      "decision_log": {
+        "chosen_interpretation": "None of its own. Two open state IDs: 057004 Virtual Franchise, 057001 Virtual Instruction Program. Two others, 057006 and 057023, closed 2023-06-30.",
+        "why_it_won": "Each official ID is its own school or program in FLDOE's list, and one entry cannot carry several.",
+        "winning_scope": "state",
+        "winning_source": "fldoe_msid",
+        "supporting_claim_ids": [],
+        "supporting_source_ids": [
+          "FLDOE School Verification Report, 2026-12-24"
+        ],
+        "confidence": "high"
+      },
+      "conflicts": [],
+      "failed_to_merge": [
+        {
+          "interpretation_a": "None of its own. Two open state IDs: 057004 Virtual Franchise, 057001 Virtual Instruction Program. Two others, 057006 and 057023, closed 2023-06-30.",
+          "interpretation_b": "One entry for each official ID.",
+          "why_not_mergeable": "Each official ID is its own school or program in Florida's list. One entry cannot carry several, and picking one would be a guess."
+        }
+      ],
+      "residual_uncertainty": [
+        {
+          "statement": "A teacher there has no state ID to save that leads back to this entry.",
+          "what_would_resolve_it": "Split the entry into its official schools when the missing schools are added.",
+          "impact_if_wrong": "Their profile shows no school status or programs."
+        }
+      ],
+      "minority_report_required": true,
+      "escalate": false,
+      "resolved_by": "maintainer review, 2026-12-24; sources ranked by shared/context/sot_resolver.py",
+      "human_review_required": true
+    },
+    {
+      "decision_id": "dec-school-35-lake-virtual-school",
+      "claim": "Which state ID belongs to 'Lake Virtual School' (Lake County)?",
+      "claim_type": "school_identity",
+      "context_ref": null,
+      "decision_log": {
+        "chosen_interpretation": "None of its own. Four state IDs: 357023 district-provided program, 357004 Virtual Franchise, 357001 Virtual Instruction Program, 357006 course offerings.",
+        "why_it_won": "Each official ID is its own school or program in FLDOE's list, and one entry cannot carry several. By source: fldoe_msid outranks seed_list for this claim type.",
+        "winning_scope": "state",
+        "winning_source": "fldoe_msid",
+        "supporting_claim_ids": [],
+        "supporting_source_ids": [
+          "FLDOE School Verification Report, 2026-12-24"
+        ],
+        "confidence": "high"
+      },
+      "conflicts": [
+        {
+          "source_a": "fldoe_msid (FLDOE School Verification Report, 2026-12-24)",
+          "source_b": "seed_list (the 2026-06 seed list in this repository)",
+          "conflict_summary": "None of its own. Four state IDs: 357023 district-provided program, 357004 Virtual Franchise, 357001 Virtual Instruction Program, 357006 course offerings.  VS  350531, as the 2026-06 list had it. FLDOE gives that ID to LAKE TECHNICAL COLLEGE.",
+          "materiality": "low",
+          "affected_claim_ids": []
+        }
+      ],
+      "failed_to_merge": [
+        {
+          "interpretation_a": "None of its own. Four state IDs: 357023 district-provided program, 357004 Virtual Franchise, 357001 Virtual Instruction Program, 357006 course offerings.",
+          "interpretation_b": "One entry for each official ID.",
+          "why_not_mergeable": "Each official ID is its own school or program in Florida's list. One entry cannot carry several, and picking one would be a guess."
+        }
+      ],
+      "residual_uncertainty": [
+        {
+          "statement": "A teacher there has no state ID to save that leads back to this entry.",
+          "what_would_resolve_it": "Split the entry into its official schools when the missing schools are added.",
+          "impact_if_wrong": "Their profile shows no school status or programs."
+        }
+      ],
+      "minority_report_required": true,
+      "escalate": false,
+      "resolved_by": "maintainer review, 2026-12-24; sources ranked by shared/context/sot_resolver.py",
+      "human_review_required": true
+    },
+    {
+      "decision_id": "dec-school-53-polk-virtual-school",
+      "claim": "Which state ID belongs to 'Polk Virtual School' (Polk County)?",
+      "claim_type": "school_identity",
+      "context_ref": null,
+      "decision_log": {
+        "chosen_interpretation": "None of its own. Two open state IDs: 537001 Virtual Instruction Program, 537006 course offerings. Its franchise (537004) closed 2025-07-31.",
+        "why_it_won": "Each official ID is its own school or program in FLDOE's list, and one entry cannot carry several.",
+        "winning_scope": "state",
+        "winning_source": "fldoe_msid",
+        "supporting_claim_ids": [],
+        "supporting_source_ids": [
+          "FLDOE School Verification Report, 2026-12-24"
+        ],
+        "confidence": "high"
+      },
+      "conflicts": [],
+      "failed_to_merge": [
+        {
+          "interpretation_a": "None of its own. Two open state IDs: 537001 Virtual Instruction Program, 537006 course offerings. Its franchise (537004) closed 2025-07-31.",
+          "interpretation_b": "One entry for each official ID.",
+          "why_not_mergeable": "Each official ID is its own school or program in Florida's list. One entry cannot carry several, and picking one would be a guess."
+        }
+      ],
+      "residual_uncertainty": [
+        {
+          "statement": "A teacher there has no state ID to save that leads back to this entry.",
+          "what_would_resolve_it": "Split the entry into its official schools when the missing schools are added.",
+          "impact_if_wrong": "Their profile shows no school status or programs."
+        }
+      ],
+      "minority_report_required": true,
+      "escalate": false,
+      "resolved_by": "maintainer review, 2026-12-24; sources ranked by shared/context/sot_resolver.py",
+      "human_review_required": true
+    },
+    {
+      "decision_id": "dec-school-53-edward-w-bok-academy",
+      "claim": "Which state ID belongs to 'Edward W. Bok Academy' (Polk County)?",
+      "claim_type": "school_identity",
+      "context_ref": null,
+      "decision_log": {
+        "chosen_interpretation": "None of its own. Florida lists two open Bok schools in Lake Wales and neither has exactly this name: 531601 Bok Academy (13895 Hwy 27) and 531621 Edward W Bok Academy North (401 N 4th St).",
+        "why_it_won": "Both schools are open, both are called Bok, and the federal lists show neither ever had exactly this name.",
+        "winning_scope": "state",
+        "winning_source": "fldoe_msid",
+        "supporting_claim_ids": [],
+        "supporting_source_ids": [
+          "FLDOE School Verification Report, 2026-12-24",
+          "NCES Common Core of Data school directory, every school year 1986 to 2023, read 2026-12-24"
+        ],
+        "confidence": "medium"
+      },
+      "conflicts": [],
+      "failed_to_merge": [
+        {
+          "interpretation_a": "None of its own. Florida lists two open Bok schools in Lake Wales and neither has exactly this name: 531601 Bok Academy (13895 Hwy 27) and 531621 Edward W Bok Academy North (401 N 4th St).",
+          "interpretation_b": "531621 Edward W Bok Academy North: the ID the 2026-06 list had, and the only one of the two whose official name says Edward W.",
+          "why_not_mergeable": "They are two schools on two sites, and the entry's name does not say North."
+        },
+        {
+          "interpretation_a": "None of its own. Florida lists two open Bok schools in Lake Wales and neither has exactly this name: 531601 Bok Academy (13895 Hwy 27) and 531621 Edward W Bok Academy North (401 N 4th St).",
+          "interpretation_b": "531601 Bok Academy: the older school, open since 2008-08-18.",
+          "why_not_mergeable": "They are two schools on two sites, and its official name does not say Edward W."
+        }
+      ],
+      "residual_uncertainty": [
+        {
+          "statement": "Which of the two the 2026-06 list meant is unknown.",
+          "what_would_resolve_it": "Lake Wales Charter Schools, or someone who works there.",
+          "impact_if_wrong": "A teacher there has to pick one of the two IDs from the note."
+        }
+      ],
+      "minority_report_required": true,
+      "escalate": true,
+      "resolved_by": "maintainer review, 2026-12-24; sources ranked by shared/context/sot_resolver.py",
+      "human_review_required": true
+    },
+    {
+      "decision_id": "dec-school-59-seminole-county-virtual-school",
+      "claim": "Which state ID belongs to 'Seminole County Virtual School' (Seminole County)?",
+      "claim_type": "school_identity",
+      "context_ref": null,
+      "decision_log": {
+        "chosen_interpretation": "None of its own. Florida lists this name under two open state IDs, 597004 and 597023; the instruction program is 597001. A third with this name, 597006, closed 2025-07-23.",
+        "why_it_won": "FLDOE gives the same name to two open IDs, and nothing here says which one teachers are reported under.",
+        "winning_scope": "state",
+        "winning_source": "fldoe_msid",
+        "supporting_claim_ids": [],
+        "supporting_source_ids": [
+          "FLDOE School Verification Report, 2026-12-24",
+          "NCES Common Core of Data school directory, every school year 1986 to 2023, read 2026-12-24"
+        ],
+        "confidence": "medium"
+      },
+      "conflicts": [],
+      "failed_to_merge": [
+        {
+          "interpretation_a": "None of its own. Florida lists this name under two open state IDs, 597004 and 597023; the instruction program is 597001. A third with this name, 597006, closed 2025-07-23.",
+          "interpretation_b": "597004: the federal lists have it as SEMINOLE VIRTUAL SCHOOL (SCVS) in 2009-2010 and SEMINOLE COUNTY VIRTUAL FRANCHISE (SCVS) in 2011-2023, so it is the likelier one.",
+          "why_not_mergeable": "FLDOE lists both IDs as open today, under one name."
+        },
+        {
+          "interpretation_a": "None of its own. Florida lists this name under two open state IDs, 597004 and 597023; the instruction program is 597001. A third with this name, 597006, closed 2025-07-23.",
+          "interpretation_b": "597023, the ID the 2026-06 list had: FLDOE uses the name for it today, but the federal lists have it as SEMINOLE ACADEMY OF DIGITAL LEARNING in 2011-2023.",
+          "why_not_mergeable": "FLDOE lists both IDs as open today, under one name."
+        }
+      ],
+      "residual_uncertainty": [
+        {
+          "statement": "Which of the two open IDs teachers are reported under is not confirmed.",
+          "what_would_resolve_it": "Seminole County Public Schools.",
+          "impact_if_wrong": "A teacher there has to pick one of the two IDs from the note."
+        }
+      ],
+      "minority_report_required": true,
+      "escalate": true,
+      "resolved_by": "maintainer review, 2026-12-24; sources ranked by shared/context/sot_resolver.py",
+      "human_review_required": true
+    },
+    {
+      "decision_id": "dec-school-59-seminole-high-school-9th-grade-center",
+      "claim": "Which state ID belongs to 'Seminole High School 9th Grade Center' (Seminole County)?",
+      "claim_type": "school_identity",
+      "context_ref": null,
+      "decision_log": {
+        "chosen_interpretation": "None of its own. A campus of Seminole High (590181), at 21 Lakeview Dr, Sanford; no state ID of its own.",
+        "why_it_won": "The school district describes it as part of Seminole High, and FLDOE lists no school of its own for it.",
+        "winning_scope": "state",
+        "winning_source": "fldoe_msid",
+        "supporting_claim_ids": [],
+        "supporting_source_ids": [
+          "FLDOE School Verification Report, 2026-12-24",
+          "www.scps.k12.fl.us, 9th Grade Center and PSI High pages, read 2026-12-23"
+        ],
+        "confidence": "medium"
+      },
+      "conflicts": [],
+      "failed_to_merge": [
+        {
+          "interpretation_a": "None of its own. A campus of Seminole High (590181), at 21 Lakeview Dr, Sanford; no state ID of its own.",
+          "interpretation_b": "No entry: teachers there use Seminole High (590181).",
+          "why_not_mergeable": "The campus is real and known by its own name, but Florida reports it under Seminole High."
+        }
+      ],
+      "residual_uncertainty": [
+        {
+          "statement": "Whether teachers there should save Seminole High's ID is not confirmed.",
+          "what_would_resolve_it": "Seminole County Public Schools.",
+          "impact_if_wrong": "Their profile shows no school status or programs."
+        }
+      ],
+      "minority_report_required": true,
+      "escalate": true,
+      "resolved_by": "maintainer review, 2026-12-24; sources ranked by shared/context/sot_resolver.py",
+      "human_review_required": true
+    },
+    {
+      "decision_id": "dec-school-59-psi-high-problem-solving-incubator",
+      "claim": "Which state ID belongs to 'PSI High (Problem Solving Incubator)' (Seminole County)?",
+      "claim_type": "school_identity",
+      "context_ref": null,
+      "decision_log": {
+        "chosen_interpretation": "None of its own. A program at Seminole High's 9th Grade Center; no state ID of its own (Seminole High is 590181).",
+        "why_it_won": "The school district describes it as part of Seminole High, and FLDOE lists no school of its own for it.",
+        "winning_scope": "state",
+        "winning_source": "fldoe_msid",
+        "supporting_claim_ids": [],
+        "supporting_source_ids": [
+          "FLDOE School Verification Report, 2026-12-24",
+          "www.scps.k12.fl.us, 9th Grade Center and PSI High pages, read 2026-12-23"
+        ],
+        "confidence": "medium"
+      },
+      "conflicts": [],
+      "failed_to_merge": [
+        {
+          "interpretation_a": "None of its own. A program at Seminole High's 9th Grade Center; no state ID of its own (Seminole High is 590181).",
+          "interpretation_b": "No entry: teachers there use Seminole High (590181).",
+          "why_not_mergeable": "The campus is real and known by its own name, but Florida reports it under Seminole High."
+        }
+      ],
+      "residual_uncertainty": [
+        {
+          "statement": "Whether teachers there should save Seminole High's ID is not confirmed.",
+          "what_would_resolve_it": "Seminole County Public Schools.",
+          "impact_if_wrong": "Their profile shows no school status or programs."
+        }
+      ],
+      "minority_report_required": true,
+      "escalate": true,
+      "resolved_by": "maintainer review, 2026-12-24; sources ranked by shared/context/sot_resolver.py",
+      "human_review_required": true
+    },
+    {
+      "decision_id": "dec-school-48-lorna-doone-elementary-school",
+      "claim": "Is 'Lorna Doone Elementary School' (Orange County) a real school?",
+      "claim_type": "school_identity",
+      "context_ref": null,
+      "decision_log": {
+        "chosen_interpretation": "No official record. FLDOE's list has no school of this name under any status, and neither does any federal school list from 1986 to 2023.",
+        "why_it_won": "A public school in Florida has a row in both lists, and this one has none in either. By source: fldoe_msid outranks seed_list for this claim type.",
+        "winning_scope": "state",
+        "winning_source": "fldoe_msid",
+        "supporting_claim_ids": [],
+        "supporting_source_ids": [
+          "FLDOE School Verification Report, 2026-12-24",
+          "NCES Common Core of Data school directory, every school year 1986 to 2023, read 2026-12-24"
+        ],
+        "confidence": "high"
+      },
+      "conflicts": [
+        {
+          "source_a": "fldoe_msid (FLDOE School Verification Report, 2026-12-24)",
+          "source_b": "seed_list (the 2026-06 seed list in this repository)",
+          "conflict_summary": "No official record. FLDOE's list has no school of this name under any status, and neither does any federal school list from 1986 to 2023.  VS  An open school (traditional, PK-5, Orlando). The 2026-06 list gave its source as \"OCPS website\", with no page or date.",
+          "materiality": "high",
+          "affected_claim_ids": []
+        }
+      ],
+      "failed_to_merge": [],
+      "residual_uncertainty": [
+        {
+          "statement": "The name is a town or street name plus a level, so it was probably made up, but the list's source for it is not known.",
+          "what_would_resolve_it": "Orange County Public Schools.",
+          "impact_if_wrong": "If it is real, teachers there cannot find it."
+        }
+      ],
+      "minority_report_required": true,
+      "escalate": false,
+      "resolved_by": "maintainer review, 2026-12-24; sources ranked by shared/context/sot_resolver.py",
+      "human_review_required": true
+    },
+    {
+      "decision_id": "dec-school-05-crossover-academy",
+      "claim": "Is 'Crossover Academy' (Brevard County) a real school?",
+      "claim_type": "school_identity",
+      "context_ref": null,
+      "decision_log": {
+        "chosen_interpretation": "No official record. FLDOE's list has no school of this name under any status, and neither does any federal school list from 1986 to 2023. FLDOE does list 051001 CROSSWINDS/RAINWATER FOR GIRLS in Cocoa, closed 2012.",
+        "why_it_won": "A public school in Florida has a row in both lists, and this one has none in either. By source: fldoe_msid outranks seed_list for this claim type.",
+        "winning_scope": "state",
+        "winning_source": "fldoe_msid",
+        "supporting_claim_ids": [],
+        "supporting_source_ids": [
+          "FLDOE School Verification Report, 2026-12-24",
+          "NCES Common Core of Data school directory, every school year 1986 to 2023, read 2026-12-24"
+        ],
+        "confidence": "medium"
+      },
+      "conflicts": [
+        {
+          "source_a": "fldoe_msid (FLDOE School Verification Report, 2026-12-24)",
+          "source_b": "seed_list (the 2026-06 seed list in this repository)",
+          "conflict_summary": "No official record. FLDOE's list has no school of this name under any status, and neither does any federal school list from 1986 to 2023. FLDOE does list 051001 CROSSWINDS/RAINWATER FOR GIRLS in Cocoa, closed 2012.  VS  An open school (alternative, 6-12, Cocoa). The 2026-06 list gave its source as \"FLDOE MSID / district website\", with no page or date.",
+          "materiality": "high",
+          "affected_claim_ids": []
+        }
+      ],
+      "failed_to_merge": [],
+      "residual_uncertainty": [
+        {
+          "statement": "It may be a program or campus that has no state ID of its own.",
+          "what_would_resolve_it": "Brevard Public Schools' alternative-programs office.",
+          "impact_if_wrong": "If it is real, teachers there cannot find it."
+        }
+      ],
+      "minority_report_required": true,
+      "escalate": true,
+      "resolved_by": "maintainer review, 2026-12-24; sources ranked by shared/context/sot_resolver.py",
+      "human_review_required": true
+    },
+    {
+      "decision_id": "dec-school-05-brevard-ese-center-north",
+      "claim": "Is 'Brevard ESE Center - North' (Brevard County) a real school?",
+      "claim_type": "school_identity",
+      "context_ref": null,
+      "decision_log": {
+        "chosen_interpretation": "No official record. FLDOE's list has no school of this name under any status, and neither does any federal school list from 1986 to 2023. FLDOE does list 051021 PRE-K ESE SERVICES (Viera, open) and 051022 EXCEPTIONAL EDUCATION CENTER (Melbourne, closed 1993); neither is called a North or South center.",
+        "why_it_won": "A public school in Florida has a row in both lists, and this one has none in either. By source: fldoe_msid outranks seed_list for this claim type.",
+        "winning_scope": "state",
+        "winning_source": "fldoe_msid",
+        "supporting_claim_ids": [],
+        "supporting_source_ids": [
+          "FLDOE School Verification Report, 2026-12-24",
+          "NCES Common Core of Data school directory, every school year 1986 to 2023, read 2026-12-24"
+        ],
+        "confidence": "medium"
+      },
+      "conflicts": [
+        {
+          "source_a": "fldoe_msid (FLDOE School Verification Report, 2026-12-24)",
+          "source_b": "seed_list (the 2026-06 seed list in this repository)",
+          "conflict_summary": "No official record. FLDOE's list has no school of this name under any status, and neither does any federal school list from 1986 to 2023. FLDOE does list 051021 PRE-K ESE SERVICES (Viera, open) and 051022 EXCEPTIONAL EDUCATION CENTER (Melbourne, closed 1993); neither is called a North or South center.  VS  An open school (exceptional, PK-12, Titusville). The 2026-06 list gave its source as \"FLDOE MSID / district website\", with no page or date.",
+          "materiality": "high",
+          "affected_claim_ids": []
+        }
+      ],
+      "failed_to_merge": [],
+      "residual_uncertainty": [
+        {
+          "statement": "It may be a program or campus that has no state ID of its own.",
+          "what_would_resolve_it": "Brevard Public Schools' Exceptional Student Education office.",
+          "impact_if_wrong": "If it is real, teachers there cannot find it."
+        }
+      ],
+      "minority_report_required": true,
+      "escalate": true,
+      "resolved_by": "maintainer review, 2026-12-24; sources ranked by shared/context/sot_resolver.py",
+      "human_review_required": true
+    },
+    {
+      "decision_id": "dec-school-05-brevard-ese-center-south",
+      "claim": "Is 'Brevard ESE Center - South' (Brevard County) a real school?",
+      "claim_type": "school_identity",
+      "context_ref": null,
+      "decision_log": {
+        "chosen_interpretation": "No official record. FLDOE's list has no school of this name under any status, and neither does any federal school list from 1986 to 2023. FLDOE does list 051021 PRE-K ESE SERVICES (Viera, open) and 051022 EXCEPTIONAL EDUCATION CENTER (Melbourne, closed 1993); neither is called a North or South center.",
+        "why_it_won": "A public school in Florida has a row in both lists, and this one has none in either. By source: fldoe_msid outranks seed_list for this claim type.",
+        "winning_scope": "state",
+        "winning_source": "fldoe_msid",
+        "supporting_claim_ids": [],
+        "supporting_source_ids": [
+          "FLDOE School Verification Report, 2026-12-24",
+          "NCES Common Core of Data school directory, every school year 1986 to 2023, read 2026-12-24"
+        ],
+        "confidence": "medium"
+      },
+      "conflicts": [
+        {
+          "source_a": "fldoe_msid (FLDOE School Verification Report, 2026-12-24)",
+          "source_b": "seed_list (the 2026-06 seed list in this repository)",
+          "conflict_summary": "No official record. FLDOE's list has no school of this name under any status, and neither does any federal school list from 1986 to 2023. FLDOE does list 051021 PRE-K ESE SERVICES (Viera, open) and 051022 EXCEPTIONAL EDUCATION CENTER (Melbourne, closed 1993); neither is called a North or South center.  VS  An open school (exceptional, PK-12, Melbourne). The 2026-06 list gave its source as \"FLDOE MSID / district website\", with no page or date.",
+          "materiality": "high",
+          "affected_claim_ids": []
+        }
+      ],
+      "failed_to_merge": [],
+      "residual_uncertainty": [
+        {
+          "statement": "It may be a program or campus that has no state ID of its own.",
+          "what_would_resolve_it": "Brevard Public Schools' Exceptional Student Education office.",
+          "impact_if_wrong": "If it is real, teachers there cannot find it."
+        }
+      ],
+      "minority_report_required": true,
+      "escalate": true,
+      "resolved_by": "maintainer review, 2026-12-24; sources ranked by shared/context/sot_resolver.py",
+      "human_review_required": true
+    },
+    {
+      "decision_id": "dec-school-53-haines-city-middle-school",
+      "claim": "Is 'Haines City Middle School' (Polk County) a real school?",
+      "claim_type": "school_identity",
+      "context_ref": null,
+      "decision_log": {
+        "chosen_interpretation": "No official record. FLDOE's list has no school of this name under any status, and neither does any federal school list from 1986 to 2023.",
+        "why_it_won": "A public school in Florida has a row in both lists, and this one has none in either. By source: fldoe_msid outranks seed_list for this claim type.",
+        "winning_scope": "state",
+        "winning_source": "fldoe_msid",
+        "supporting_claim_ids": [],
+        "supporting_source_ids": [
+          "FLDOE School Verification Report, 2026-12-24",
+          "NCES Common Core of Data school directory, every school year 1986 to 2023, read 2026-12-24"
+        ],
+        "confidence": "high"
+      },
+      "conflicts": [
+        {
+          "source_a": "fldoe_msid (FLDOE School Verification Report, 2026-12-24)",
+          "source_b": "seed_list (the 2026-06 seed list in this repository)",
+          "conflict_summary": "No official record. FLDOE's list has no school of this name under any status, and neither does any federal school list from 1986 to 2023.  VS  An open school (traditional, 6-8, Haines City, ID 531791 (which FLDOE gives to HAINES CITY SENIOR HIGH SCHOOL)). The 2026-06 list gave its source as \"Polk County Schools website / FLDOE MSID\", with no page or date.",
+          "materiality": "high",
+          "affected_claim_ids": []
+        }
+      ],
+      "failed_to_merge": [],
+      "residual_uncertainty": [
+        {
+          "statement": "The name is a town or street name plus a level, so it was probably made up, but the list's source for it is not known.",
+          "what_would_resolve_it": "Polk County Public Schools.",
+          "impact_if_wrong": "If it is real, teachers there cannot find it."
+        }
+      ],
+      "minority_report_required": true,
+      "escalate": false,
+      "resolved_by": "maintainer review, 2026-12-24; sources ranked by shared/context/sot_resolver.py",
+      "human_review_required": true
+    },
+    {
+      "decision_id": "dec-school-53-haines-city-elementary-school",
+      "claim": "Is 'Haines City Elementary School' (Polk County) a real school?",
+      "claim_type": "school_identity",
+      "context_ref": null,
+      "decision_log": {
+        "chosen_interpretation": "No official record. FLDOE's list has no school of this name under any status, and neither does any federal school list from 1986 to 2023.",
+        "why_it_won": "A public school in Florida has a row in both lists, and this one has none in either. By source: fldoe_msid outranks seed_list for this claim type.",
+        "winning_scope": "state",
+        "winning_source": "fldoe_msid",
+        "supporting_claim_ids": [],
+        "supporting_source_ids": [
+          "FLDOE School Verification Report, 2026-12-24",
+          "NCES Common Core of Data school directory, every school year 1986 to 2023, read 2026-12-24"
+        ],
+        "confidence": "high"
+      },
+      "conflicts": [
+        {
+          "source_a": "fldoe_msid (FLDOE School Verification Report, 2026-12-24)",
+          "source_b": "seed_list (the 2026-06 seed list in this repository)",
+          "conflict_summary": "No official record. FLDOE's list has no school of this name under any status, and neither does any federal school list from 1986 to 2023.  VS  An open school (traditional, PK-5, Haines City, ID 531791 (which FLDOE gives to HAINES CITY SENIOR HIGH SCHOOL)). The 2026-06 list gave its source as \"Polk County Schools website / FLDOE MSID\", with no page or date.",
+          "materiality": "high",
+          "affected_claim_ids": []
+        }
+      ],
+      "failed_to_merge": [],
+      "residual_uncertainty": [
+        {
+          "statement": "The name is a town or street name plus a level, so it was probably made up, but the list's source for it is not known.",
+          "what_would_resolve_it": "Polk County Public Schools.",
+          "impact_if_wrong": "If it is real, teachers there cannot find it."
+        }
+      ],
+      "minority_report_required": true,
+      "escalate": false,
+      "resolved_by": "maintainer review, 2026-12-24; sources ranked by shared/context/sot_resolver.py",
+      "human_review_required": true
+    },
+    {
+      "decision_id": "dec-school-53-winter-haven-middle-school",
+      "claim": "Is 'Winter Haven Middle School' (Polk County) a real school?",
+      "claim_type": "school_identity",
+      "context_ref": null,
+      "decision_log": {
+        "chosen_interpretation": "No official record. FLDOE's list has no school of this name under any status, and neither does any federal school list from 1986 to 2023.",
+        "why_it_won": "A public school in Florida has a row in both lists, and this one has none in either. By source: fldoe_msid outranks seed_list for this claim type.",
+        "winning_scope": "state",
+        "winning_source": "fldoe_msid",
+        "supporting_claim_ids": [],
+        "supporting_source_ids": [
+          "FLDOE School Verification Report, 2026-12-24",
+          "NCES Common Core of Data school directory, every school year 1986 to 2023, read 2026-12-24"
+        ],
+        "confidence": "high"
+      },
+      "conflicts": [
+        {
+          "source_a": "fldoe_msid (FLDOE School Verification Report, 2026-12-24)",
+          "source_b": "seed_list (the 2026-06 seed list in this repository)",
+          "conflict_summary": "No official record. FLDOE's list has no school of this name under any status, and neither does any federal school list from 1986 to 2023.  VS  An open school (traditional, 6-8, Winter Haven, ID 530481 (which FLDOE gives to WINTER HAVEN SENIOR HIGH SCHOOL)). The 2026-06 list gave its source as \"Polk County Schools website / FLDOE MSID\", with no page or date.",
+          "materiality": "high",
+          "affected_claim_ids": []
+        }
+      ],
+      "failed_to_merge": [],
+      "residual_uncertainty": [
+        {
+          "statement": "The name is a town or street name plus a level, so it was probably made up, but the list's source for it is not known.",
+          "what_would_resolve_it": "Polk County Public Schools.",
+          "impact_if_wrong": "If it is real, teachers there cannot find it."
+        }
+      ],
+      "minority_report_required": true,
+      "escalate": false,
+      "resolved_by": "maintainer review, 2026-12-24; sources ranked by shared/context/sot_resolver.py",
+      "human_review_required": true
+    },
+    {
+      "decision_id": "dec-school-53-fort-meade-elementary-school",
+      "claim": "Is 'Fort Meade Elementary School' (Polk County) a real school?",
+      "claim_type": "school_identity",
+      "context_ref": null,
+      "decision_log": {
+        "chosen_interpretation": "No official record. FLDOE's list has no school of this name under any status, and neither does any federal school list from 1986 to 2023. FLDOE does list 530802 LEWIS ANNA WOODBURY ELEMENTARY SCHOOL in Fort Meade, open.",
+        "why_it_won": "A public school in Florida has a row in both lists, and this one has none in either. By source: fldoe_msid outranks seed_list for this claim type.",
+        "winning_scope": "state",
+        "winning_source": "fldoe_msid",
+        "supporting_claim_ids": [],
+        "supporting_source_ids": [
+          "FLDOE School Verification Report, 2026-12-24",
+          "NCES Common Core of Data school directory, every school year 1986 to 2023, read 2026-12-24"
+        ],
+        "confidence": "high"
+      },
+      "conflicts": [
+        {
+          "source_a": "fldoe_msid (FLDOE School Verification Report, 2026-12-24)",
+          "source_b": "seed_list (the 2026-06 seed list in this repository)",
+          "conflict_summary": "No official record. FLDOE's list has no school of this name under any status, and neither does any federal school list from 1986 to 2023. FLDOE does list 530802 LEWIS ANNA WOODBURY ELEMENTARY SCHOOL in Fort Meade, open.  VS  An open school (traditional, PK-5, Fort Meade, ID 530791 (which FLDOE gives to FORT MEADE MIDDLE/SENIOR HIGH SCHOOL)). The 2026-06 list gave its source as \"Polk County Schools website / FLDOE MSID\", with no page or date.",
+          "materiality": "high",
+          "affected_claim_ids": []
+        }
+      ],
+      "failed_to_merge": [],
+      "residual_uncertainty": [
+        {
+          "statement": "The name is a town or street name plus a level, so it was probably made up, but the list's source for it is not known.",
+          "what_would_resolve_it": "Polk County Public Schools.",
+          "impact_if_wrong": "If it is real, teachers there cannot find it."
+        }
+      ],
+      "minority_report_required": true,
+      "escalate": false,
+      "resolved_by": "maintainer review, 2026-12-24; sources ranked by shared/context/sot_resolver.py",
+      "human_review_required": true
+    },
+    {
+      "decision_id": "dec-school-53-lake-wales-elementary-school",
+      "claim": "Is 'Lake Wales Elementary School' (Polk County) a real school?",
+      "claim_type": "school_identity",
+      "context_ref": null,
+      "decision_log": {
+        "chosen_interpretation": "No official record. FLDOE's list has no school of this name under any status, and neither does any federal school list from 1986 to 2023.",
+        "why_it_won": "A public school in Florida has a row in both lists, and this one has none in either. By source: fldoe_msid outranks seed_list for this claim type.",
+        "winning_scope": "state",
+        "winning_source": "fldoe_msid",
+        "supporting_claim_ids": [],
+        "supporting_source_ids": [
+          "FLDOE School Verification Report, 2026-12-24",
+          "NCES Common Core of Data school directory, every school year 1986 to 2023, read 2026-12-24"
+        ],
+        "confidence": "high"
+      },
+      "conflicts": [
+        {
+          "source_a": "fldoe_msid (FLDOE School Verification Report, 2026-12-24)",
+          "source_b": "seed_list (the 2026-06 seed list in this repository)",
+          "conflict_summary": "No official record. FLDOE's list has no school of this name under any status, and neither does any federal school list from 1986 to 2023.  VS  An open school (traditional, PK-5, Lake Wales, ID 531721 (which FLDOE gives to LAKE WALES SENIOR HIGH SCHOOL)). The 2026-06 list gave its source as \"Polk County Schools website / FLDOE MSID\", with no page or date.",
+          "materiality": "high",
+          "affected_claim_ids": []
+        }
+      ],
+      "failed_to_merge": [],
+      "residual_uncertainty": [
+        {
+          "statement": "The name is a town or street name plus a level, so it was probably made up, but the list's source for it is not known.",
+          "what_would_resolve_it": "Polk County Public Schools.",
+          "impact_if_wrong": "If it is real, teachers there cannot find it."
+        }
+      ],
+      "minority_report_required": true,
+      "escalate": false,
+      "resolved_by": "maintainer review, 2026-12-24; sources ranked by shared/context/sot_resolver.py",
+      "human_review_required": true
+    },
+    {
+      "decision_id": "dec-school-53-auburndale-high-school-ninth-grade-center",
+      "claim": "Is 'Auburndale High School Ninth Grade Center' (Polk County) a real school?",
+      "claim_type": "school_identity",
+      "context_ref": null,
+      "decision_log": {
+        "chosen_interpretation": "No official record. FLDOE's list has no school of this name under any status, and neither does any federal school list from 1986 to 2023. FLDOE does list 530811 AUBURNDALE SENIOR HIGH SCHOOL, open.",
+        "why_it_won": "A public school in Florida has a row in both lists, and this one has none in either. By source: fldoe_msid outranks seed_list for this claim type.",
+        "winning_scope": "state",
+        "winning_source": "fldoe_msid",
+        "supporting_claim_ids": [],
+        "supporting_source_ids": [
+          "FLDOE School Verification Report, 2026-12-24",
+          "NCES Common Core of Data school directory, every school year 1986 to 2023, read 2026-12-24"
+        ],
+        "confidence": "medium"
+      },
+      "conflicts": [
+        {
+          "source_a": "fldoe_msid (FLDOE School Verification Report, 2026-12-24)",
+          "source_b": "seed_list (the 2026-06 seed list in this repository)",
+          "conflict_summary": "No official record. FLDOE's list has no school of this name under any status, and neither does any federal school list from 1986 to 2023. FLDOE does list 530811 AUBURNDALE SENIOR HIGH SCHOOL, open.  VS  An open school (traditional, 9, Auburndale). The 2026-06 list gave its source as \"Polk County Schools website / FLDOE MSID — verify if separate campus\", with no page or date.",
+          "materiality": "high",
+          "affected_claim_ids": []
+        }
+      ],
+      "failed_to_merge": [],
+      "residual_uncertainty": [
+        {
+          "statement": "It may be a program or campus that has no state ID of its own.",
+          "what_would_resolve_it": "Polk County Public Schools, or Auburndale Senior High.",
+          "impact_if_wrong": "If it is real, teachers there cannot find it."
+        }
+      ],
+      "minority_report_required": true,
+      "escalate": true,
+      "resolved_by": "maintainer review, 2026-12-24; sources ranked by shared/context/sot_resolver.py",
+      "human_review_required": true
+    },
+    {
+      "decision_id": "dec-school-49-avant-garde-academy-of-osceola",
+      "claim": "Which state ID was 'Avant Garde Academy of Osceola' (Osceola County)?",
+      "claim_type": "school_identity",
+      "context_ref": null,
+      "decision_log": {
+        "chosen_interpretation": "490161: AVANT GARDE ACADEMY K8 OSCEOLA in the federal lists through 2018, VICTORY K8 OF OSCEOLA after that, and closed on 2020-06-30 by FLDOE's list.",
+        "why_it_won": "It is the only one whose old name says Osceola, and the entry is K-8 as that school was.",
+        "winning_scope": "state",
+        "winning_source": "fldoe_msid",
+        "supporting_claim_ids": [],
+        "supporting_source_ids": [
+          "FLDOE School Verification Report, 2026-12-24",
+          "NCES Common Core of Data school directory, every school year 1986 to 2023, read 2026-12-24"
+        ],
+        "confidence": "medium"
+      },
+      "conflicts": [],
+      "failed_to_merge": [
+        {
+          "interpretation_a": "490161: AVANT GARDE ACADEMY K8 OSCEOLA in the federal lists through 2018, VICTORY K8 OF OSCEOLA after that, and closed on 2020-06-30 by FLDOE's list.",
+          "interpretation_b": "490155: AVANT GARDE ACADEMY, grades 6-12, in the federal lists through 2018. It is now VICTORY CHARTER SCHOOL, and open.",
+          "why_not_mergeable": "They were two schools with one brand name; only one of them is still open."
+        }
+      ],
+      "residual_uncertainty": [
+        {
+          "statement": "Which of the two the 2026-06 list meant is not certain. A third school, 490203 VICTORY CHARTER SCHOOL K-5, opened at the same address on 2020-07-06.",
+          "what_would_resolve_it": "The Osceola charter-school list for 2017.",
+          "impact_if_wrong": "The entry shows as closed. If the list meant 490155, that school is open."
+        }
+      ],
+      "minority_report_required": true,
+      "escalate": false,
+      "resolved_by": "maintainer review, 2026-12-24; sources ranked by shared/context/sot_resolver.py",
+      "human_review_required": true
+    },
+    {
+      "decision_id": "dec-school-35-hope-forest-academy",
+      "claim": "Which state ID is 'Hope Forest Academy' (Lake County)?",
+      "claim_type": "school_identity",
+      "context_ref": null,
+      "decision_log": {
+        "chosen_interpretation": "359002, open from 2020-12-02 to 2024-06-30.",
+        "why_it_won": "It is the later of two IDs with this name; both are closed, so nobody has to choose between them.",
+        "winning_scope": "state",
+        "winning_source": "fldoe_msid",
+        "supporting_claim_ids": [],
+        "supporting_source_ids": [
+          "FLDOE School Verification Report, 2026-12-24",
+          "NCES Common Core of Data school directory, every school year 1986 to 2023, read 2026-12-24"
+        ],
+        "confidence": "high"
+      },
+      "conflicts": [],
+      "failed_to_merge": [
+        {
+          "interpretation_a": "359002, open from 2020-12-02 to 2024-06-30.",
+          "interpretation_b": "359025, the same name at the same address, open from 2019-05-28 to 2021-06-30.",
+          "why_not_mergeable": "FLDOE keeps them as two records of the same school."
+        }
+      ],
+      "residual_uncertainty": [],
+      "minority_report_required": true,
+      "escalate": false,
+      "resolved_by": "maintainer review, 2026-12-24; sources ranked by shared/context/sot_resolver.py",
+      "human_review_required": true
+    },
+    {
+      "decision_id": "dec-school-53-mulberry-elementary-school",
+      "claim": "Is 'Mulberry Elementary School' (Polk County) a school of its own?",
+      "claim_type": "school_identity",
+      "context_ref": null,
+      "decision_log": {
+        "chosen_interpretation": "No. FLDOE has no school by that name. The entry is dropped, and the name is kept as a former name of Purcell Elementary (531141), which the federal list for 1986 called MULBERRY ELEM.",
+        "why_it_won": "The only elementary school either list ever called Mulberry is 531141. By source: fldoe_msid outranks seed_list for this claim type.",
+        "winning_scope": "state",
+        "winning_source": "fldoe_msid",
+        "supporting_claim_ids": [],
+        "supporting_source_ids": [
+          "FLDOE School Verification Report, 2026-12-24",
+          "NCES Common Core of Data school directory, every school year 1986 to 2023, read 2026-12-24"
+        ],
+        "confidence": "high"
+      },
+      "conflicts": [
+        {
+          "source_a": "fldoe_msid (FLDOE School Verification Report, 2026-12-24)",
+          "source_b": "seed_list (the 2026-06 seed list in this repository)",
+          "conflict_summary": "No. FLDOE has no school by that name. The entry is dropped, and the name is kept as a former name of Purcell Elementary (531141), which the federal list for 1986 called MULBERRY ELEM.  VS  531161, as the 2026-06 list had it. FLDOE gives that ID to MULBERRY MIDDLE SCHOOL.",
+          "materiality": "low",
+          "affected_claim_ids": []
+        }
+      ],
+      "failed_to_merge": [],
+      "residual_uncertainty": [
+        {
+          "statement": "The 2026-06 list may have made the name up from the town; the 1986 match may be a coincidence.",
+          "what_would_resolve_it": "Nothing needed: either way the entry goes, and a search for the name finds Purcell Elementary.",
+          "impact_if_wrong": "None for teachers."
+        }
+      ],
+      "minority_report_required": true,
+      "escalate": false,
+      "resolved_by": "maintainer review, 2026-12-24; sources ranked by shared/context/sot_resolver.py",
+      "human_review_required": true
+    },
+    {
+      "decision_id": "dec-school-53-harrison-school-for-the-arts",
+      "claim": "Is Harrison School for the Arts (Polk County) open?",
+      "claim_type": "school_identity",
+      "context_ref": null,
+      "decision_log": {
+        "chosen_interpretation": "Its own state ID, 530033, closed on 2007-06-30. The entry is shown as consolidated, with a note that the school still runs beside Lakeland Senior High (530031).",
+        "why_it_won": "The question here is what the ID says, and FLDOE's list closed it in 2007; the note carries the rest. By source: fldoe_msid outranks district_site for this claim type.",
+        "winning_scope": "state",
+        "winning_source": "fldoe_msid",
+        "supporting_claim_ids": [],
+        "supporting_source_ids": [
+          "FLDOE School Verification Report, 2026-12-24",
+          "NCES Common Core of Data school directory, every school year 1986 to 2023, read 2026-12-24"
+        ],
+        "confidence": "medium"
+      },
+      "conflicts": [
+        {
+          "source_a": "fldoe_msid (FLDOE School Verification Report, 2026-12-24)",
+          "source_b": "district_site (harrisonarts.polkschoolsfl.com, read 2026-12-23)",
+          "conflict_summary": "Its own state ID, 530033, closed on 2007-06-30. The entry is shown as consolidated, with a note that the school still runs beside Lakeland Senior High (530031).  VS  Open: the school's own website lists grades 9-12, admission by audition and a calendar for January 2027, and says students take academics through Lakeland High.",
+          "materiality": "high",
+          "affected_claim_ids": []
+        }
+      ],
+      "failed_to_merge": [],
+      "residual_uncertainty": [
+        {
+          "statement": "Which state ID Harrison's teachers are reported under is not confirmed. Lakeland Senior High's (530031) is likely, since its students take academics there.",
+          "what_would_resolve_it": "Polk County Public Schools, or a Harrison teacher.",
+          "impact_if_wrong": "A saved ID of 530033 points at a closed record."
+        }
+      ],
+      "minority_report_required": true,
+      "escalate": true,
+      "resolved_by": "maintainer review, 2026-12-24; sources ranked by shared/context/sot_resolver.py",
+      "human_review_required": true
+    },
+    {
+      "decision_id": "dec-school-49-p-m-wells-charter-academy",
+      "claim": "What became of P.M. Wells Charter Academy (Osceola County, 490881)?",
+      "claim_type": "school_identity",
+      "context_ref": null,
+      "decision_log": {
+        "chosen_interpretation": "Closed on 2025-06-03. FLDOE lists a separate ID, 490812 PM Wells Center for Academic Excellence, at the same address from 2025-08-01.",
+        "why_it_won": "FLDOE gives the two IDs different names, and the entry's name is the closed one's.",
+        "winning_scope": "state",
+        "winning_source": "fldoe_msid",
+        "supporting_claim_ids": [],
+        "supporting_source_ids": [
+          "FLDOE School Verification Report, 2026-12-24"
+        ],
+        "confidence": "medium"
+      },
+      "conflicts": [],
+      "failed_to_merge": [
+        {
+          "interpretation_a": "Closed on 2025-06-03. FLDOE lists a separate ID, 490812 PM Wells Center for Academic Excellence, at the same address from 2025-08-01.",
+          "interpretation_b": "The same school carrying on under 490812, so the entry should move there and stay open.",
+          "why_not_mergeable": "Same address, two months apart; the list does not say whether one replaced or continued the other."
+        }
+      ],
+      "residual_uncertainty": [
+        {
+          "statement": "Whether 490812 continues the charter school or replaces it is not confirmed.",
+          "what_would_resolve_it": "The School District of Osceola County, or the school.",
+          "impact_if_wrong": "A P.M. Wells teacher finds the old entry closed, with a pointer to an ID that is not in the list yet."
+        }
+      ],
+      "minority_report_required": true,
+      "escalate": true,
+      "resolved_by": "maintainer review, 2026-12-24; sources ranked by shared/context/sot_resolver.py",
+      "human_review_required": true
+    },
+    {
+      "decision_id": "dec-school-48-innovation-montessori-ocoee-high-school",
+      "claim": "What became of Innovation Montessori Ocoee High School (Orange County, 480272)?",
+      "claim_type": "school_identity",
+      "context_ref": null,
+      "decision_log": {
+        "chosen_interpretation": "Shown as consolidated into Innovation Montessori Ocoee (480172). FLDOE's list says only that 480272 closed on 2023-06-30.",
+        "why_it_won": "480172 is the same operator in the same town and FLDOE's grade code for it covers K-12, high school included.",
+        "winning_scope": "state",
+        "winning_source": "fldoe_msid",
+        "supporting_claim_ids": [],
+        "supporting_source_ids": [
+          "FLDOE School Verification Report, 2026-12-24",
+          "NCES Common Core of Data school directory, every school year 1986 to 2023, read 2026-12-24"
+        ],
+        "confidence": "medium"
+      },
+      "conflicts": [],
+      "failed_to_merge": [
+        {
+          "interpretation_a": "Shown as consolidated into Innovation Montessori Ocoee (480172). FLDOE's list says only that 480272 closed on 2023-06-30.",
+          "interpretation_b": "Simply closed, with no successor. That is all FLDOE's list says, and the two schools have different addresses.",
+          "why_not_mergeable": "'Consolidated' is our reading of the grade spans, not something the list states."
+        }
+      ],
+      "residual_uncertainty": [],
+      "minority_report_required": true,
+      "escalate": false,
+      "resolved_by": "maintainer review, 2026-12-24; sources ranked by shared/context/sot_resolver.py",
+      "human_review_required": true
+    },
+    {
+      "decision_id": "dec-school-64-ortona-elementary-school",
+      "claim": "What became of Ortona Elementary School (Volusia County, 644334)?",
+      "claim_type": "school_identity",
+      "context_ref": null,
+      "decision_log": {
+        "chosen_interpretation": "Shown as consolidated into Beachside Elementary (644634). FLDOE's list says only that 644334 closed on 2021-06-30.",
+        "why_it_won": "FLDOE lists Beachside Elementary at Ortona's address, and the federal lists have it as Osceola Elementary until that year.",
+        "winning_scope": "state",
+        "winning_source": "fldoe_msid",
+        "supporting_claim_ids": [],
+        "supporting_source_ids": [
+          "FLDOE School Verification Report, 2026-12-24",
+          "NCES Common Core of Data school directory, every school year 1986 to 2023, read 2026-12-24"
+        ],
+        "confidence": "high"
+      },
+      "conflicts": [],
+      "failed_to_merge": [
+        {
+          "interpretation_a": "Shown as consolidated into Beachside Elementary (644634). FLDOE's list says only that 644334 closed on 2021-06-30.",
+          "interpretation_b": "Simply closed, with no successor. That is all FLDOE's list says about 644334.",
+          "why_not_mergeable": "'Consolidated' is our reading of the shared address, not something the list states."
+        }
+      ],
+      "residual_uncertainty": [],
+      "minority_report_required": true,
+      "escalate": false,
+      "resolved_by": "maintainer review, 2026-12-24; sources ranked by shared/context/sot_resolver.py",
+      "human_review_required": true
+    }
+  ]
+}

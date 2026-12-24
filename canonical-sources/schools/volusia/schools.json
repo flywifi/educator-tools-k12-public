@@ -1,5 +1,5 @@
 {
-  "_comment": "Volusia County Schools school + program index. Built from FLDOE MSID data, NCES CCD, Volusia County Schools district website, and public school directories. MSID numbers use the FLDOE convention (district 64 + 4-digit school number); where the exact MSID could not be confirmed from FLDOE data, the value is marked best-effort and verified is null. NEVER add student or unconsented staff PII here.",
+  "_comment": "Volusia County Schools school + program index. Built from FLDOE MSID data, NCES CCD, Volusia County Schools district website, and public school directories. State IDs and open/closed status are checked against FLDOE's list with tools/msid_lookup.py (authority.msid_provenance says when). A DDXXXX placeholder means the school has no single state ID; its id_note says why (schools-model.md). Programs and grade spans are not checked by that tool. NEVER add student or unconsented staff PII here.",
   "district_name": "Volusia County Schools",
   "district_number": "64",
   "snapshot": "2026-27",
@@ -9,7 +9,8 @@
     "school_list": "FLDOE MSID + Volusia County Schools website",
     "district_site": "https://www.vcsedu.org",
     "nces_district": "https://nces.ed.gov/ccd/districtsearch/district_detail.asp?ID2=1201920",
-    "note": "MSID is canonical for the school list + open/closed status; VCS website is canonical for school branding and programs."
+    "note": "MSID is canonical for the school list + open/closed status; VCS website is canonical for school branding and programs.",
+    "msid_provenance": "Checked 2026-12-24 against the FLDOE MSID School Verification Report (https://eds.fldoe.org/EDS/MasterSchoolID/ → Downloads) by tools/msid_lookup.py --reconcile: 80 MSIDs verified, 0 listed for review."
   },
   "schools": [
     {
@@ -28,7 +29,11 @@
       "locale": "Daytona Beach",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24",
+      "former_names": [
+        "Osceola Elementary School"
+      ],
+      "id_evidence": "FLDOE report 2026-12-24; federal lists: 64-4634 was OSCEOLA ELEMENTARY SCHOOL through 2020, BEACHSIDE ELEMENTARY SCHOOL from 2021 (read 2026-12-24; years are school years by their first half)."
     },
     {
       "msid": "640621",
@@ -46,7 +51,7 @@
       "locale": "DeLand",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "642734",
@@ -64,7 +69,7 @@
       "locale": "Daytona Beach",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "640949",
@@ -82,7 +87,7 @@
       "locale": "New Smyrna Beach",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "647981",
@@ -100,7 +105,7 @@
       "locale": "DeLand",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "641237",
@@ -118,7 +123,7 @@
       "locale": "New Smyrna Beach",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "647921",
@@ -136,7 +141,7 @@
       "locale": "Port Orange",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "647761",
@@ -154,7 +159,7 @@
       "locale": "DeBary",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "641811",
@@ -172,7 +177,7 @@
       "locale": "Deltona",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "646751",
@@ -190,7 +195,7 @@
       "locale": "Deltona",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "643697",
@@ -208,7 +213,8 @@
       "locale": "Edgewater",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24",
+      "official_name": "EDGEWATER PUBLIC SCHOOL"
     },
     {
       "msid": "646441",
@@ -226,7 +232,7 @@
       "locale": "DeLand",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "641931",
@@ -244,7 +250,7 @@
       "locale": "Enterprise",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "647751",
@@ -262,7 +268,7 @@
       "locale": "Deltona",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "647781",
@@ -280,7 +286,7 @@
       "locale": "DeLand",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "646851",
@@ -298,7 +304,7 @@
       "locale": "Deltona",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "643631",
@@ -316,7 +322,7 @@
       "locale": "DeLand",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "643451",
@@ -334,7 +340,7 @@
       "locale": "Port Orange",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "643651",
@@ -352,7 +358,7 @@
       "locale": "Edgewater",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "643234",
@@ -370,7 +376,7 @@
       "locale": "Daytona Beach",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "641631",
@@ -388,7 +394,7 @@
       "locale": "De Leon Springs",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "647881",
@@ -406,7 +412,7 @@
       "locale": "Orange City",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "644131",
@@ -424,7 +430,7 @@
       "locale": "Orange City",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "641114",
@@ -442,7 +448,7 @@
       "locale": "Ormond Beach",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "644334",
@@ -454,31 +460,16 @@
         "ES"
       ],
       "grades": "PK-5",
-      "status": "open",
+      "status": "consolidated",
       "charter": false,
       "title_i": null,
       "locale": "Daytona Beach",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
-    },
-    {
-      "msid": "64XXXX",
-      "district_number": "64",
-      "district_name": "Volusia",
-      "school_name": "Osceola Elementary School",
-      "type": "traditional",
-      "levels": [
-        "ES"
-      ],
-      "grades": "PK-5",
-      "status": "open",
-      "charter": false,
-      "title_i": null,
-      "locale": "Ormond Beach",
-      "programs": [],
-      "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24",
+      "status_effective": "2021-06-30",
+      "id_note": "Merged with Osceola Elementary in 2021 into Beachside Elementary (644634).",
+      "decision_id": "dec-school-64-ortona-elementary-school"
     },
     {
       "msid": "642021",
@@ -496,7 +487,7 @@
       "locale": "Osteen",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "642451",
@@ -514,7 +505,7 @@
       "locale": "Daytona Beach",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "640761",
@@ -532,7 +523,7 @@
       "locale": "Ormond Beach",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "644831",
@@ -550,7 +541,7 @@
       "locale": "Pierson",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "640821",
@@ -568,7 +559,7 @@
       "locale": "Ormond Beach",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "644934",
@@ -586,7 +577,7 @@
       "locale": "Port Orange",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "647931",
@@ -604,7 +595,7 @@
       "locale": "Deltona",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "645037",
@@ -622,7 +613,7 @@
       "locale": "New Smyrna Beach",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "646234",
@@ -640,7 +631,7 @@
       "locale": "South Daytona",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "647871",
@@ -658,7 +649,7 @@
       "locale": "Deltona",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "644531",
@@ -676,7 +667,7 @@
       "locale": "Port Orange",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "644621",
@@ -694,7 +685,7 @@
       "locale": "Port Orange",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "644951",
@@ -712,7 +703,7 @@
       "locale": "Port Orange",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "646781",
@@ -730,7 +721,7 @@
       "locale": "Deltona",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "640734",
@@ -748,7 +739,7 @@
       "locale": "Ormond Beach",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "646144",
@@ -766,7 +757,7 @@
       "locale": "Daytona Beach",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "646871",
@@ -784,7 +775,7 @@
       "locale": "Lake Helen",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "643251",
@@ -802,7 +793,7 @@
       "locale": "Daytona Beach",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "641491",
@@ -820,7 +811,7 @@
       "locale": "DeLand",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "646841",
@@ -838,7 +829,7 @@
       "locale": "Deltona",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "640745",
@@ -856,7 +847,7 @@
       "locale": "Daytona Beach",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "647791",
@@ -874,10 +865,10 @@
       "locale": "Port Orange",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
-      "msid": "641453",
+      "msid": "641531",
       "district_number": "64",
       "district_name": "Volusia",
       "school_name": "DeLand Middle School",
@@ -892,10 +883,10 @@
       "locale": "DeLand",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
-      "msid": "646761",
+      "msid": "641702",
       "district_number": "64",
       "district_name": "Volusia",
       "school_name": "Deltona Middle School",
@@ -910,7 +901,7 @@
       "locale": "Deltona",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "646791",
@@ -928,7 +919,7 @@
       "locale": "Deltona",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "647771",
@@ -946,7 +937,7 @@
       "locale": "Deltona",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "647831",
@@ -964,10 +955,10 @@
       "locale": "Daytona Beach",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
-      "msid": "643839",
+      "msid": "643931",
       "district_number": "64",
       "district_name": "Volusia",
       "school_name": "New Smyrna Beach Middle School",
@@ -982,10 +973,10 @@
       "locale": "New Smyrna Beach",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
-      "msid": "641114",
+      "msid": "644235",
       "district_number": "64",
       "district_name": "Volusia",
       "school_name": "Ormond Beach Middle School",
@@ -1000,7 +991,7 @@
       "locale": "Ormond Beach",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "647741",
@@ -1018,7 +1009,7 @@
       "locale": "Orange City",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "643431",
@@ -1036,7 +1027,7 @@
       "locale": "Port Orange",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "646343",
@@ -1054,7 +1045,7 @@
       "locale": "DeLand",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "644941",
@@ -1074,7 +1065,7 @@
         "CTE Academies"
       ],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "641453",
@@ -1094,7 +1085,7 @@
         "CTE Academies"
       ],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "646761",
@@ -1114,7 +1105,7 @@
         "CTE Academies"
       ],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "643436",
@@ -1134,7 +1125,7 @@
         "CTE Academies"
       ],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "643839",
@@ -1154,7 +1145,7 @@
         "CTE Academies"
       ],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "646881",
@@ -1174,7 +1165,7 @@
         "CTE Academies"
       ],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "645836",
@@ -1194,10 +1185,10 @@
         "CTE Academies"
       ],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
-      "msid": "644531",
+      "msid": "644436",
       "district_number": "64",
       "district_name": "Volusia",
       "school_name": "Spruce Creek High School",
@@ -1214,7 +1205,7 @@
         "CTE Academies"
       ],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "641551",
@@ -1234,7 +1225,7 @@
         "CTE Academies"
       ],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "642721",
@@ -1253,7 +1244,8 @@
       "locale": "Holly Hill",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24",
+      "official_name": "HOLLY HILL ELEMENTARY"
     },
     {
       "msid": "646633",
@@ -1272,7 +1264,7 @@
       "locale": "Pierson",
       "programs": [],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "647631",
@@ -1294,7 +1286,7 @@
         "STEM"
       ],
       "source": "FLDOE MSID / VCS charter school office",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "647621",
@@ -1315,7 +1307,7 @@
         "Arts Integration"
       ],
       "source": "FLDOE MSID / VCS charter school office",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "647891",
@@ -1335,7 +1327,7 @@
         "Alternative Education"
       ],
       "source": "FLDOE MSID / VCS charter school office",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "646891",
@@ -1355,7 +1347,7 @@
         "Reading Focus"
       ],
       "source": "FLDOE MSID / VCS charter school office",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "647951",
@@ -1373,7 +1365,7 @@
       "locale": "New Smyrna Beach",
       "programs": [],
       "source": "FLDOE MSID / VCS charter school office",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "647841",
@@ -1394,7 +1386,7 @@
         "Teen Parent Program"
       ],
       "source": "FLDOE MSID / VCS charter school office",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "642041",
@@ -1417,7 +1409,7 @@
         "Behavioral Support"
       ],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "645434",
@@ -1434,13 +1426,13 @@
       "status": "open",
       "charter": false,
       "title_i": null,
-      "locale": "Ormond Beach",
+      "locale": "Holly Hill",
       "programs": [
         "Alternative Education",
         "Behavioral Support"
       ],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "649802",
@@ -1462,10 +1454,10 @@
         "Behavioral Health"
       ],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
-      "msid": "64XXXX",
+      "msid": "649808",
       "district_number": "64",
       "district_name": "Volusia",
       "school_name": "Pace Center for Girls - Volusia/Flagler",
@@ -1475,7 +1467,7 @@
         "HS"
       ],
       "grades": "6-12",
-      "status": "open",
+      "status": "closed",
       "charter": false,
       "title_i": null,
       "locale": "Ormond Beach",
@@ -1484,7 +1476,9 @@
         "Alternative Education"
       ],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24",
+      "status_effective": "2026-06-30",
+      "official_name": "PACE CENTER FOR GIRLS"
     },
     {
       "msid": "647001",
@@ -1507,7 +1501,7 @@
         "FLVS Franchise"
       ],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "647004",
@@ -1530,7 +1524,7 @@
         "FLVS Franchise"
       ],
       "source": "FLDOE MSID / VCS website",
-      "verified": null
+      "verified": "2026-12-24"
     }
   ]
 }

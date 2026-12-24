@@ -57,6 +57,9 @@ jobs:
       - name: School-ID matcher self-test (level-aware; verified IDs never cleared; the brake; --fetch stub)
         run: python3 tools/msid_lookup.py --self-test
 
+      - name: School data check (no ID on two schools; an entry without an ID says why; decision links and records are sound)
+        run: python3 canonical-sources/schools/schools.py --check
+
       - name: Feed snapshot self-test (redistribution switch, both positions)
         run: python3 tools/feeds_publish.py --self-test
 
@@ -190,6 +193,14 @@ jobs:
           python3 tools/offline_index.py --build
           cd tools/contract && npm ci --silent && cd ../..
           node tools/contract/handshake.mjs
+
+      - name: School lookup end to end (a former name, a closed school, and an index older than its data)
+        run: |
+          python3 tools/offline_index.py --school "Cypress Park" --district 48 | grep "Sally Ride"
+          python3 tools/offline_index.py --school "Meadow Woods Elementary" --district 48 | grep "status=closed"
+          python3 -c "import sqlite3; c = sqlite3.connect('canonical-sources/index/offline.db'); c.execute(\"UPDATE idx_meta SET value='older' WHERE key='fingerprint'\"); c.commit()"
+          python3 tools/offline_index.py --school "Conway Middle" --district 48 | grep "481391"
+          python3 tools/offline_index.py --verify
 
       # LAST in the job on purpose: an SDK install failure must never mask a stdlib failure.
       - name: MCP hosted-leg self-test (installs the SDK; in-memory Client round-trip)

@@ -15,7 +15,11 @@ campus, a transfer's destination). It is reference data, not a system of record.
 - `canonical-sources/schools/<district>/schools.json` — the committed snapshot (e.g. `ocps/`). Validates against
   `schools.schema.json`. Carries `completeness: seed | partial | complete` so coverage is never overstated.
 - `canonical-sources/schools/schools.py` — offline loader + query (list/filter by level/type/status, magnet lookup,
-  MSID/name find, coverage stats).
+  MSID/name find, coverage stats), and `--check`, the integrity guard CI runs: no ID on two schools,
+  every entry without an ID says why, every decision link resolves, every decision record fits the
+  schema and either has its entry or says the entry was removed.
+- `canonical-sources/schools/school-decisions.json` — decision records with their minority reports;
+  `canonical-sources/schools/decide.py` builds one in the right shape.
 
 ## Names, status and IDs
 - `school_name` is the name TOS shows. Where it differs from FLDOE's, FLDOE's is kept as

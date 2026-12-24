@@ -80,7 +80,8 @@ ACADEMY K8 OSCEOLA; FLDOE now calls it VICTORY K8 OF OSCEOLA. District ids: Brev
 service is slow at busy times: a timeout means try again later, not that the school is missing.
 
 Record what you find in the entry's `former_names` and `id_evidence`. When several official
-schools fit, assign none and write a decision record (policy: `shared/context/minority-report.md`).
+schools fit, assign none and write a decision record: `canonical-sources/schools/decide.py` builds one for
+`school-decisions.json` (policy: `shared/context/minority-report.md`).
 
 ## Optional: the all-in-one local runner
 

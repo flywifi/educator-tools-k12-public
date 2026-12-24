@@ -1,15 +1,16 @@
 {
-  "_comment": "Osceola County Public Schools school + program index. SEED DATA — compiled from web research of the FLDOE MSID database, NCES Common Core of Data, and the official Osceola County Schools website (osceolaschools.net). MSIDs use the '49XXXX' pattern (district 49 + 4-digit school number); where the exact 4-digit school number was not confirmed via FLDOE MSID, a placeholder 'XXXX' suffix is used. Open/close status and program details must be verified against the FLDOE MSID authority before any reliance. NEVER add student or unconsented staff PII here.",
+  "_comment": "Osceola County Public Schools school + program index. SEED DATA — compiled from web research of the FLDOE MSID database, NCES Common Core of Data, and the official Osceola County Schools website (osceolaschools.net). State IDs and open/closed status are checked against FLDOE's list with tools/msid_lookup.py (authority.msid_provenance says when). A DDXXXX placeholder means the school has no single state ID; its id_note says why (schools-model.md). Programs and grade spans are not checked by that tool. NEVER add student or unconsented staff PII here.",
   "district_name": "Osceola County Public Schools",
   "district_number": "49",
   "snapshot": "2026-27",
   "generated": "2026-06-28",
   "completeness": "partial",
   "authority": {
-    "school_list": "https://www.fldoe.org/accountability/data-sys/school-fin-data/master-school-id-files.stml",
+    "school_list": "https://eds.fldoe.org/EDS/MasterSchoolID/",
     "district_site": "https://www.osceolaschools.net",
     "school_choice": "https://www.myosceolachoice.school",
-    "note": "MSID is canonical for the school list + open/closed status; Osceola School Choice site is canonical for magnet/choice programs. NCES district ID is 1201470."
+    "note": "MSID is canonical for the school list + open/closed status; Osceola School Choice site is canonical for magnet/choice programs. NCES district ID is 1201470.",
+    "msid_provenance": "Checked 2026-12-24 against the FLDOE MSID School Verification Report (https://eds.fldoe.org/EDS/MasterSchoolID/ → Downloads) by tools/msid_lookup.py --reconcile: 72 MSIDs verified, 0 listed for review."
   },
   "schools": [
     {
@@ -29,7 +30,7 @@
       "locale": "Kissimmee",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "490061",
@@ -48,7 +49,7 @@
       "locale": "Kissimmee",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "490957",
@@ -77,7 +78,7 @@
         }
       ],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "490851",
@@ -96,7 +97,7 @@
       "locale": "Kissimmee",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "490831",
@@ -115,7 +116,7 @@
       "locale": "Kissimmee",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "490961",
@@ -134,7 +135,7 @@
       "locale": "Kissimmee",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "490931",
@@ -153,7 +154,7 @@
       "locale": "Kissimmee",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "490501",
@@ -172,7 +173,7 @@
       "locale": "St. Cloud",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "490071",
@@ -191,7 +192,7 @@
       "locale": "Kissimmee",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "490903",
@@ -210,10 +211,10 @@
       "locale": "Celebration",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
-      "msid": "490866",
+      "msid": "490042",
       "district_number": "49",
       "district_name": "Osceola",
       "school_name": "Kissimmee Elementary School",
@@ -229,7 +230,7 @@
       "locale": "Kissimmee",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "490300",
@@ -248,7 +249,7 @@
       "locale": "Poinciana",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "490801",
@@ -267,7 +268,7 @@
       "locale": "St. Cloud",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "490271",
@@ -283,10 +284,10 @@
       "status_effective": null,
       "charter": false,
       "title_i": null,
-      "locale": "Kissimmee",
+      "locale": "St. Cloud",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "490701",
@@ -305,7 +306,7 @@
       "locale": "Kissimmee",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "490043",
@@ -324,7 +325,7 @@
       "locale": "St. Cloud",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "490933",
@@ -340,10 +341,10 @@
       "status_effective": null,
       "charter": false,
       "title_i": null,
-      "locale": "Kissimmee",
+      "locale": "St. Cloud",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "490904",
@@ -362,7 +363,7 @@
       "locale": "Kissimmee",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "490811",
@@ -381,7 +382,7 @@
       "locale": "Kissimmee",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "490901",
@@ -410,7 +411,7 @@
         }
       ],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "490301",
@@ -429,7 +430,7 @@
       "locale": "Kissimmee",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "490111",
@@ -448,7 +449,7 @@
       "locale": "St. Cloud",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "490958",
@@ -467,7 +468,7 @@
       "locale": "Kissimmee",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "490101",
@@ -496,7 +497,7 @@
         }
       ],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "490321",
@@ -515,7 +516,7 @@
       "locale": "Kissimmee",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "490091",
@@ -534,7 +535,7 @@
       "locale": "Kissimmee",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "490041",
@@ -553,10 +554,10 @@
       "locale": "Kissimmee",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
-      "msid": "490011",
+      "msid": "490252",
       "district_number": "49",
       "district_name": "Osceola",
       "school_name": "Harmony Middle School",
@@ -572,7 +573,7 @@
       "locale": "Harmony",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "490341",
@@ -591,10 +592,10 @@
       "locale": "Kissimmee",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
-      "msid": "490866",
+      "msid": "490251",
       "district_number": "49",
       "district_name": "Osceola",
       "school_name": "Kissimmee Middle School",
@@ -610,10 +611,10 @@
       "locale": "Kissimmee",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
-      "msid": "490043",
+      "msid": "490040",
       "district_number": "49",
       "district_name": "Osceola",
       "school_name": "Narcoossee Middle School",
@@ -629,10 +630,10 @@
       "locale": "St. Cloud",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
-      "msid": "490933",
+      "msid": "490311",
       "district_number": "49",
       "district_name": "Osceola",
       "school_name": "Neptune Middle School",
@@ -648,7 +649,7 @@
       "locale": "Kissimmee",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "490821",
@@ -667,10 +668,10 @@
       "locale": "Kissimmee",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
-      "msid": "490111",
+      "msid": "490272",
       "district_number": "49",
       "district_name": "Osceola",
       "school_name": "St. Cloud Middle School",
@@ -686,7 +687,7 @@
       "locale": "St. Cloud",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "490711",
@@ -716,7 +717,7 @@
         }
       ],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "490991",
@@ -736,7 +737,7 @@
       "locale": "St. Cloud",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "490011",
@@ -756,7 +757,7 @@
       "locale": "Harmony",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "492942",
@@ -773,7 +774,7 @@
       "status_effective": null,
       "charter": false,
       "title_i": null,
-      "locale": "Kissimmee",
+      "locale": "St. Cloud",
       "programs": [
         {
           "program_name": "Environmental STEM",
@@ -786,7 +787,7 @@
         }
       ],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "490302",
@@ -806,7 +807,7 @@
       "locale": "Kissimmee",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "490902",
@@ -844,7 +845,7 @@
         }
       ],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "490601",
@@ -863,10 +864,10 @@
       "locale": "Kissimmee",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
-      "msid": "490011",
+      "msid": "490922",
       "district_number": "49",
       "district_name": "Osceola",
       "school_name": "Harmony High School",
@@ -882,7 +883,7 @@
       "locale": "Harmony",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "490842",
@@ -901,7 +902,7 @@
       "locale": "Kissimmee",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "490009",
@@ -920,7 +921,7 @@
       "locale": "St. Cloud",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "490081",
@@ -939,7 +940,7 @@
       "locale": "Kissimmee",
       "programs": [],
       "source": "NCES 120147001469 + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "490841",
@@ -958,10 +959,10 @@
       "locale": "Poinciana",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
-      "msid": "490111",
+      "msid": "490201",
       "district_number": "49",
       "district_name": "Osceola",
       "school_name": "St. Cloud High School",
@@ -977,7 +978,7 @@
       "locale": "St. Cloud",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "490005",
@@ -1006,7 +1007,7 @@
         }
       ],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "490921",
@@ -1036,7 +1037,7 @@
         }
       ],
       "source": "NCES 120147004119 + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "490962",
@@ -1065,10 +1066,10 @@
         }
       ],
       "source": "NCES 120147008640 + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
-      "msid": "49XXXX",
+      "msid": "490862",
       "district_number": "49",
       "district_name": "Osceola",
       "school_name": "Professional and Technical High School",
@@ -1094,10 +1095,10 @@
         }
       ],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
-      "msid": "490081",
+      "msid": "49XXXX",
       "district_number": "49",
       "district_name": "Osceola",
       "school_name": "Osceola Technical College",
@@ -1123,7 +1124,9 @@
         }
       ],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": null,
+      "id_note": "Three campuses: 490861 Kissimmee, 490950 St. Cloud, 490951 Poinciana.",
+      "decision_id": "dec-school-49-osceola-technical-college"
     },
     {
       "msid": "499036",
@@ -1143,7 +1146,7 @@
       "locale": "Kissimmee",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "499003",
@@ -1163,10 +1166,11 @@
       "locale": "Kissimmee",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24",
+      "official_name": "ZENITH ACCELERATED ACADEMY"
     },
     {
-      "msid": "490081",
+      "msid": "49XXXX",
       "district_number": "49",
       "district_name": "Osceola",
       "school_name": "Osceola Virtual School",
@@ -1194,7 +1198,9 @@
         }
       ],
       "source": "NCES 120147007537 + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": null,
+      "id_note": "Three state IDs: 497001 Virtual Instruction Program, 497004 Virtual Franchise (secondary), 497006 course offerings.",
+      "decision_id": "dec-school-49-osceola-virtual-school"
     },
     {
       "msid": "490141",
@@ -1213,7 +1219,7 @@
       "locale": "St. Cloud",
       "programs": [],
       "source": "NCES 120147007641 + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "490932",
@@ -1243,10 +1249,10 @@
         }
       ],
       "source": "NCES 120147004012 + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
-      "msid": "49XXXX",
+      "msid": "490184",
       "district_number": "49",
       "district_name": "Osceola",
       "school_name": "BridgePrep Academy of Osceola",
@@ -1263,7 +1269,8 @@
       "locale": "Kissimmee",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24",
+      "official_name": "BRIDGEPREP ACADEMY OSCEOLA COUNTY"
     },
     {
       "msid": "490131",
@@ -1283,7 +1290,7 @@
       "locale": "St. Cloud",
       "programs": [],
       "source": "NCES 120147009034 + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "490163",
@@ -1303,10 +1310,11 @@
       "locale": "Kissimmee",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24",
+      "official_name": "MATER BRIGHTON LAKES"
     },
     {
-      "msid": "490163",
+      "msid": "490971",
       "district_number": "49",
       "district_name": "Osceola",
       "school_name": "Mater Brighton Lakes Academy Preparatory High School",
@@ -1322,7 +1330,7 @@
       "locale": "Kissimmee",
       "programs": [],
       "source": "NCES 120147008767 + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "490185",
@@ -1342,7 +1350,7 @@
       "locale": "Poinciana",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "490202",
@@ -1362,13 +1370,13 @@
       "locale": "St. Cloud",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
-      "msid": "49XXXX",
+      "msid": "490191",
       "district_number": "49",
       "district_name": "Osceola",
-      "school_name": "Renaissance Charter School at Boggy Creek",
+      "school_name": "Renaissance Academy of Arts and Sciences",
       "type": "charter",
       "levels": [
         "ES",
@@ -1382,7 +1390,11 @@
       "locale": "Kissimmee",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24",
+      "former_names": [
+        "Renaissance Charter School at Boggy Creek"
+      ],
+      "id_evidence": "FLDOE report 2026-12-24; federal lists: 49-0191 was RENAISSANCE CHARTER SCHOOL AT BOGGY CREEK through 2022 (read 2026-12-24; years are school years by their first half)."
     },
     {
       "msid": "490149",
@@ -1412,7 +1424,7 @@
         }
       ],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "490171",
@@ -1432,13 +1444,13 @@
       "locale": "Kissimmee",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
-      "msid": "49XXXX",
+      "msid": "490183",
       "district_number": "49",
       "district_name": "Osceola",
-      "school_name": "Sports Leadership and Management Academy (SLAM Osceola)",
+      "school_name": "Sports Leadership Arts Management (SLAM)",
       "type": "charter",
       "levels": [
         "MS",
@@ -1462,10 +1474,12 @@
         }
       ],
       "source": "NCES 120147008627 + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24",
+      "school_display_name": "Sports Leadership and Management Academy (SLAM Osceola)",
+      "id_evidence": "FLDOE report 2026-12-24; federal lists: 49-0183 was SPORTS LEADERSHIP AND MANAGEMENT ACADEMY (SLAM) in 2017-2018 (read 2026-12-24; years are school years by their first half)."
     },
     {
-      "msid": "490111",
+      "msid": "490162",
       "district_number": "49",
       "district_name": "Osceola",
       "school_name": "St. Cloud Preparatory Academy",
@@ -1476,14 +1490,14 @@
         "HS"
       ],
       "grades": "K-12",
-      "status": "open",
-      "status_effective": null,
+      "status": "closed",
+      "status_effective": "2022-07-01",
       "charter": true,
       "title_i": null,
       "locale": "St. Cloud",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "490853",
@@ -1502,7 +1516,7 @@
       "locale": "Kissimmee",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "490181",
@@ -1532,33 +1546,39 @@
         }
       ],
       "source": "FLDOE MSID + osceolascience.org (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
-      "msid": "49XXXX",
+      "msid": "490161",
       "district_number": "49",
       "district_name": "Osceola",
-      "school_name": "Avant Garde Academy of Osceola",
+      "school_name": "Victory K8 of Osceola",
       "type": "charter",
       "levels": [
         "ES",
         "MS"
       ],
       "grades": "K-8",
-      "status": "open",
-      "status_effective": null,
+      "status": "closed",
+      "status_effective": "2020-06-30",
       "charter": true,
       "title_i": null,
       "locale": "Kissimmee",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24",
+      "former_names": [
+        "Avant Garde Academy of Osceola"
+      ],
+      "id_evidence": "FLDOE report 2026-12-24; federal lists: 49-0161 was AVANT GARDE ACADEMY K8 OSCEOLA through 2018, VICTORY K8 OF OSCEOLA from 2019 (read 2026-12-24; years are school years by their first half).",
+      "id_note": "The same address now has Victory Charter School K-5 (490203) and Victory Charter School, grades 6-12 (490155).",
+      "decision_id": "dec-school-49-avant-garde-academy-of-osceola"
     },
     {
       "msid": "490900",
       "district_number": "49",
       "district_name": "Osceola",
-      "school_name": "UCP Osceola Charter School",
+      "school_name": "UCP Kissimmee Charter School",
       "type": "charter",
       "levels": [
         "ES",
@@ -1582,7 +1602,11 @@
         }
       ],
       "source": "NCES 120147003752 + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24",
+      "former_names": [
+        "UCP Osceola Charter School"
+      ],
+      "id_evidence": "FLDOE report 2026-12-24: same ID, renamed."
     },
     {
       "msid": "490153",
@@ -1603,7 +1627,7 @@
       "locale": "Kissimmee",
       "programs": [],
       "source": "NCES 120147008079 + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24"
     },
     {
       "msid": "490881",
@@ -1616,14 +1640,16 @@
         "MS"
       ],
       "grades": "K-8",
-      "status": "open",
-      "status_effective": null,
+      "status": "closed",
+      "status_effective": "2025-06-03",
       "charter": true,
       "title_i": null,
       "locale": "Kissimmee",
       "programs": [],
       "source": "FLDOE MSID + osceolaschools.net (to verify)",
-      "verified": null
+      "verified": "2026-12-24",
+      "id_note": "Florida lists PM Wells Center for Academic Excellence (490812) at the same address from August 2025.",
+      "decision_id": "dec-school-49-p-m-wells-charter-academy"
     }
   ]
 }
