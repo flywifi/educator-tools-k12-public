@@ -23,7 +23,7 @@ python3 tools/offline_index.py --source assessment        # authoritative data e
 |---|---|---|
 | `standards` | 6,574 | `shared/standards/resources/florida/data/*.json` |
 | `courses` | 4,607 | `canonical-sources/references/fl-course-codes.json` |
-| `schools` | 705 | `canonical-sources/schools/*/schools.json` |
+| `schools` | 695 | `canonical-sources/schools/*/schools.json` |
 | `private_schools` | 508 | `canonical-sources/schools/private/*.json` |
 | `toolkit_resources` | 1,445 | `canonical-sources/references/toolkit-content/*.json` + `references/fl-instructional-toolkits.json` (standard → CPALMS link) |
 | `data_sources` | 62 | `canonical-sources/registries/fldoe-data-sources.json` |
@@ -48,7 +48,7 @@ chars/token), against the corpus you would otherwise have to load:
 | lookup | corpus tokens (if loaded) | measured lookup tokens | reduction |
 |---|---|---|---|
 | course code ("Precalculus") | 272,579 | **244** | 99.91% |
-| school ("Boone", district 48) | 98,546 | **101** | 99.89% |
+| school ("Boone", district 48) | 96,741 | **101** | 99.89% |
 | standards ("fractions", gr 3) | 469,986 | **344** | 99.93% |
 | toolkit resources (SC.5.P.10.1) | 169,368 | **191** | 99.89% |
 | data source ("assessment") | 7,236 | **155** | 97.86% |

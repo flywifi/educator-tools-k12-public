@@ -1368,26 +1368,6 @@
       "decision_id": "dec-school-53-edward-w-bok-academy"
     },
     {
-      "msid": "53XXXX",
-      "district_number": "53",
-      "district_name": "Polk",
-      "school_name": "Haines City Middle School",
-      "type": "traditional",
-      "levels": [
-        "MS"
-      ],
-      "grades": "6-8",
-      "status": "open",
-      "charter": false,
-      "title_i": null,
-      "locale": "Haines City",
-      "programs": [],
-      "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null,
-      "id_note": "No official record: not in FLDOE's list, nor in any year of the federal school lists (1986-2023), under this name.",
-      "decision_id": "dec-school-53-haines-city-middle-school"
-    },
-    {
       "msid": "530821",
       "district_number": "53",
       "district_name": "Polk",
@@ -2541,26 +2521,6 @@
       "status_effective": "2025-07-31"
     },
     {
-      "msid": "53XXXX",
-      "district_number": "53",
-      "district_name": "Polk",
-      "school_name": "Haines City Elementary School",
-      "type": "traditional",
-      "levels": [
-        "ES"
-      ],
-      "grades": "PK-5",
-      "status": "open",
-      "charter": false,
-      "title_i": null,
-      "locale": "Haines City",
-      "programs": [],
-      "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null,
-      "id_note": "No official record: not in FLDOE's list, nor in any year of the federal school lists (1986-2023), under this name.",
-      "decision_id": "dec-school-53-haines-city-elementary-school"
-    },
-    {
       "msid": "530931",
       "district_number": "53",
       "district_name": "Polk",
@@ -2615,46 +2575,6 @@
       "verified": "2026-12-24"
     },
     {
-      "msid": "53XXXX",
-      "district_number": "53",
-      "district_name": "Polk",
-      "school_name": "Winter Haven Middle School",
-      "type": "traditional",
-      "levels": [
-        "MS"
-      ],
-      "grades": "6-8",
-      "status": "open",
-      "charter": false,
-      "title_i": null,
-      "locale": "Winter Haven",
-      "programs": [],
-      "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null,
-      "id_note": "No official record: not in FLDOE's list, nor in any year of the federal school lists (1986-2023), under this name.",
-      "decision_id": "dec-school-53-winter-haven-middle-school"
-    },
-    {
-      "msid": "53XXXX",
-      "district_number": "53",
-      "district_name": "Polk",
-      "school_name": "Fort Meade Elementary School",
-      "type": "traditional",
-      "levels": [
-        "ES"
-      ],
-      "grades": "PK-5",
-      "status": "open",
-      "charter": false,
-      "title_i": null,
-      "locale": "Fort Meade",
-      "programs": [],
-      "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null,
-      "id_note": "No official record: not in FLDOE's list, nor in any year of the federal school lists (1986-2023), under this name.",
-      "decision_id": "dec-school-53-fort-meade-elementary-school"
-    },
-    {
       "msid": "531291",
       "district_number": "53",
       "district_name": "Polk",
@@ -2672,46 +2592,6 @@
       "source": "Polk County Schools website / FLDOE MSID",
       "verified": "2026-12-24",
       "status_effective": "2021-06-30"
-    },
-    {
-      "msid": "53XXXX",
-      "district_number": "53",
-      "district_name": "Polk",
-      "school_name": "Lake Wales Elementary School",
-      "type": "traditional",
-      "levels": [
-        "ES"
-      ],
-      "grades": "PK-5",
-      "status": "open",
-      "charter": false,
-      "title_i": null,
-      "locale": "Lake Wales",
-      "programs": [],
-      "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null,
-      "id_note": "No official record: not in FLDOE's list, nor in any year of the federal school lists (1986-2023), under this name.",
-      "decision_id": "dec-school-53-lake-wales-elementary-school"
-    },
-    {
-      "msid": "53XXXX",
-      "district_number": "53",
-      "district_name": "Polk",
-      "school_name": "Auburndale High School Ninth Grade Center",
-      "type": "traditional",
-      "levels": [
-        "HS"
-      ],
-      "grades": "9",
-      "status": "open",
-      "charter": false,
-      "title_i": null,
-      "locale": "Auburndale",
-      "programs": [],
-      "source": "Polk County Schools website / FLDOE MSID — verify if separate campus",
-      "verified": null,
-      "id_note": "No official record: not in FLDOE's list, nor in any year of the federal school lists (1986-2023), under this name.",
-      "decision_id": "dec-school-53-auburndale-high-school-ninth-grade-center"
     }
   ]
 }

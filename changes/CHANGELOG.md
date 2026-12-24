@@ -65,6 +65,13 @@ All notable changes to the Teacher Operating System (TOS) ecosystem. Format foll
   says nine tools, and says verified data is Florida-only; `docs/MACOS.md` no longer says macOS 27
   can't be tested.
 
+### Removed
+- **10 school entries with no official record** (not in FLDOE's list, nor under that name in the
+  federal school lists of any year 1986-2023). Six are a town or street name plus a level, such as
+  'Haines City Elementary'; four may be programs without an ID of their own, such as 'Brevard ESE Center -
+  North'. Each keeps a decision record in `school-decisions.json` that says it was removed and who could
+  confirm otherwise.
+
 ## [1.11.0] — 2026-11-28
 
 ### Added

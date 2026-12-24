@@ -1035,26 +1035,6 @@
       "verified": "2026-12-24"
     },
     {
-      "msid": "48XXXX",
-      "district_number": "48",
-      "district_name": "Orange",
-      "school_name": "Lorna Doone Elementary School",
-      "type": "traditional",
-      "levels": [
-        "ES"
-      ],
-      "grades": "PK-5",
-      "status": "open",
-      "charter": false,
-      "title_i": null,
-      "locale": "Orlando",
-      "programs": [],
-      "source": "OCPS website",
-      "verified": null,
-      "id_note": "No official record: not in FLDOE's list, nor in any year of the federal school lists (1986-2023), under this name.",
-      "decision_id": "dec-school-48-lorna-doone-elementary-school"
-    },
-    {
       "msid": "480821",
       "district_number": "48",
       "district_name": "Orange",
