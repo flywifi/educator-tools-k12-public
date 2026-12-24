@@ -28,7 +28,8 @@ Gates 001–100 + `TOS_ECOSYSTEM_BUILD_OUTLINE.md` + this file.
   A tool that can clear data needs a brake: the second draft would have wiped every ID the day FLDOE
   renamed a column. And a self-review is not a review: independent reviewers then found two IDs that
   should not have been assigned (Bok Academy, Seminole County Virtual) and a rebuild that could stop
-  every lookup.
+  every lookup. Fixes need a review too: a second one, of the fixes alone, found that a lookup during
+  `--build` could wreck the index and that a pack put under git could lose its school data.
 - **Saved profiles:** anyone who ran setup before this and works at a corrected school has the old ID
   saved. Re-picking the school once fixes it.
 - **Release:** not cut yet. Installed copies update on a version bump, so teachers get this with the next

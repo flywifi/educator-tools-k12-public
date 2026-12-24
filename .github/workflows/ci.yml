@@ -57,6 +57,9 @@ jobs:
       - name: School-ID matcher self-test (level-aware; verified IDs never cleared; the brake; --fetch stub)
         run: python3 tools/msid_lookup.py --self-test
 
+      - name: Saved-school self-test (short names pass; a closed, changed or uncertain ID is flagged)
+        run: python3 shared/graph/spine.py --self-test
+
       - name: School data check (no ID on two schools; an entry without an ID says why; decision links and records are sound)
         run: python3 canonical-sources/schools/schools.py --check
 

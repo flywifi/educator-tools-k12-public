@@ -147,6 +147,10 @@ def check() -> list[str]:
                     problems.append(f"{key}: {name} has no ID and no id_note saying why")
                 if not ref:
                     problems.append(f"{key}: {name} has no ID and no decision record")
+            if not isinstance(s.get("msid"), str):
+                problems.append(f"{key}: {name} has an ID that is not text ({s.get('msid')!r}); no lookup would find it")
+            if s.get("status") == "open" and s.get("status_effective"):
+                problems.append(f"{key}: {name} is open but has a closing date, {s['status_effective']}")
             if s.get("status") not in STATUSES:
                 problems.append(f"{key}: {name} has an unknown status {s.get('status')!r}")
             if s.get("verified") and not _is_date(s["verified"]):
@@ -167,8 +171,11 @@ def check() -> list[str]:
         if own and (by_msid(own[0]) or {}).get("school_name") != own[1]:
             problems.append(f"{key}: ID {own[0]} does not resolve to {own[1]}")
     for ref, d in records.items():
-        if ref not in linked and "The entry was removed on " not in d.get("decision_log", {}).get("chosen_interpretation", ""):
+        removed = "The entry was removed on " in d.get("decision_log", {}).get("chosen_interpretation", "")
+        if ref not in linked and not removed:
             problems.append(f"decision {ref}: no school points to it, and it does not say its entry was removed")
+        if ref in linked and removed:
+            problems.append(f"decision {ref} says its entry was removed, but a school points to it")
     return problems
 
 

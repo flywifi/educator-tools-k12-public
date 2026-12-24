@@ -378,7 +378,7 @@
       "url": "https://eds.fldoe.org/EDS/MasterSchoolID/",
       "status": "verified",
       "checked": "2026-12-17",
-      "note": "FLDOE Master School ID home (school year 2026-2027). Confirmed 2026-12-17: HTTP 200; its Downloads page offers Excel files, including the School Verification Report (active and inactive schools), which parsed to 395 district-48 rows. Cited in STATE.md as the next-phase source for the OCPS schools list."
+      "note": "FLDOE Master School ID home (school year 2026-2027). Confirmed 2026-12-17: HTTP 200; its Downloads page offers Excel files, including the School Verification Report (active and inactive schools), which parsed to 395 district-48 rows. Used by tools/msid_lookup.py --fetch; cited in canonical-sources/registries/ocps-schools.json and canonical-sources/schools/HARVESTING.md."
     },
     {
       "url": "https://educationdata.urban.org/api/v1/schools/ccd/directory/2017/?leaid=1201470",

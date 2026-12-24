@@ -24,7 +24,8 @@ All notable changes to the Teacher Operating System (TOS) ecosystem. Format foll
   the same moment never sees half an index. Where source files are missing (a bundle, a pack) the index
   is never replaced, because it is the only copy of that data.
 - **The setup check flags a saved school that changed** (`shared/graph/spine.py --confirm`): the saved ID
-  now belongs to a differently named school, or the school has closed.
+  now belongs to a differently named school, the school has closed, or the ID is one of several its
+  school has. `--self-test` runs in CI.
 - **CI on macOS 27 and Windows** (`ci.yml`): the `macos` job adds GitHub's `xcode-27` image, and a new
   `windows` job runs the same subset (bar the Linux-only watcher). **`SECURITY.md`** gives a private way to report a vulnerability.
   The security scanners are pinned to exact versions (`tools/requirements-security.txt`).

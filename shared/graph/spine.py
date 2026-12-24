@@ -49,13 +49,25 @@ def _resolve_school(msid: str | None) -> dict | None:
         return None
 
 
+_SAME = {"hs": "high", "ms": "middle", "es": "elementary", "elem": "elementary", "jr": "junior", "sr": "senior",
+         "mt": "mount", "st": "saint", "ft": "fort", "acad": "academy", "ctr": "center"}
+
+
 def _words(name: str | None) -> set[str]:
-    return set(re.findall(r"[a-z0-9]+", (name or "").lower())) - {"school", "the", "of"}
+    """The name's word set, the way people vary it: "Boone HS" is "Boone High School", "Hunters" is
+    "Hunter's", "NE Roberts" is "N.E. Roberts"."""
+    n = re.sub(r"[^a-z0-9]+", " ", re.sub(r"['\u2019]", "", (name or "").lower()))
+    n = re.sub(r"\b([a-z]) (?=[a-z]\b)", r"\1", n)             # runs of initials
+    return {_SAME.get(w, w) for w in n.split()} - {"school", "the", "of"}
 
 
-def _school_doubts(school: dict, saved_name: str | None) -> list[str]:
+def _school_doubts(school: dict, saved_name: str | None, msid: str | None) -> list[str]:
     """What a teacher should look at about a saved school that does resolve. State IDs were corrected
     in December 2026, so an ID saved before that can now belong to a differently named school."""
+    if msid != school.get("msid"):
+        # Known only from an entry's note: one of several official IDs, some of them closed, or an ID this
+        # entry had before another one turned out to fit as well. The note says which; the teacher decides.
+        return [f"{msid} is one of several state IDs for {school.get('school_name')}. {school.get('id_note', '')}"]
     out = []
     names = [school.get("school_name"), school.get("school_display_name"), school.get("official_name"),
              *(school.get("former_names") or [])]
@@ -105,7 +117,8 @@ def snapshot() -> dict:
                     "school_msid": teacher.get("school_msid")},
         "school": ({"msid": school.get("msid"), "name": school.get("school_name"),
                     "status": school.get("status"),
-                    "doubts": _school_doubts(school, teacher.get("school_name")), "programs": [p.get("program_name") for p in school.get("programs", [])]}
+                    "doubts": _school_doubts(school, teacher.get("school_name"), str(teacher.get("school_msid")).strip()),
+                    "programs": [p.get("program_name") for p in school.get("programs", [])]}
                    if school else {"resolved": False, "gap": "school_msid not found in canonical-sources/schools/"}),
         "roles": [{"role": r.get("role"), "primary": r.get("primary", False),
                    "provenance": r.get("provenance"), "confidence": r.get("confidence")} for r in roles],
@@ -173,12 +186,43 @@ def confirmation_checklist(snap: dict | None = None) -> dict:
             "human_review_required": True}
 
 
+def self_test() -> int:
+    """Offline: the saved-school check, on the committed school data."""
+    fails = 0
+
+    def ck(name: str, msid: str, saved: str, *want: str) -> None:
+        """`want`: words the single doubt must contain; none = no doubt at all."""
+        nonlocal fails
+        school = _resolve_school(msid)
+        got = _school_doubts(school, saved, msid) if school else ["unresolved"]
+        ok = len(got) == 1 and all(w in got[0] for w in want) if want else got == []
+        fails += not ok
+        print(("PASS " if ok else "FAIL ") + name + ("" if ok else f": {got}"))
+
+    ck("the right school: nothing to confirm", "480111", "William R. Boone High School")
+    ck("...nor under the short name people use", "480111", "Boone HS")
+    ck("...nor with other punctuation", "481191", "Hunters Creek Elementary")
+    ck("...nor with initials written together", "531851", "NE Roberts Elementary")
+    ck("an ID that is another school's now is flagged", "350551", "Tavares High School", "now belongs to Tavares Elementary")
+    ck("...also when the saved name is a short one", "350551", "Tavares HS", "now belongs to Tavares Elementary")
+    ck("a closed school is flagged, with the date", "481041", "Meadow Woods Elementary School", "closed since 2026-06-30")
+    ck("one of a school's several IDs: its note is read out", "480065", "UCP Downtown", "one of several", "480065 Downtown")
+    ck("...so a closed one is not taken for an open school", "597006", "Seminole County Virtual School", "597006, closed")
+    ck("...and an ID withdrawn as uncertain is not passed over", "531621", "Edward W. Bok Academy", "531601 Bok Academy")
+    ck("a placeholder never resolves", "48XXXX", "Pinecrest Academy of Orlando", "unresolved")
+    print(f"spine self-test: {fails} failure(s)")
+    return 1 if fails else 0
+
+
 def main(argv) -> int:
     ap = argparse.ArgumentParser(description="Light context-confirmation spine (offline).")
     ap.add_argument("--snapshot", action="store_true", help="unified situation snapshot")
     ap.add_argument("--graph", action="store_true", help="light relationship graph (nodes + edges)")
     ap.add_argument("--confirm", action="store_true", help="confirmation checklist")
+    ap.add_argument("--self-test", action="store_true", help="offline checks of the saved-school check")
     a = ap.parse_args(argv)
+    if a.self_test:
+        return self_test()
     if a.graph:
         print(json.dumps(graph(), indent=2, ensure_ascii=False))
     elif a.confirm:
