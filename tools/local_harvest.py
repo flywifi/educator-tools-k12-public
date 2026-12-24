@@ -12,7 +12,7 @@ WHY THIS EXISTS
 
 WHAT IT DOES (deterministic, offline-first, idempotent)
   1. msid_lookup.py --fetch         download the FLDOE Master School ID file (once, cached)
-  2. msid_lookup.py --match --apply  stamp real 6-digit MSIDs onto every district's schools.json
+  2. msid_lookup.py --reconcile      check every district's MSIDs against the report; confirm/correct/flag
   3. ocps_resources.py --fetch       crawl OCPS public pages -> districts/ocps/resources.json
   4. write HARVEST_REPORT.md         a plain-text summary of what changed (match rates, gaps)
   5. (optional) git commit + push    so the results reach Claude with no tokens spent
@@ -99,30 +99,33 @@ def harvest(districts: list[str], do_resources: bool, do_push: bool) -> None:
     note(f"  exit={rc}")
     msid_ok = rc == 0
     if not msid_ok:
-        note("  MSID auto-fetch FAILED (FLDOE relocates this file yearly and blocks bots).")
-        note("  RELIABLE PATH: download the 'Master School Identification File' in a browser from")
-        note("    https://www.fldoe.org/accountability/data-sys/school-fin-data/master-school-id-files.stml")
-        note("  then re-run, e.g.:")
-        note("    python3 tools/msid_lookup.py --match --district 48 --apply --confirm \\")
-        note("      --msid-file C:\\path\\to\\MasterSchoolID.csv")
+        note("  MSID auto-fetch FAILED. Download it in a browser instead: open")
+        note("    https://eds.fldoe.org/EDS/MasterSchoolID/")
+        note("  then Downloads -> 'School Verification Report', and re-run, e.g.:")
+        note("    python3 tools/msid_lookup.py --reconcile --district 48 --confirm \\")
+        note("      --msid-file C:\\path\\to\\SchoolVerification.xls")
         note("  " + (out.strip().splitlines()[-1] if out.strip() else ""))
 
     # --- Step 2: match + apply MSIDs per district -------------------------------
     before = {DISTRICTS[d]: _district_stats(DISTRICTS[d]) for d in districts if d in DISTRICTS}
+    refused = False                    # the check refused the file or could not run: nothing is pushed
 
     if msid_ok:
-        note("\n## Step 2 - match + apply real MSIDs")
+        note("\n## Step 2 - check every school's MSID against the report")
         for d in districts:
-            alias = DISTRICTS.get(d)
-            if not alias:
+            if d not in DISTRICTS:
                 note(f"  unknown district {d}, skipping")
-                continue
-            rc, out = _run([
-                sys.executable, str(TOOLS / "msid_lookup.py"),
-                "--match", "--district", d, "--apply", "--confirm",
-            ])
-            tail = out.strip().splitlines()[-1] if out.strip() else ""
-            note(f"  {alias} (district {d}): exit={rc}  {tail}")
+        # One call for all of them: the check writes every district or none.
+        rc, out = _run([
+            sys.executable, str(TOOLS / "msid_lookup.py"),
+            "--reconcile", "--district", ",".join(d for d in districts if d in DISTRICTS), "--confirm",
+        ])
+        refused = rc != 0
+        for line in out.splitlines():          # the summaries, every change, every school a person must look at
+            if line.startswith(("District ", "  CHANGED", "  STATUS", "  REVIEW", "  NO MATCH", "  BLOCKED")):
+                note("  " + line.strip())
+        if rc not in (0, 2):
+            note(f"  the check could not run (exit {rc}): " + " / ".join(out.strip().splitlines()[-3:]))
     else:
         note("\n## Step 2 - SKIPPED (no MSID file)")
 
@@ -179,20 +182,24 @@ def harvest(districts: list[str], do_resources: bool, do_push: bool) -> None:
     note(f"  wrote {REPORT}")
 
     # --- Step 5: optional push --------------------------------------------------
-    if do_push:
+    if do_push and refused:
+        note("\n## Step 5 - push SKIPPED: the school check did not pass (see Step 2). Nothing was written; fix "
+             "that first and run again.")
+    elif do_push:
         note("\n## Step 5 - commit + push (token-free report-back channel)")
         rc, branch = _run(["git", "rev-parse", "--abbrev-ref", "HEAD"])
         branch = branch.strip() or "HEAD"
         # stage the refreshed index manifest too — msid_lookup rebuilt the index when it wrote
         # schools.json, so the committed fingerprint must travel with the data change (else CI's
         # index-freshness guard goes red on the pushed branch).
-        _run(["git", "add",
-              "canonical-sources/schools", "canonical-sources/districts",
-              "canonical-sources/index/index-manifest.json", str(REPORT)],
+        checked = ["canonical-sources/schools", "canonical-sources/index/index-manifest.json"] if msid_ok else []
+        _run(["git", "add", "canonical-sources/districts", *checked, str(REPORT)],
              capture=True)
         msg = (
-            "data(schools): local harvest — real MSIDs + OCPS resources\n\n"
-            f"Deterministic local run ({started}). FLDOE MSID matching + OCPS page crawl. "
+            f"data(schools): local harvest — {'MSID check + ' if msid_ok else ''}OCPS resources\n\n"
+            f"Deterministic local run ({started}). "
+            + ("School IDs checked against FLDOE's report" if msid_ok else "No school ID was checked (FLDOE's file did not download)")
+            + "; OCPS page crawl. "
             "No model tokens used. See HARVEST_REPORT.md for coverage."
         )
         rc, out = _run(["git", "commit", "-m", msg])

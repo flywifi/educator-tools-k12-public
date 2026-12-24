@@ -1,4 +1,4 @@
-<!-- last_reviewed: 2026-07-15 | owner: canonical-data-maintainer -->
+<!-- last_reviewed: 2026-12-24 | owner: canonical-data-maintainer -->
 # canonical-sources — authoritative reference data
 
 The single home for authoritative, cited reference data the skills draw on. Values here are verbatim
@@ -8,7 +8,7 @@ generated ones.
 ## Layout
 - `references/` — reference corpora (course codes, toolkit links, taxonomies). See its README.
 - `schools/` — school indexes (public + private). See its docs.
-- `registries/` — FL standards + OCPS registries, `fldoe-data-sources.json`, `msid-cache/`.
+- `registries/` — FL standards + OCPS registries, `fldoe-data-sources.json`.
 - `districts/` — district overlays.
 - `overlays/` — composable context overlays. See its README.
 - `index/` — the gitignored offline reference index + committed `index-manifest.json`. See its README.

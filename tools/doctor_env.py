@@ -288,8 +288,8 @@ def verdict(rep: dict) -> list[str]:
     if stdlib_missing:
         msgs.append(f"[BLOCKER] Missing stdlib modules: {stdlib_missing} — your Python install is broken; reinstall it.")
     else:
-        msgs.append("[OK] All required stdlib modules present — the save-page->parse->stamp->query "
-                    "workflow needs NOTHING else installed.")
+        msgs.append("[OK] All required stdlib modules present — the school-ID check (msid_lookup.py --fetch, "
+                    "--reconcile) and the queries need NOTHING else installed.")
 
     pythons = rep["all_pythons_found"]
 
@@ -323,7 +323,7 @@ def verdict(rep: dict) -> list[str]:
 
     smoke = rep["smoke"]
     if smoke.get("html_parse_smoke_test", "").startswith("PASS"):
-        msgs.append("[OK] Live smoke test passed — the offline HTML MSID parser works on this machine.")
+        msgs.append("[OK] Live smoke test passed — the MSID parser works on this machine.")
     else:
         msgs.append(f"[CHECK] Smoke test: {smoke.get('html_parse_smoke_test')}")
     return msgs

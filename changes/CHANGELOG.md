@@ -15,6 +15,18 @@ All notable changes to the Teacher Operating System (TOS) ecosystem. Format foll
   `macos-15` is run on `macos-26` with an empty PATH before the bundle is packed (`docs/MACOS.md`).
 
 ### Fixed
+- **School IDs: level-aware matching that is safe to re-run** (`tools/msid_lookup.py`). The 2026-06
+  matcher stripped "Elementary/Middle/High" before matching, so same-name schools at different levels
+  collided: 55 state IDs sat on two or more schools, in all seven districts. Levels are now kept, exact
+  matches go first, no ID is given to two schools, and a name that fits several open schools is never
+  guessed. New `--reconcile` checks every school against FLDOE's School Verification Report, `--fetch`
+  downloads it, and `--self-test` runs in CI on Linux, Windows and macOS. A verified ID is never changed
+  or cleared: a rename, a new number or a missing ID is listed for review. Nothing is written, for any
+  district, from a names-only list, from a file older than the last check, or when over 10% of a district
+  would change. The old `--match`, `--apply` and `--force` flags now run the same check.
+- **Both harvest runners** use that check, name every school that changes or needs a person, prefer the
+  newest report over an old one left in the inbox, and never push a refused run. The raw report lists
+  staff: it is cached under the ignored `.harvest-cache/`, outside every packaged folder.
 - **`--print-config desktop` on Windows** (`tools/mcp_server.py`): it always emitted a Mac-style
   `env.PATH`, which replaced the real Windows `PATH` (the MCP client overlays `env` on its default
   environment). Windows now gets no `env`; macOS/Linux unchanged. Self-test checks both shapes.

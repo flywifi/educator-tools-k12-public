@@ -54,6 +54,9 @@ jobs:
       - name: Feed curator self-test (offline; safe repairs auto, the rest proposals; log + revert)
         run: python3 tools/seed_curator.py --self-test
 
+      - name: School-ID matcher self-test (level-aware; verified IDs never cleared; the brake; --fetch stub)
+        run: python3 tools/msid_lookup.py --self-test
+
       - name: Feed snapshot self-test (redistribution switch, both positions)
         run: python3 tools/feeds_publish.py --self-test
 
@@ -250,6 +253,7 @@ jobs:
           python3 tools/run_evals.py --self-test
           python3 tools/eval_evidence.py --self-test
           python3 tools/feeds_update.py --self-test
+          python3 tools/msid_lookup.py --self-test
 
   # The same subset on Windows, where the release build was the only thing that ever ran.
   windows:
@@ -290,6 +294,7 @@ jobs:
           python tools/run_evals.py --self-test
           python tools/eval_evidence.py --self-test
           python tools/feeds_update.py --self-test
+          python tools/msid_lookup.py --self-test
 
   supply-chain:
     runs-on: ubuntu-latest
