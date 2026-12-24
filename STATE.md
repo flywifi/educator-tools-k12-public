@@ -1,8 +1,48 @@
-<!-- last_reviewed: 2026-12-17 | owner: repo-maintainer -->
+<!-- last_reviewed: 2026-12-24 | owner: repo-maintainer -->
 # STATE.md
 ## Teacher Operating System — Live Status & Recovery
 Update at every phase boundary and after each skill ships. Recovery package = the charters + Quality
 Gates 001–100 + `TOS_ECOSYSTEM_BUILD_OUTLINE.md` + this file.
+
+## 2026-12-24 — School IDs, school lookups and source registries
+- **Shipped:** `tools/msid_lookup.py` is level-aware (Elementary/Middle/High kept, exact matches first,
+  no MSID ever given twice) with `--reconcile` (an ID-first check against FLDOE's School Verification
+  Report), a working `--fetch` and a `--self-test` that CI runs on Linux, Windows and macOS. It is safe
+  to re-run: a verified ID is never changed or cleared (a rename, a new number or a missing ID is listed
+  for review), and nothing is written from a names-only or outdated file or when over 10% of a district
+  would change. School lookups show open/closed status and find former names; a local index older than
+  its data rebuilds itself; a placeholder ID never resolves to a school; the setup check
+  (`shared/graph/spine.py --confirm`) flags a saved school that is closed or now has another name.
+  All 7 district `schools.json` re-checked against FLDOE and every federal (NCES) list 1986-2023: 12 schools
+  found under another name, 7 old-name duplicates merged, 10 entries with no official record removed.
+  Source registries: MSID -> EDS, FAST -> `/best/`, House committee -> 3389, ASN live, 6A-1 relabelled.
+- **Now:** 695 schools: 669 open, 23 closed, 3 consolidated. 14 have no state ID of their own
+  (virtual schools, multi-campus schools, campuses, and names that fit several schools); each `id_note` says why
+  and names the official IDs.
+- **Minority reports:** 31 contested cases are decision records in
+  `canonical-sources/schools/school-decisions.json` (`decide.py` builds one; new claim type
+  `school_identity`). 11 are marked `escalate`: a school district or a school has to answer them.
+  `schools.py --check` guards the data and the records in CI.
+- **Lessons:** FLDOE's report shows current names only. "Not in the report" means "look up the old name
+  in the federal list", not "made up": the first draft of this fix would have deleted three real schools.
+  A tool that can clear data needs a brake: the second draft would have wiped every ID the day FLDOE
+  renamed a column. And a self-review is not a review: independent reviewers then found two IDs that
+  should not have been assigned (Bok Academy, Seminole County Virtual) and a rebuild that could stop
+  every lookup.
+- **Saved profiles:** anyone who ran setup before this and works at a corrected school has the old ID
+  saved. Re-picking the school once fixes it.
+- **Release:** not cut yet. Installed copies update on a version bump, so teachers get this with the next
+  release (`python3 tools/version.py --release minor`).
+- **Snapshots:** all 13 registry snapshots re-saved 2026-12-24 (owner-approved). Three
+  changed here; nine others changed in earlier merged work since June and were not re-verified now;
+  feeds-catalog got its first.
+- **Open:** 36 model-facing eval cases unrun; a `tools/standards_refresh.py --crawl` from the owner's PC
+  (fldoe.org refuses cloud IPs; CPALMS shows a CAPTCHA); about 110 open schools FLDOE lists that these
+  seed lists don't have yet (e.g. Apopka High, Merritt Island High), which is also when the 14
+  entries without an ID get split into their official schools; content fingerprints for the four moved
+  registry links (`tools/source_currency.py --update-baselines` from the owner's PC); the House committee in
+  `shared/feeds/feeds.json` still has an old number (3389 is the current one); the school files
+  do not fully pass their own JSON schema, which nothing checks yet; grade spans, not checked here.
 
 ## 2026-12-17 — Production readiness: macOS 27 + Windows in CI, hosting image, SECURITY.md
 - **Shipped (PR #29):** CI on `xcode-27` (macOS 27) and a `windows` job (bash, so a failing line
@@ -14,27 +54,8 @@ Gates 001–100 + `TOS_ECOSYSTEM_BUILD_OUTLINE.md` + this file.
   Private vulnerability reporting is off; **the owner will turn it on** (Settings → Advanced
   Security → Private vulnerability reporting). Until then `SECURITY.md`'s fallback applies. No CI
   build for the hosting image: TOS is for teachers' own apps, not self-hosting.
-- **Next phase (owner, 2026-12-17): fix the data the registry re-check found wrong** (checked against
-  FLDOE's MSID School Verification Report 2026-27 and the NCES directory):
-  - `canonical-sources/schools/ocps/schools.json`: 17 schools carry the MSID of a same-name school
-    at another level (e.g. Conway Middle 480551 → 481391, Dr. Phillips High 481591 → 480931);
-    OCVS has 480206 (a closed charter; OCVS is 4870xx); 9 schools listed open are closed (Bonneville,
-    Chickasaw, Eccleston, Meadow Woods ES closed 2026-06-30; Durrance, Fern Creek, Grand Avenue,
-    Pine Castle, Nap Ford earlier); placeholders include renamed schools (Clarcona → Prairie Lake
-    480941, Stonewall Jackson → Roberto Clemente 481111, Cypress Park → Sally Ride 480741); two
-    schools appear twice (480133, 480172). Re-derive from the official file, not by hand.
-  - Root cause, `tools/msid_lookup.py`: it strips "Elementary/Middle/High" before matching, so
-    same-name schools at different levels collide. Keep level words; read FLDOE's MSID download
-    (eds.fldoe.org/EDS/MasterSchoolID → Downloads), which its docstring says doesn't exist.
-  - Source registries: FEAPs URL `.stm` → `.stml`; FAST URL → `.../k-12-student-assessment/best/`
-    (clear the wrong "archived" flag); MSID URL → `https://eds.fldoe.org/EDS/MasterSchoolID/`;
-    FL House Education & Employment Committee → CommitteeId 3389 (IDs change every two-year term);
-    `fl-admin-code-6a` is chapter 6A-1 Finance and Administration (fix the label; its "repealed"
-    alert is a false alarm); ASN is live (clear "likely defunct").
-  - Then the owner re-approves the 12 registry snapshots (`registry_currency.py
-    --update-baselines`). The standards file list is intact (103/103 fingerprints match); its live
-    re-check was blocked from the cloud (fldoe.org denies the IP, CPALMS shows a CAPTCHA), so run
-    `tools/standards_refresh.py --crawl` from the owner's PC or approve on the record.
+- **Next phase (owner, 2026-12-17):** fix the school IDs and source registries the re-check found
+  wrong: **done 2026-12-24** (entry above). Its FEAPs item was a checking error: that URL was already right.
 - **Open:** 36 model-facing eval cases unrun (proposed: a local runner the owner starts on their
   PC with Claude Code, so the records carry the runtime's model ID).
 
