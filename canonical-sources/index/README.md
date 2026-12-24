@@ -84,13 +84,14 @@ indexed. Three things then keep the db honest:
    (`offline_index.py --school ...`) or the tool server at start-up rebuilds a db that is older than
    the data beside it, which is what `git pull` leaves behind: new sources, new manifest, old db.
    `--verify`, `--stats` and the `index_status` tool report that state too. Where files the manifest
-   lists are missing (a bundle, a pack, a sparse checkout) nothing is rebuilt by itself, because the db
-   there is the only copy of that data; a lookup says when the two disagree. The bundle and pack
-   builders refresh the db before they copy it.
+   lists are missing (a bundle, a pack, a sparse checkout) no index is built, by itself or by `--build`,
+   because the db there is the only copy of that data; a lookup says when the two disagree. The bundle
+   and pack builders refresh the db before they copy it, and stop if a source is missing.
 
 **The rule:** after editing any source in the table above, run `python3 tools/offline_index.py
 --build` and **commit `index-manifest.json`** alongside the data change. (Most producers do this for
-you; the guard catches it if something didn't.)
+you; the guard catches it if something didn't.) After removing or renaming a source on purpose, add
+`--drop-missing`: `--build` alone refuses to drop a listed file's data.
 
 ## Maintainer gotchas (learned the hard way — read before changing the index tooling)
 

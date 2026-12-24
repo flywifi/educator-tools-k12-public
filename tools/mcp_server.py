@@ -25,8 +25,8 @@ else) and proves the assertion can fail with a planted-print twin.
 Tools come from tools/mcp_tooldefs.py — the single registry every transport shares.
 
 Startup index handling: offline.db present -> serve; absent but canonical sources present
-(repo clone) -> build once at startup (stderr progress; building is NEVER a callable tool —
-it is destructive and non-atomic); absent with no sources (stripped install) -> serve anyway,
+(repo clone) -> build once at startup (stderr progress; building is NEVER a callable tool: it
+writes the db and the committed manifest); absent with sources missing -> serve anyway,
 lookups return a structured `index_unavailable` error naming the fix.
 
 Usage:
@@ -80,8 +80,9 @@ def _ensure_index() -> None:
             # line the client reads. Every diagnostic goes to stderr; this one included.
             import contextlib
             with contextlib.redirect_stdout(sys.stderr):
-                offline_index.build()
-            print("[tos-tools] index built.", file=sys.stderr)
+                built = offline_index.build() == 0
+            print("[tos-tools] index built." if built else
+                  "[tos-tools] no index here; lookups will say so.", file=sys.stderr)
     except Exception as exc:  # startup must never kill the transport — tools degrade honestly
         print(f"[tos-tools] index build failed ({exc.__class__.__name__}: {exc}); lookups "
               f"will return index_unavailable with the fix command.", file=sys.stderr)

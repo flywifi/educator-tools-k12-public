@@ -251,7 +251,8 @@ def build_all(dist: Path = DIST) -> None:
     # W3 (R5.1): the first version copied it blind and died on the runner with FileNotFoundError.
     import offline_index
     if not (ROOT / "canonical-sources" / "index" / "offline.db").exists() or offline_index.drift_report().get("stale"):
-        offline_index.build()
+        if offline_index.build():                    # it says why: sources are missing here
+            raise SystemExit("build_teacher_pack: no packs without a complete index (see above)")
     offline_index.ensure_current()      # an existing db can predate the data, and a pack cannot rebuild itself
     if offline_index.db_current() is not True:
         raise SystemExit("offline.db does not match the data; run: python3 tools/offline_index.py --build")

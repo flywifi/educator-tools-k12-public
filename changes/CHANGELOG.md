@@ -21,8 +21,9 @@ All notable changes to the Teacher Operating System (TOS) ecosystem. Format foll
   update, a copy run from a git checkout kept answering from its old index while `--verify` said
   "fresh". Lookups and the tool server now notice and rebuild; the bundle and pack builders refresh it
   before copying. Every build, `--build` included, now writes a new file and swaps it in, so a lookup at
-  the same moment never sees half an index. Where source files are missing (a bundle, a pack) the index
-  is never replaced, because it is the only copy of that data.
+  the same moment never sees half an index. Where source files are missing (a bundle, a pack) no index is
+  built, because the one that is there is the only copy of that data: `--build` used to empty it, and
+  `--verify` told people to run it. A maintainer who removed a source adds `--drop-missing`.
 - **The setup check flags a saved school that changed** (`shared/graph/spine.py --confirm`): the saved ID
   now belongs to a differently named school, the school has closed, or the ID is one of several its
   school has. `--self-test` runs in CI.

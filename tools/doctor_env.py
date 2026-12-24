@@ -219,14 +219,10 @@ def check_mcp() -> dict:
     # fresh clone with no database at all.
     try:
         sys.path.insert(0, str(ROOT / "tools"))
-        from offline_index import OLD_DB, db_current, drift_report
-        rep = drift_report()
-        why = rep.get("reason") or "sources changed since the manifest was written"
-        out["offline_index_fresh"] = (f"NO — {OLD_DB}" if not rep.get("stale") and db_current() is False else
-                                      "yes — sources match the committed manifest"
-                                      if not rep.get("stale") else
-                                      f"NO — {why}; run: python tools/offline_index.py --build "
-                                      f"&& commit index-manifest.json")
+        from offline_index import OLD_DB, fix_hint, freshness
+        fine, line = freshness()
+        out["offline_index_fresh"] = (f"yes — {line}" if fine else f"NO — {line}" if line == OLD_DB else
+                                      f"NO — {line}; {fix_hint('the index is out of date')}")
     except Exception as exc:  # noqa: BLE001 — the doctor reports, it never fails the run
         out["offline_index_fresh"] = f"could not check ({exc.__class__.__name__}: {exc})"
     if os.name == "nt":

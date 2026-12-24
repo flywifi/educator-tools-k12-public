@@ -26,6 +26,7 @@ in CI and on a fresh clone, not silently served from an out-of-date index.
 
 CLI:
   python3 tools/offline_index.py --build                       # rebuild db + write the manifest
+  python3 tools/offline_index.py --build --drop-missing        # the same after removing a source on purpose
   python3 tools/offline_index.py --verify                      # exit 1 if the index is stale
   python3 tools/offline_index.py --self-test                   # offline checks of the stale-index rebuild
   python3 tools/offline_index.py --stats                       # row counts + token-savings + freshness
@@ -49,8 +50,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DB = ROOT / "canonical-sources" / "index" / "offline.db"
-MANIFEST = ROOT / "canonical-sources" / "index" / "index-manifest.json"
+DB_REL, MANIFEST_REL = "canonical-sources/index/offline.db", "canonical-sources/index/index-manifest.json"
+DB, MANIFEST = ROOT / DB_REL, ROOT / MANIFEST_REL
 STD_DATA = ROOT / "shared" / "standards" / "resources" / "florida" / "data"
 COURSES = ROOT / "canonical-sources" / "references" / "fl-course-codes.json"
 SCHOOLS = ROOT / "canonical-sources" / "schools"
@@ -130,7 +131,7 @@ def write_manifest(counts: dict, sources: dict) -> None:
                     "index is STALE — run `python3 tools/offline_index.py --build` and commit this "
                     "file. Contains only source hashes + deterministic counts (no timestamp/engine) "
                     "so it changes iff a source changes. Nothing fabricated.",
-        "artifact": DB.relative_to(ROOT).as_posix(),
+        "artifact": DB_REL,
         "counts": counts, "sources": sources, "human_review_required": True,
     }, indent=2) + "\n", encoding="utf-8")
 
@@ -153,14 +154,12 @@ def drift_report() -> dict:
     way the guard's baseline is gone and must fail loudly, never pass silently."""
     if not MANIFEST.exists():
         return {"built": False, "stale": True, "changed": [], "added": [], "removed": [],
-                "current": [], "reason": "manifest missing (committed baseline absent) — "
-                "restore it or run `--build` && commit index-manifest.json"}
+                "current": [], "reason": fix_hint("manifest missing (committed baseline absent): restore it")}
     try:
         man = json.loads(MANIFEST.read_text(encoding="utf-8"))
     except Exception as e:
         return {"built": False, "stale": True, "changed": [], "added": [], "removed": [],
-                "current": [], "reason": f"manifest unreadable ({e.__class__.__name__}) — "
-                "run `--build` && commit index-manifest.json"}
+                "current": [], "reason": fix_hint(f"manifest unreadable ({e.__class__.__name__}): restore it")}
     recorded = man.get("sources", {})
     current = {p.relative_to(ROOT).as_posix(): _sha256(p) for p in source_files()}
     changed, removed, unchanged = [], [], []
@@ -192,6 +191,7 @@ def _fingerprint(sources: dict) -> str:
 
 OLD_DB = ("sources match the manifest, but offline.db was built from OLDER data — run --build "
           "(a lookup, or the tool server at start-up, rebuilds it by itself).")
+REBUILD = "python3 tools/offline_index.py --build"
 
 
 def fingerprint() -> str:
@@ -201,19 +201,47 @@ def fingerprint() -> str:
 
 def missing_sources() -> list[str]:
     """Files the manifest lists that are not here. A shipped copy (Desktop bundle, teacher pack) carries
-    the db but not all of its sources; so do a sparse checkout and one where a file was deleted. A db
-    built from what is left would silently lose whole tables, so nothing is rebuilt there by itself."""
-    return [rel for rel in (read_manifest() or {}).get("sources", {}) if not (ROOT / rel).exists()]
+    the db but not all of its sources; so do a sparse checkout and one where a file was deleted. An index
+    built from what is left would silently lose whole tables, so none is built there unless a person asks
+    for exactly that (--build --drop-missing). Without a readable manifest, a whole group of sources that
+    is not here says the same."""
+    man = read_manifest()
+    if man is not None:
+        return [rel for rel in man.get("sources", {}) if not (ROOT / rel).exists()]
+    groups = {STD_DATA: _standards_files(), SCHOOLS: _school_files(), SCHOOLS / "private": _private_files(),
+              TOOLKITS: _toolkit_content_files(), **{f: f.exists() for f in (TOOLKIT_CATALOG, COURSES, DSOURCES)}}
+    return [path.relative_to(ROOT).as_posix() for path, here in groups.items() if not here]
 
 
-def fix_hint() -> str:
-    """What to do about a db that does not match the data beside it."""
+def fix_hint(problem: str = "the index does not match the data beside it") -> str:
+    """The problem, and what to do about it in THIS copy: --build is wrong advice where sources are missing."""
     gone = len(missing_sources())
-    return ("the index does not match the data beside it, and "
-            f"{gone} of the files it is built from {'is' if gone == 1 else 'are'} not here. An installed copy: "
-            "install it again. A git checkout: restore the files, or run python3 tools/offline_index.py --build "
-            "if you deleted them on purpose" if gone else
-            "the index is older than the data beside it; run: python3 tools/offline_index.py --build")
+    return f"{problem}; run: {REBUILD}" if not gone else (
+        f"{problem}, and {gone} of the files it is built from {'is' if gone == 1 else 'are'} not here. An installed "
+        f"copy: install it again. A git checkout: restore the files, or run {REBUILD} --drop-missing if you removed "
+        "them on purpose")
+
+
+def _in_git() -> bool:
+    return (ROOT / ".git").exists()
+
+
+def freshness() -> tuple[bool, str]:
+    """(fine or not, one line): the sources, the manifest and the db together, for --verify, --stats and
+    doctor_env. An installed copy never holds all the sources; there, an index that matches its manifest is
+    as fresh as it can be."""
+    rep, current = drift_report(), db_current()
+    if rep.get("reason"):
+        return False, rep["reason"]
+    if rep["removed"] and not (rep["changed"] or rep["added"] or _in_git()) and current:
+        return True, (f"index fresh: it matches its manifest ({len(rep['removed'])} of its source files are not part "
+                      "of this copy).")
+    if rep["stale"]:
+        return False, "; ".join(f"{k}: {', '.join(rep[k])}" for k in ("changed", "added", "removed") if rep[k])
+    if current is False:
+        return False, OLD_DB
+    return True, "index fresh — all sources match the manifest." + (
+        "" if DB.exists() else "  (note: sources match, but offline.db is not built here — run --build)")
 
 
 def db_current() -> bool | None:
@@ -266,23 +294,20 @@ def ensure_current() -> bool:
 
 
 def verify(as_json: bool = False) -> int:
+    fine, line = freshness()
     rep = drift_report()
-    old_db = db_current() is False
     if as_json:
-        print(json.dumps({**rep, "db_current": db_current()}, indent=2))
+        print(json.dumps({**rep, "db_current": db_current(), "fresh": fine}, indent=2))
+    elif fine or line == OLD_DB:
+        print(line)
     elif rep.get("reason"):
-        print(f"index freshness: {rep['reason']}")
-    elif rep["stale"]:
-        print("index STALE vs canonical-sources/index/index-manifest.json — run --build && commit:")
-        for k in ("changed", "added", "removed"):
-            if rep[k]:
-                print(f"  {k}: {', '.join(rep[k])}")
-    elif old_db:
-        print(OLD_DB)
+        print(f"index freshness: {line}")
     else:
-        note = "" if DB.exists() else "  (note: sources match, but offline.db is not built here — run --build)"
-        print("index fresh — all sources match the manifest." + note)
-    return 1 if (rep.get("stale") or old_db) else 0
+        print(f"index STALE vs {MANIFEST_REL}:")
+        for part in line.split("; "):
+            print(f"  {part}")
+        print(fix_hint("the index is out of date") + (", then commit the manifest" if _in_git() else ""))
+    return 0 if fine else 1
 
 
 # --------------------------------------------------------------------------- build
@@ -301,6 +326,10 @@ def _swap_in() -> tuple[dict, str, dict]:
     fresh = DB.with_name(f"offline.new.{os.getpid()}.db")       # two builds at once never share a file
     try:
         built = _build_into(fresh)
+        # Versions that built in place could be killed half-way and leave this; SQLite would then "repair"
+        # the new index with the old journal, and empty it.
+        for tail in ("-journal", "-wal", "-shm"):
+            DB.with_name(DB.name + tail).unlink(missing_ok=True)
         os.replace(fresh, DB)
         return built
     finally:
@@ -310,8 +339,15 @@ def _swap_in() -> tuple[dict, str, dict]:
             pass
 
 
-def build() -> int:
-    """--build: rebuild offline.db, then write the committed manifest from the same hashes."""
+def build(drop_missing: bool = False) -> int:
+    """--build: rebuild offline.db, then write the committed manifest from the same hashes. Where sources
+    are missing it refuses: in an installed copy the db is the only copy of that data, and the manifest
+    written afterwards would call the emptied index fresh."""
+    gone = missing_sources()
+    if gone and not drop_missing:
+        print("Not built. " + fix_hint("Building now would drop data from the index") + ". Not here: "
+              + ", ".join(gone[:3]) + (f" and {len(gone) - 3} more" if len(gone) > 3 else ""), file=sys.stderr)
+        return 1
     try:
         counts, engine, sources = _swap_in()
     except PermissionError as exc:
@@ -319,8 +355,7 @@ def build() -> int:
               file=sys.stderr)
         return 1
     write_manifest(counts, sources)
-    print(f"Built {DB.relative_to(ROOT)} [{engine}] — {sum(counts.values())} rows: {counts}; "
-          f"wrote {MANIFEST.relative_to(ROOT)}")
+    print(f"Built {DB_REL} [{engine}] — {sum(counts.values())} rows: {counts}; wrote {MANIFEST_REL}")
     return 0
 
 
@@ -471,7 +506,7 @@ def _q(table, search_cols, text, filters, limit):
     if table not in _TABLES:
         raise ValueError(f"unknown table: {table!r}")
     if not DB.exists():
-        raise FileNotFoundError("index not built — run: python3 tools/offline_index.py --build")
+        raise FileNotFoundError(fix_hint("index not built"))
     conn = sqlite3.connect(DB)
     try:
         engine = conn.execute("SELECT value FROM idx_meta WHERE key='engine'").fetchone()
@@ -567,6 +602,10 @@ def self_test() -> int:
         _swap_in()
         ck("a fresh index is current, and building it does not rewrite the committed manifest",
            db_current() is True and ensure_current() is False and MANIFEST.read_bytes() == before)
+        (DB.parent / "offline.db-journal").write_bytes(b"left by a killed build of an older version")
+        _swap_in()
+        ck("a journal an older version's killed build left is gone, so SQLite can't roll it into the new index",
+           files() == ["offline.db"] and db_current() is True)
         full = DB.read_bytes()
         meta("UPDATE idx_meta SET value='built-from-older-data' WHERE key='fingerprint'")
         ck("an index built from older data is noticed", db_current() is False)
@@ -638,15 +677,41 @@ def self_test() -> int:
              + "' WHERE key='fingerprint'")
         ck("sources missing, index matches the manifest: current, and nothing is said", db_current() is True
            and refresh() == (False, "", ""))
+
+        def told(run) -> tuple[int, str]:
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+                code = run()
+            return code, out.getvalue()
+        with patched(me, "_in_git", lambda: False):
+            code, said = told(verify)
+            ck("--verify in an installed copy: fresh, and no word about --build", code == 0 and "fresh" in said
+               and "--build" not in said)
+        with patched(me, "_in_git", lambda: True):
+            code, said = told(verify)
+            ck("--verify in a checkout with a deleted source: stale, and it names the file and both ways out",
+               code == 1 and gone in said and "restore the files" in said and "--drop-missing" in said)
+        held, listing = DB.read_bytes(), MANIFEST.read_bytes()
+        code, said = told(build)
+        ck("--build where sources are missing refuses, names them, and changes neither the index nor the manifest",
+           code == 1 and gone in said and "install it again" in said and DB.read_bytes() == held
+           and MANIFEST.read_bytes() == listing)
         with patched(me, "_sha256", _sha256) as real_sha:
             me._sha256 = lambda p: "edited" if p == first else real_sha(p)
             ck("sources missing and another one edited: the lookup says the index does not hold the edit",
                db_current() is False and "does not match" in refresh()[2])
+        code, said = told(lambda: build(drop_missing=True))
+        ck("--build --drop-missing goes ahead, and the manifest no longer lists the file", code == 0
+           and missing_sources() == [] and gone not in (read_manifest() or {})["sources"] and db_current() is True)
         DB.write_bytes(full)
         MANIFEST.write_text('{"sources": {', encoding="utf-8")
         did, out, err = refresh()
         ck("a damaged manifest: the index is left as it is, and the lookup says it cannot tell",
            db_current() is None and not did and "missing or damaged" in err and DB.read_bytes() == full)
+        with patched(me, "_school_files", lambda: []):
+            code, said = told(build)
+            ck("...and where a whole group of sources is not here either, --build refuses", code == 1
+               and "canonical-sources/schools" in said and DB.read_bytes() == full)
     finally:
         DB, MANIFEST = real_db, real_manifest
         shutil.rmtree(tmp, ignore_errors=True)
@@ -661,7 +726,7 @@ def _bytes_to_tokens(b: int) -> int:
 
 def stats() -> int:
     if not DB.exists():
-        print("index not built — run --build", file=sys.stderr)
+        print(fix_hint("index not built"), file=sys.stderr)
         return 1
     conn = sqlite3.connect(DB)
     counts = json.loads(conn.execute("SELECT value FROM idx_meta WHERE key='counts'").fetchone()[0])
@@ -695,16 +760,16 @@ def stats() -> int:
     print(f"  {'-'*18}")
     print(f"  whole corpus tokens ≈ {_bytes_to_tokens(tot_corpus):,}  ·  a lookup returns ≈250 → "
           f"~{(1-250/_bytes_to_tokens(tot_corpus))*100:.2f}% reduction per reference need")
-    rep = drift_report()
-    fresh = ("no manifest (run --build)" if not rep.get("built")
-             else "STALE — run --build" if rep["stale"] else OLD_DB if db_current() is False else "fresh")
-    print(f"\nfreshness: {fresh} (vs {MANIFEST.relative_to(ROOT)})")
+    fine, line = freshness()
+    print(f"\nfreshness: {line if fine or line == OLD_DB else 'STALE — ' + line} (vs {MANIFEST_REL})")
     return 0
 
 
 def main(argv) -> int:
     ap = argparse.ArgumentParser(description="Unified offline index — zero-token reference lookups")
     ap.add_argument("--build", action="store_true")
+    ap.add_argument("--drop-missing", action="store_true",
+                    help="with --build: go ahead although files the manifest lists are missing, and drop their data")
     ap.add_argument("--stats", action="store_true")
     ap.add_argument("--verify", action="store_true",
                     help="check the index sources against index-manifest.json; exit 1 if stale")
@@ -722,7 +787,7 @@ def main(argv) -> int:
     if a.self_test:
         return self_test()
     if a.build:
-        return build()
+        return build(drop_missing=a.drop_missing)
     if a.verify:
         return verify(as_json=a.json)
     if a.stats:

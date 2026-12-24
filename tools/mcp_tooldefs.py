@@ -18,7 +18,7 @@ clarification back would blow the ~100-400-token budget that is the index's reas
 `limit` is clamped to 1..10 everywhere. Both are asserted by broken-twin self-tests.
 
 EXCLUDED from this surface, by decision (do not add without the MAINTAINER approval gate):
-  offline_index --build       destructive + non-atomic (unlinks the db) — build is a SETUP step
+  offline_index --build       writes the db and the committed manifest — build is a SETUP step
   validate_outputs --promote  writes files
   harvest/crawl/venv tools    network + write surface; never teacher-callable
   shared/cache/cache.py       a redundant second FTS index over the same standards
@@ -84,8 +84,7 @@ def _index_rows(table: str, search_cols: list[str], text: str,
         return offline_index._q(table, search_cols, text, filters, limit)
     except FileNotFoundError:
         return {"error": "index_unavailable",
-                "fix": "run: python3 tools/offline_index.py --build (from a repo clone with "
-                       "canonical-sources/ present)"}
+                "fix": offline_index.fix_hint("there is no index here")}
 
 
 # ------------------------------------------------------------------------------------ handlers
@@ -195,8 +194,7 @@ def _index_status(args: dict) -> dict:
         except (sqlite3.Error, OSError) as exc:
             out["error"] = "index_corrupt"
             out["detail"] = f"{exc.__class__.__name__}: {exc}"
-            out["fix"] = ("delete canonical-sources/index/offline.db and run: "
-                          "python3 tools/offline_index.py --build")
+            out["fix"] = offline_index.fix_hint("the index cannot be read")
         finally:
             if conn is not None:
                 conn.close()
@@ -208,9 +206,9 @@ def _index_status(args: dict) -> dict:
         if out["db_current"] is False and "error" not in out:
             out["fix"] = offline_index.fix_hint()
     else:
-        out["fix"] = "run: python3 tools/offline_index.py --build"
-    out["advisory"] = ("If drift shows changed/missing sources, results may be stale — "
-                       "rebuild the index from a current clone.")
+        out["fix"] = offline_index.fix_hint("there is no index here")
+    out["advisory"] = ("If `fix` is there, do what it says. drift.removed lists sources this copy does not "
+                       "carry, which is normal for an installed bundle or pack.")
     return out
 
 

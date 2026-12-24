@@ -120,7 +120,8 @@ def stage(root: Path | None = None, staging: Path | None = None,
     # existing db can predate the data (--verify exits 1), and a packaged copy cannot rebuild itself.
     tool = [sys.executable, str(root / "tools" / "offline_index.py")]
     if not db.exists() or subprocess.run([*tool, "--verify"], capture_output=True).returncode:
-        subprocess.run([*tool, "--build"], check=True)
+        if subprocess.run([*tool, "--build"]).returncode:          # it says why: sources are missing here
+            raise SystemExit("build_mcpb: no bundle without a complete index (see above)")
     for rel in INDEX_FILES:
         dst = staging / rel
         dst.parent.mkdir(parents=True, exist_ok=True)

@@ -438,7 +438,9 @@ def main() -> int:
                                            f"removed={rep['removed']}")
             failures.append(
                 "  x offline index stale vs canonical-sources/index/index-manifest.json "
-                f"({detail}) — run: python3 tools/offline_index.py --build && commit the manifest")
+                f"({detail}) — run: python3 tools/offline_index.py --build"
+                f"{' --drop-missing (or restore the removed files)' if rep.get('removed') else ''} "
+                "&& commit the manifest")
     except Exception as e:  # index tool import optional — never let it crash the guard
         _crash = _guard_crashed("index-freshness guard", e)
         if _crash:
