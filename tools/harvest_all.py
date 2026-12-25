@@ -193,11 +193,14 @@ def validate_standards(all_codes: set[str], report: list[str]) -> dict:
     bench = {c for c in all_codes if BENCH_RE.match(c)}
     if not bench:
         return {"checked": 0}
-    rc, out = _run([sys.executable, str(HERE / "offline_index.py"), "--standards", "MA", "--limit", "9000", "--json"])
+    # stdout only: a lookup may report on stderr that it refreshed the index first.
+    out = subprocess.run([sys.executable, str(HERE / "offline_index.py"), "--standards", "MA", "--limit", "9000",
+                          "--json"], cwd=str(ROOT), capture_output=True, text=True).stdout
     try:
         idx = {r["code"] for r in json.loads(out).get("results", [])}
     except Exception:
-        idx = set()
+        report.append(f"  [validate] standards cross-check: could not read the index, so {len(bench)} codes are UNCHECKED")
+        return {"checked": 0, "error": "index unreadable"}
     present = bench & idx
     pct = 100 * len(present) // max(len(bench), 1)
     gaps = sorted(bench - idx)[:10]

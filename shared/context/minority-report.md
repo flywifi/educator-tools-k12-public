@@ -37,7 +37,9 @@ a **provisional teacher-/admin-directed update**.)
 - a B.E.S.T./NGSSS alignment is defensible two ways with different downstream tasks;
 - a private school's framework obligation is read against an assumed public-school rule;
 - a home-ed family's stated objective is mapped (optionally) to a state code that isn't mandated;
-- a provisional "we're piloting this" change is used before the SOP is rewritten.
+- a provisional "we're piloting this" change is used before the SOP is rewritten;
+- a school entry fits several official state IDs, or its ID is closed while the school still runs
+  (claim type `school_identity`; records in `canonical-sources/schools/school-decisions.json`).
 
 ## Hard rules
 - **Do not** use the minority-report structure to silently rewrite canon.

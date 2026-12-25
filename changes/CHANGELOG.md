@@ -6,6 +6,39 @@ All notable changes to the Teacher Operating System (TOS) ecosystem. Format foll
 ## [Unreleased]
 
 ### Added
+- **217 open schools** that FLDOE lists and the seven district lists lacked, such as Apopka High, Merritt Island
+  High and Avalon Middle. All 872 open schools FLDOE lists under the seven districts' numbers are there now. That
+  includes alternative, special-education, virtual, adult and detention-center IDs, because teachers work there too.
+  Five schools we had are now also found by the name their district uses, such as Mt. Dora High.
+- **The school check now names every open school a list lacks, and can add it** (`tools/msid_lookup.py
+  --reconcile --add-missing`). The type, levels, grades, charter flag, magnet and town come from FLDOE's own
+  codes. `completeness` in each district's `schools.json` is now computed: `complete` means no open school under
+  the district's number was missing. An open ID it cannot judge is named, and keeps a list from calling itself complete:
+  one with a code new to the tool until the code is added, one Florida has not filled in until a person writes its entry
+  or sets it aside with a reason (`not_schools`).
+  Both harvest runners report what is missing; neither adds anything by itself.
+- **`part_of`**, a new optional field: the everyday name of a school that has several state IDs. School searches look in it.
+- **Decision records with minority reports for contested schools**
+  (`canonical-sources/schools/school-decisions.json`, 32 records): where sources disagreed or several
+  official schools fit, the choice, the reason, the reading that was not chosen and who could settle it.
+  `canonical-sources/schools/decide.py` builds one; `shared/context/source-roles.json` gains a
+  `school_identity` claim type. **`schools.py --check`** runs in CI: no ID on two schools, every entry
+  without an ID says why, every decision link and record is sound.
+- **School lookups show open/closed status and find former names** (`tools/offline_index.py --school`,
+  the `lookup_school` tool, `schools.py --find`). Until now a closed school came back looking open, and a
+  renamed school couldn't be found under the name people still use. New optional fields in
+  `schools.json`: `former_names`, `official_name`, `id_note`, `id_evidence`, `decision_id`. The setup
+  wizard confirms a school that isn't open and never saves a placeholder ID.
+- **The local index rebuilds itself when it is older than the data** (`tools/offline_index.py`). After an
+  update, a copy run from a git checkout kept answering from its old index while `--verify` said
+  "fresh". Lookups and the tool server now notice and rebuild; the bundle and pack builders refresh it
+  before copying. Every build, `--build` included, now writes a new file and swaps it in, so a lookup at
+  the same moment never sees half an index. Where source files are missing (a bundle, a pack) no index is
+  built, because the one that is there is the only copy of that data: `--build` used to empty it, and
+  `--verify` told people to run it. A maintainer who removed a source adds `--drop-missing`.
+- **The setup check flags a saved school that changed** (`shared/graph/spine.py --confirm`): the saved ID
+  now belongs to a differently named school, the school has closed, or the ID is one of several its
+  school has. `--self-test` runs in CI.
 - **CI on macOS 27 and Windows** (`ci.yml`): the `macos` job adds GitHub's `xcode-27` image, and a new
   `windows` job runs the same subset (bar the Linux-only watcher). **`SECURITY.md`** gives a private way to report a vulnerability.
   The security scanners are pinned to exact versions (`tools/requirements-security.txt`).
@@ -15,6 +48,44 @@ All notable changes to the Teacher Operating System (TOS) ecosystem. Format foll
   `macos-15` is run on `macos-26` with an empty PATH before the bundle is packed (`docs/MACOS.md`).
 
 ### Fixed
+- **School searches put the right school first and say when they leave some out** (`offline_index.py --school`, the
+  `lookup_school` tool). A school's exact name comes first, then schools that carry it as an everyday or former name,
+  open before closed; when more match than are shown, the answer says how many. A district works by name (`Orange`) and
+  as `5` for `05`, and an unknown one is an error: it used to look like a school that does not exist. A six-digit state
+  ID finds its school, and so does a name without its apostrophe, or with HS, MS or ES for High, Middle or Elementary.
+- **The setup check asks better questions** (`shared/graph/spine.py --confirm`): when a saved name fits several open
+  schools it names them, says which of their names fits, and how to settle it. A campus without an ID of its own is
+  settled by saving the ID its note gives. In a teacher pack, which has no school files, the check uses the index.
+- **`schools.py`**: `--type charter` includes virtual charters, `--district` takes a name or number and refuses an
+  unknown one, and `--check` guards `part_of` and `not_schools`.
+- **Source registries re-checked** (`canonical-sources/registries/`): the MSID source points at
+  FLDOE's EDS (the old page is 404); FAST at its current `/best/` page; the House education committee
+  at its 2026-2028 ID; ASN marked live (it was wrongly 'likely defunct'); the 6A entry relabelled to the
+  chapter it is (6A-1); the FEAPs entry noted as live. Two dead MSID addresses dropped from `tools/url-provenance.json`.
+- **School IDs re-checked against FLDOE and the federal school lists** (all 7 district `schools.json`,
+  2026-12-24). Before: 55 state IDs sat on two or more schools. Now every ID belongs to one school; 23
+  schools are marked closed and 3 consolidated, with dates. 12 schools the matcher couldn't place were
+  found under another name, 4 took FLDOE's current name, 7 old-name duplicates were merged (old names
+  stay searchable), 2 campuses with no ID of their own say why, and 20 schools got
+  the town FLDOE gives. **If you set up a profile before this release, pick your school again: the saved
+  ID may belong to another school.** The raw FLDOE file is not committed (it lists staff).
+- **`schools.py --status`, `--magnet` and `--find` no longer stop with an error** on Volusia schools whose
+  programs are listed as plain names.
+- **A placeholder school ID no longer resolves to the wrong school** (`schools.by_msid`,
+  `shared/graph/spine.py`): a profile that had saved `48XXXX` resolved to whichever entry came first.
+- **`harvest_all.py` no longer reports codes as missing when it could not read the index**: it says so.
+- **School IDs: level-aware matching that is safe to re-run** (`tools/msid_lookup.py`). The 2026-06
+  matcher stripped "Elementary/Middle/High" before matching, so same-name schools at different levels
+  collided: 55 state IDs sat on two or more schools, in all seven districts. Levels are now kept, exact
+  matches go first, no ID is given to two schools, and a name that fits several open schools is never
+  guessed. New `--reconcile` checks every school against FLDOE's School Verification Report, `--fetch`
+  downloads it, and `--self-test` runs in CI on Linux, Windows and macOS. A verified ID is never changed
+  or cleared: a rename, a new number or a missing ID is listed for review. Nothing is written, for any
+  district, from a names-only list, from a file older than the last check, or when over 10% of a district
+  would change; if one district's file can't be written, none is. The old `--match`, `--apply` and `--force` flags now run the same check.
+- **Both harvest runners** use that check, name every school that changes or needs a person, prefer the
+  newest report over an old one left in the inbox, and never push a refused run. The raw report lists
+  staff: it is cached under the ignored `.harvest-cache/`, outside every packaged folder.
 - **`--print-config desktop` on Windows** (`tools/mcp_server.py`): it always emitted a Mac-style
   `env.PATH`, which replaced the real Windows `PATH` (the MCP client overlays `env` on its default
   environment). Windows now gets no `env`; macOS/Linux unchanged. Self-test checks both shapes.
@@ -23,6 +94,19 @@ All notable changes to the Teacher Operating System (TOS) ecosystem. Format foll
   (`tools/watch_issue.py`: '3 need a look' was reported as 1 item). The README now covers Google,
   says nine tools, and says verified data is Florida-only; `docs/MACOS.md` no longer says macOS 27
   can't be tested.
+
+### Removed
+- **10 school entries with no official record** (not in FLDOE's list, nor under that name in the
+  federal school lists of any year 1986-2023). Six are a town or street name plus a level, such as
+  'Haines City Elementary'; four may be programs without an ID of their own, such as 'Brevard ESE Center -
+  North'. Each keeps a decision record in `school-decisions.json` that says it was removed and who could
+  confirm otherwise.
+
+### Changed
+- **12 entries that had no state ID are now their official IDs**: Orange County Virtual School is four, Osceola
+  Technical College three, UCP Charter seven. A search for the old name finds all of them, and a note says what each
+  virtual ID is for. If you teach at one, pick your school again in the setup wizard. Three closed virtual IDs are
+  listed too, so 26 schools are marked closed now.
 
 ## [1.11.0] — 2026-11-28
 

@@ -1,4 +1,4 @@
-<!-- last_reviewed: 2026-11-25 | owner: tooling-maintainer -->
+<!-- last_reviewed: 2026-12-24 | owner: tooling-maintainer -->
 # tools/ — build, guard, and data tooling
 
 Stdlib-first Python utilities for building the TOS, guarding it against drift, and maintaining the
@@ -69,7 +69,8 @@ canonical data. All are offline unless noted. Run from the repo root: `python3 t
   moved, or if a new statement is neither a prefix of the old one nor present verbatim in the source
   document. Run it between `parse_fl_standards.py --out` and any commit of `florida/data/`.
 - `standards_refresh.py`, `crosswalk.py`, `fl_lookup.py`, `msid_lookup.py` — standards refresh,
-  crosswalks, school MSID lookups (`--apply` rebuilds the index).
+  crosswalks, school MSID checks (`--reconcile --confirm` checks every school against FLDOE's
+  School Verification Report and rebuilds the index).
 
 ## Harvest / ingest orchestrators
 - `harvest_all.py`, `ingest_sources.py`, `local_harvest.py`, `field_harvest.py`,

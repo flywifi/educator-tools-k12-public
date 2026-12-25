@@ -1,10 +1,10 @@
 {
-  "_comment": "Orange County Public Schools (OCPS) school + program index. Compiled from OCPS website (ocps.net), FLDOE MSID records, NCES data, and OCPS School Choice pages. OCPS is the 8th-largest district in the US with ~214 schools serving ~208,000 students. NEVER add student or unconsented staff PII here. Each record's verified date + source make provenance auditable. MSID numbers use 48XXXX placeholder format where actual FLDOE IDs could not be confirmed; these must be verified against the MSID file before reliance.",
+  "_comment": "Orange County Public Schools (OCPS) school + program index. Compiled from OCPS website (ocps.net), FLDOE MSID records, NCES data, and OCPS School Choice pages. OCPS is the 8th-largest district in the US with ~214 schools serving ~208,000 students. NEVER add student or unconsented staff PII here. Each record's verified date + source make provenance auditable. State IDs and open/closed status are checked against FLDOE's list with tools/msid_lookup.py (authority.msid_provenance says when). A DDXXXX placeholder means the school has no single state ID; its id_note says why (schools-model.md). Entries whose source is FLDOE's report take type, levels, grades, charter flag and town from its codes; the tool says when one of the first four changes (FACTS). For other entries it does not compare grade spans, and it never compares towns or programs.",
   "district_name": "Orange County Public Schools",
   "district_number": "48",
   "snapshot": "2026-27",
   "generated": "2026-06-28",
-  "completeness": "partial",
+  "completeness": "complete",
   "authority": {
     "school_list": "FLDOE MSID + OCPS website",
     "district_site": "https://www.ocps.net",
@@ -12,7 +12,7 @@
     "magnet_choice": "https://www.ocps.net/departments/school_choice",
     "charter_list": "https://www.ocps.net/current-list-of-charter-schools",
     "nces_district_id": "1201440",
-    "msid_provenance": "192/206 MSIDs matched against the FLDOE EDS Master School ID list (eds.fldoe.org/EDS/MasterSchoolID/Selection.cfm), parsed OFFLINE via tools/msid_lookup.py on 2026-06-28. 14 remain 48XXXX placeholders (unmatched — likely closed/renamed or listed differently by FLDOE) and are intentionally NOT fabricated.",
+    "msid_provenance": "Checked 2026-12-25 against the FLDOE MSID School Verification Report (https://eds.fldoe.org/EDS/MasterSchoolID/ → Downloads) by tools/msid_lookup.py --reconcile: 285 MSIDs verified, 0 listed for review. Every open school Florida lists under this district's number is in this list (HARVESTING.md says what counts).",
     "note": "MSID is canonical for school list + open/closed status; OCPS School Choice is canonical for magnet/choice programs. NCES District ID 1201440 covers 275 total school entries (includes programs, annexes, and inactive)."
   },
   "schools": [
@@ -32,7 +32,7 @@
       "locale": "Winter Park",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480321",
@@ -50,7 +50,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481282",
@@ -68,7 +68,7 @@
       "locale": "Apopka",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481692",
@@ -86,7 +86,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480222",
@@ -104,7 +104,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480611",
@@ -122,7 +122,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480531",
@@ -140,7 +140,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481392",
@@ -158,7 +158,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481071",
@@ -176,7 +176,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480871",
@@ -188,13 +188,14 @@
         "ES"
       ],
       "grades": "PK-5",
-      "status": "open",
+      "status": "closed",
       "charter": false,
       "title_i": null,
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25",
+      "status_effective": "2026-06-30"
     },
     {
       "msid": "480751",
@@ -212,7 +213,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480217",
@@ -230,7 +231,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481612",
@@ -248,7 +249,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481012",
@@ -266,7 +267,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480701",
@@ -284,7 +285,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480711",
@@ -302,7 +303,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480831",
@@ -314,13 +315,14 @@
         "ES"
       ],
       "grades": "PK-5",
-      "status": "open",
+      "status": "closed",
       "charter": false,
       "title_i": null,
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25",
+      "status_effective": "2026-06-30"
     },
     {
       "msid": "480216",
@@ -338,25 +340,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
-    },
-    {
-      "msid": "48XXXX",
-      "district_number": "48",
-      "district_name": "Orange",
-      "school_name": "Clarcona Elementary School",
-      "type": "traditional",
-      "levels": [
-        "ES"
-      ],
-      "grades": "PK-5",
-      "status": "open",
-      "charter": false,
-      "title_i": null,
-      "locale": "Apopka",
-      "programs": [],
-      "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480991",
@@ -374,7 +358,7 @@
       "locale": "Apopka",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481451",
@@ -392,7 +376,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480551",
@@ -410,13 +394,13 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "48XXXX",
+      "msid": "480741",
       "district_number": "48",
       "district_name": "Orange",
-      "school_name": "Cypress Park Elementary School",
+      "school_name": "Sally Ride Elementary School",
       "type": "traditional",
       "levels": [
         "ES"
@@ -428,7 +412,11 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25",
+      "former_names": [
+        "Cypress Park Elementary School"
+      ],
+      "id_evidence": "FLDOE report 2026-12-24; federal lists: 48-0741 was CYPRESS PARK ELEMENTARY through 2017, SALLY RIDE ELEMENTARY from 2018 (read 2026-12-24; years are school years by their first half)."
     },
     {
       "msid": "480156",
@@ -446,7 +434,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481601",
@@ -464,7 +452,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480511",
@@ -482,7 +470,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481181",
@@ -500,7 +488,7 @@
       "locale": "Maitland",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480781",
@@ -518,7 +506,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481591",
@@ -536,7 +524,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480541",
@@ -554,7 +542,7 @@
       "locale": "Apopka",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480801",
@@ -566,13 +554,14 @@
         "ES"
       ],
       "grades": "PK-5",
-      "status": "open",
+      "status": "closed",
       "charter": false,
       "title_i": null,
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25",
+      "status_effective": "2018-06-30"
     },
     {
       "msid": "481921",
@@ -590,7 +579,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480259",
@@ -608,7 +597,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "485841",
@@ -620,13 +609,14 @@
         "ES"
       ],
       "grades": "PK-5",
-      "status": "open",
+      "status": "closed",
       "charter": false,
       "title_i": null,
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25",
+      "status_effective": "2026-06-30"
     },
     {
       "msid": "480681",
@@ -644,7 +634,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480181",
@@ -656,13 +646,14 @@
         "ES"
       ],
       "grades": "PK-5",
-      "status": "open",
+      "status": "closed",
       "charter": false,
       "title_i": null,
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25",
+      "status_effective": "2017-07-01"
     },
     {
       "msid": "481971",
@@ -680,7 +671,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480191",
@@ -692,13 +683,14 @@
         "ES"
       ],
       "grades": "PK-2",
-      "status": "open",
+      "status": "closed",
       "charter": false,
       "title_i": null,
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25",
+      "status_effective": "2017-06-30"
     },
     {
       "msid": "480472",
@@ -716,7 +708,7 @@
       "locale": "Winter Garden",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480881",
@@ -734,7 +726,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481461",
@@ -752,7 +744,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480201",
@@ -770,7 +762,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481351",
@@ -788,7 +780,7 @@
       "locale": "Eatonville",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481191",
@@ -806,7 +798,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481421",
@@ -824,7 +816,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481791",
@@ -842,7 +834,7 @@
       "locale": "Windermere",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480311",
@@ -860,7 +852,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480301",
@@ -878,7 +870,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480521",
@@ -896,7 +888,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481221",
@@ -914,7 +906,7 @@
       "locale": "Maitland",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480651",
@@ -932,7 +924,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481571",
@@ -950,7 +942,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480561",
@@ -968,7 +960,7 @@
       "locale": "Winter Park",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480141",
@@ -986,7 +978,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480851",
@@ -1004,7 +996,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480213",
@@ -1022,7 +1014,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480421",
@@ -1040,25 +1032,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
-    },
-    {
-      "msid": "48XXXX",
-      "district_number": "48",
-      "district_name": "Orange",
-      "school_name": "Lorna Doone Elementary School",
-      "type": "traditional",
-      "levels": [
-        "ES"
-      ],
-      "grades": "PK-5",
-      "status": "open",
-      "charter": false,
-      "title_i": null,
-      "locale": "Orlando",
-      "programs": [],
-      "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480821",
@@ -1076,10 +1050,10 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "48XXXX",
+      "msid": "481321",
       "district_number": "48",
       "district_name": "Orange",
       "school_name": "Maxey Elementary School",
@@ -1094,10 +1068,11 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25",
+      "official_name": "WILLIAM S MAXEY ELEMENTARY"
     },
     {
-      "msid": "48XXXX",
+      "msid": "480891",
       "district_number": "48",
       "district_name": "Orange",
       "school_name": "McCoy Elementary School",
@@ -1106,13 +1081,15 @@
         "ES"
       ],
       "grades": "PK-5",
-      "status": "open",
+      "status": "closed",
       "charter": false,
       "title_i": null,
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25",
+      "status_effective": "2026-06-30",
+      "official_name": "MICHAEL MCCOY ELEMENTARY"
     },
     {
       "msid": "481041",
@@ -1124,13 +1101,14 @@
         "ES"
       ],
       "grades": "PK-5",
-      "status": "open",
+      "status": "closed",
       "charter": false,
       "title_i": null,
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25",
+      "status_effective": "2026-06-30"
     },
     {
       "msid": "481021",
@@ -1148,7 +1126,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481553",
@@ -1166,7 +1144,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481492",
@@ -1184,7 +1162,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481582",
@@ -1202,7 +1180,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481501",
@@ -1220,7 +1198,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480212",
@@ -1238,7 +1216,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481531",
@@ -1256,13 +1234,13 @@
       "locale": "Ocoee",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481331",
       "district_number": "48",
       "district_name": "Orange",
-      "school_name": "Orange Center Elementary School",
+      "school_name": "Orange Center STEAM Academy",
       "type": "magnet",
       "levels": [
         "ES"
@@ -1285,7 +1263,11 @@
         }
       ],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25",
+      "former_names": [
+        "Orange Center Elementary School"
+      ],
+      "id_evidence": "FLDOE report 2026-12-24: same ID, renamed."
     },
     {
       "msid": "481491",
@@ -1303,7 +1285,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480411",
@@ -1315,13 +1297,14 @@
         "ES"
       ],
       "grades": "PK-5",
-      "status": "open",
+      "status": "closed",
       "charter": false,
       "title_i": null,
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25",
+      "status_effective": "2017-06-30"
     },
     {
       "msid": "480621",
@@ -1339,7 +1322,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480231",
@@ -1357,7 +1340,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481541",
@@ -1375,7 +1358,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480941",
@@ -1393,7 +1376,11 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25",
+      "former_names": [
+        "Clarcona Elementary School"
+      ],
+      "id_evidence": "FLDOE report 2026-12-24; federal lists: 48-0941 was CLARCONA ELEMENTARY through 2015, PRAIRIE LAKE ELEMENTARY from 2016 (read 2026-12-24; years are school years by their first half)."
     },
     {
       "msid": "480251",
@@ -1411,7 +1398,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481431",
@@ -1429,7 +1416,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481251",
@@ -1447,7 +1434,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480641",
@@ -1465,7 +1452,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481011",
@@ -1483,7 +1470,7 @@
       "locale": "Apopka",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480861",
@@ -1501,7 +1488,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481271",
@@ -1519,7 +1506,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481261",
@@ -1537,7 +1524,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481731",
@@ -1555,7 +1542,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481621",
@@ -1573,7 +1560,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480841",
@@ -1591,7 +1578,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481771",
@@ -1609,7 +1596,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481831",
@@ -1637,7 +1624,7 @@
         }
       ],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481821",
@@ -1655,7 +1642,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481776",
@@ -1673,7 +1660,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480811",
@@ -1691,7 +1678,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480235",
@@ -1709,7 +1696,7 @@
       "locale": "Ocoee",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480361",
@@ -1738,7 +1725,7 @@
         }
       ],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481991",
@@ -1756,7 +1743,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480971",
@@ -1774,7 +1761,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481752",
@@ -1792,7 +1779,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481051",
@@ -1810,7 +1797,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481091",
@@ -1828,7 +1815,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480232",
@@ -1846,7 +1833,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480253",
@@ -1864,7 +1851,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481562",
@@ -1882,7 +1869,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481201",
@@ -1900,7 +1887,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480322",
@@ -1918,7 +1905,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481231",
@@ -1936,7 +1923,7 @@
       "locale": "Windermere",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481751",
@@ -1954,7 +1941,7 @@
       "locale": "Apopka",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481741",
@@ -1972,7 +1959,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480461",
@@ -1990,7 +1977,7 @@
       "locale": "Zellwood",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480981",
@@ -2009,7 +1996,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480631",
@@ -2028,7 +2015,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480221",
@@ -2047,7 +2034,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480771",
@@ -2066,7 +2053,8 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25",
+      "official_name": "NORTHLAKE PARK COMMUNITY ELEMENTARY"
     },
     {
       "msid": "480062",
@@ -2079,13 +2067,15 @@
         "MS"
       ],
       "grades": "PK-8",
-      "status": "open",
+      "status": "closed",
       "charter": false,
       "title_i": null,
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25",
+      "status_effective": "2020-06-30",
+      "official_name": "NAP FORD COMMUNITY CHARTER"
     },
     {
       "msid": "480901",
@@ -2104,7 +2094,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480215",
@@ -2122,7 +2112,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481861",
@@ -2141,7 +2131,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481061",
@@ -2160,7 +2150,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481762",
@@ -2178,7 +2168,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "485871",
@@ -2206,7 +2196,7 @@
         }
       ],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481291",
@@ -2234,7 +2224,7 @@
         }
       ],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480581",
@@ -2252,10 +2242,10 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "480551",
+      "msid": "481391",
       "district_number": "48",
       "district_name": "Orange",
       "school_name": "Conway Middle School",
@@ -2270,7 +2260,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481281",
@@ -2288,7 +2278,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481121",
@@ -2316,10 +2306,10 @@
         }
       ],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "481662",
+      "msid": "480245",
       "district_number": "48",
       "district_name": "Orange",
       "school_name": "Freedom Middle School",
@@ -2334,7 +2324,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480571",
@@ -2362,7 +2352,7 @@
         }
       ],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481681",
@@ -2390,7 +2380,7 @@
         }
       ],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481022",
@@ -2408,7 +2398,7 @@
       "locale": "Windermere",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480131",
@@ -2436,10 +2426,10 @@
         }
       ],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "481191",
+      "msid": "480381",
       "district_number": "48",
       "district_name": "Orange",
       "school_name": "Hunter's Creek Middle School",
@@ -2464,10 +2454,10 @@
         }
       ],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "481761",
+      "msid": "481871",
       "district_number": "48",
       "district_name": "Orange",
       "school_name": "Innovation Middle School",
@@ -2482,28 +2472,10 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "48XXXX",
-      "district_number": "48",
-      "district_name": "Orange",
-      "school_name": "Jackson Middle School",
-      "type": "traditional",
-      "levels": [
-        "MS"
-      ],
-      "grades": "6-8",
-      "status": "open",
-      "charter": false,
-      "title_i": null,
-      "locale": "Orlando",
-      "programs": [],
-      "source": "OCPS website",
-      "verified": null
-    },
-    {
-      "msid": "481951",
+      "msid": "481931",
       "district_number": "48",
       "district_name": "Orange",
       "school_name": "Lake Nona Middle School",
@@ -2518,7 +2490,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480352",
@@ -2546,10 +2518,10 @@
         }
       ],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "480119",
+      "msid": "480242",
       "district_number": "48",
       "district_name": "Orange",
       "school_name": "Legacy Middle School",
@@ -2564,7 +2536,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481551",
@@ -2592,10 +2564,10 @@
         }
       ],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "480421",
+      "msid": "480721",
       "district_number": "48",
       "district_name": "Orange",
       "school_name": "Lockhart Middle School",
@@ -2620,10 +2592,10 @@
         }
       ],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "481444",
+      "msid": "480295",
       "district_number": "48",
       "district_name": "Orange",
       "school_name": "Luminary Middle School",
@@ -2638,7 +2610,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480731",
@@ -2656,10 +2628,10 @@
       "locale": "Maitland",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "481041",
+      "msid": "481381",
       "district_number": "48",
       "district_name": "Orange",
       "school_name": "Meadow Woods Middle School",
@@ -2674,7 +2646,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481241",
@@ -2692,7 +2664,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480151",
@@ -2720,10 +2692,10 @@
         }
       ],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "481531",
+      "msid": "480342",
       "district_number": "48",
       "district_name": "Orange",
       "school_name": "Ocoee Middle School",
@@ -2738,7 +2710,7 @@
       "locale": "Ocoee",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481682",
@@ -2766,7 +2738,7 @@
         }
       ],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481671",
@@ -2784,7 +2756,7 @@
       "locale": "Apopka",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481111",
@@ -2813,7 +2785,11 @@
         }
       ],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25",
+      "former_names": [
+        "Jackson Middle School"
+      ],
+      "id_evidence": "FLDOE report 2026-12-24; federal lists: 48-1111 was (STONEWALL) JACKSON MIDDLE through 2019, ROBERTO CLEMENTE MIDDLE from 2020 (read 2026-12-24; years are school years by their first half)."
     },
     {
       "msid": "480921",
@@ -2831,7 +2807,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481703",
@@ -2849,7 +2825,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481031",
@@ -2867,10 +2843,10 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "481821",
+      "msid": "481911",
       "district_number": "48",
       "district_name": "Orange",
       "school_name": "SunRidge Middle School",
@@ -2885,7 +2861,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481852",
@@ -2903,10 +2879,10 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "480431",
+      "msid": "480911",
       "district_number": "48",
       "district_name": "Orange",
       "school_name": "Union Park Middle School",
@@ -2915,13 +2891,14 @@
         "MS"
       ],
       "grades": "6-8",
-      "status": "open",
+      "status": "closed",
       "charter": false,
       "title_i": null,
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25",
+      "status_effective": "2026-06-30"
     },
     {
       "msid": "481151",
@@ -2939,10 +2916,10 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "481024",
+      "msid": "480482",
       "district_number": "48",
       "district_name": "Orange",
       "school_name": "Water Spring Middle School",
@@ -2957,7 +2934,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481133",
@@ -2975,10 +2952,10 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "481751",
+      "msid": "481702",
       "district_number": "48",
       "district_name": "Orange",
       "school_name": "Wolf Lake Middle School",
@@ -2993,7 +2970,7 @@
       "locale": "Apopka",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480111",
@@ -3021,7 +2998,7 @@
         }
       ],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480661",
@@ -3049,7 +3026,7 @@
         }
       ],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481651",
@@ -3077,10 +3054,10 @@
         }
       ],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "481591",
+      "msid": "480931",
       "district_number": "48",
       "district_name": "Orange",
       "school_name": "Dr. Phillips High School",
@@ -3095,7 +3072,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481801",
@@ -3123,7 +3100,7 @@
         }
       ],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480121",
@@ -3151,10 +3128,10 @@
         }
       ],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "48XXXX",
+      "msid": "480671",
       "district_number": "48",
       "district_name": "Orange",
       "school_name": "Evans High School",
@@ -3179,7 +3156,8 @@
         }
       ],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25",
+      "official_name": "MAYNARD EVANS HIGH"
     },
     {
       "msid": "481662",
@@ -3207,7 +3185,7 @@
         }
       ],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481471",
@@ -3225,7 +3203,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null,
+      "verified": "2026-12-25",
       "note": "Opened August 2021"
     },
     {
@@ -3244,7 +3222,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "485711",
@@ -3272,7 +3250,7 @@
         }
       ],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480932",
@@ -3300,7 +3278,7 @@
         }
       ],
       "source": "OCPS website",
-      "verified": null,
+      "verified": "2026-12-25",
       "note": "Opened August 2021"
     },
     {
@@ -3319,7 +3297,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480691",
@@ -3347,10 +3325,10 @@
         }
       ],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "481531",
+      "msid": "480252",
       "district_number": "48",
       "district_name": "Orange",
       "school_name": "Ocoee High School",
@@ -3375,7 +3353,7 @@
         }
       ],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481632",
@@ -3393,7 +3371,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481631",
@@ -3411,7 +3389,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481001",
@@ -3439,7 +3417,7 @@
         }
       ],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481542",
@@ -3457,7 +3435,7 @@
       "locale": "Apopka",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481511",
@@ -3475,10 +3453,10 @@
       "locale": "Winter Garden",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "481231",
+      "msid": "481908",
       "district_number": "48",
       "district_name": "Orange",
       "school_name": "Windermere High School",
@@ -3493,7 +3471,7 @@
       "locale": "Windermere",
       "programs": [],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481411",
@@ -3521,13 +3499,13 @@
         }
       ],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "48XXXX",
+      "msid": "481581",
       "district_number": "48",
       "district_name": "Orange",
-      "school_name": "Orange Technical College - Orlando Campus",
+      "school_name": "Orange Technical College",
       "type": "career_technical",
       "levels": [
         "HS"
@@ -3549,14 +3527,19 @@
         }
       ],
       "source": "OCPS website / orangetechcollege.net",
-      "verified": null,
-      "note": "Formerly Orlando Vocational Technical Center; located on Amelia Street"
+      "verified": "2026-12-25",
+      "note": "Formerly Orlando Vocational Technical Center; located on Amelia Street",
+      "school_display_name": "Orange Technical College - Main Campus",
+      "former_names": [
+        "Orange Technical College - Orlando Campus"
+      ],
+      "id_evidence": "FLDOE report 2026-12-24; federal lists: 48-1581 was ORANGE TECHNICAL COLLEGE ORLANDO CAMPUS in 2016-2021; at 301 W Amelia St (read 2026-12-24; years are school years by their first half)."
     },
     {
-      "msid": "48XXXX",
+      "msid": "485783",
       "district_number": "48",
       "district_name": "Orange",
-      "school_name": "Orange Technical College - Mid-Florida Campus",
+      "school_name": "Orange Technical College - West Campus",
       "type": "career_technical",
       "levels": [
         "HS"
@@ -3565,7 +3548,7 @@
       "status": "open",
       "charter": false,
       "title_i": null,
-      "locale": "Orlando",
+      "locale": "Ocoee",
       "programs": [
         {
           "program_name": "Career and Technical Education Programs",
@@ -3578,66 +3561,12 @@
         }
       ],
       "source": "OCPS website / orangetechcollege.net",
-      "verified": null,
-      "note": "Originally opened as Mid Florida Technical Institute in 1963"
-    },
-    {
-      "msid": "48XXXX",
-      "district_number": "48",
-      "district_name": "Orange",
-      "school_name": "Orange Technical College - Westside Campus",
-      "type": "career_technical",
-      "levels": [
-        "HS"
+      "verified": "2026-12-25",
+      "note": "Formerly Westside Technical Vocational Center",
+      "former_names": [
+        "Orange Technical College - Westside Campus"
       ],
-      "grades": "postsecondary",
-      "status": "open",
-      "charter": false,
-      "title_i": null,
-      "locale": "Winter Garden",
-      "programs": [
-        {
-          "program_name": "Career and Technical Education Programs",
-          "program_type": "cte",
-          "focus": "Career and technical training",
-          "grades": "postsecondary",
-          "application_required": true,
-          "status": "active",
-          "source": "orangetechcollege.net"
-        }
-      ],
-      "source": "OCPS website / orangetechcollege.net",
-      "verified": null,
-      "note": "Formerly Westside Technical Vocational Center"
-    },
-    {
-      "msid": "48XXXX",
-      "district_number": "48",
-      "district_name": "Orange",
-      "school_name": "Orange Technical College - Winter Park Campus",
-      "type": "career_technical",
-      "levels": [
-        "HS"
-      ],
-      "grades": "postsecondary",
-      "status": "open",
-      "charter": false,
-      "title_i": null,
-      "locale": "Winter Park",
-      "programs": [
-        {
-          "program_name": "Career and Technical Education Programs",
-          "program_type": "cte",
-          "focus": "Career and technical training",
-          "grades": "postsecondary",
-          "application_required": true,
-          "status": "active",
-          "source": "orangetechcollege.net"
-        }
-      ],
-      "source": "OCPS website / orangetechcollege.net",
-      "verified": null,
-      "note": "Formerly Webster Adult Education Center"
+      "id_evidence": "FLDOE report 2026-12-24; federal lists: 48-5783 was ORANGE TECHNICAL COLLEGE WESTSIDE CAMPUS in 2016-2021; now at 2010 Ocoee Apopka Rd, Ocoee (read 2026-12-24; years are school years by their first half)."
     },
     {
       "msid": "481901",
@@ -3665,8 +3594,8 @@
         }
       ],
       "source": "OCPS website / orangetechcollege.net",
-      "verified": null,
-      "note": "Opened in 2007"
+      "verified": "2026-12-25",
+      "note": "State ID in use again since 2025-07-01; the federal lists had it as Avalon Center for Technical Excellence in 2007-2009."
     },
     {
       "msid": "485852",
@@ -3694,7 +3623,12 @@
         }
       ],
       "source": "OCPS website / orangetechcollege.net",
-      "verified": null
+      "verified": "2026-12-25",
+      "former_names": [
+        "Orange Technical College - Winter Park Campus"
+      ],
+      "note": "Formerly Webster Adult Education Center",
+      "id_evidence": "FLDOE report 2026-12-24; federal lists: 48-5852 was ORANGE TECHNICAL COLLEGE WINTER PARK CAMPUS in 2016-2017; now at 11550 Lokanotosa Trl, Orlando (read 2026-12-24; years are school years by their first half)."
     },
     {
       "msid": "481131",
@@ -3722,47 +3656,12 @@
         }
       ],
       "source": "OCPS website / orangetechcollege.net",
-      "verified": null
-    },
-    {
-      "msid": "480206",
-      "district_number": "48",
-      "district_name": "Orange",
-      "school_name": "Orange County Virtual School (OCVS)",
-      "type": "virtual",
-      "levels": [
-        "ES",
-        "MS",
-        "HS"
+      "verified": "2026-12-25",
+      "former_names": [
+        "Orange Technical College - Mid-Florida Campus"
       ],
-      "grades": "K-12",
-      "status": "open",
-      "charter": false,
-      "title_i": null,
-      "locale": "Orlando",
-      "programs": [
-        {
-          "program_name": "Full-Time Virtual School",
-          "program_type": "virtual",
-          "focus": "Full-time K-12 virtual instruction; asynchronous learning model",
-          "grades": "K-12",
-          "application_required": true,
-          "status": "active",
-          "source": "OCPS / ocvs.ocps.net"
-        },
-        {
-          "program_name": "OCVS FLEX (Part-Time)",
-          "program_type": "virtual",
-          "focus": "Part-time supplemental virtual courses; rolling enrollment year-round",
-          "grades": "K-12",
-          "application_required": true,
-          "status": "active",
-          "source": "OCPS / ocvs.ocps.net"
-        }
-      ],
-      "source": "OCPS website / ocvs.ocps.net",
-      "verified": null,
-      "note": "Established 2010; one of FL's largest district virtual schools with 40,000+ students; accredited by Cognia"
+      "note": "Originally opened as Mid Florida Technical Institute in 1963",
+      "id_evidence": "FLDOE report 2026-12-24; federal lists: 48-1131 was MID FLORIDA TECH through 2015, ORANGE TECHNICAL COLLEGE MID FLORIDA CAMPUS in 2016-2021 (read 2026-12-24; years are school years by their first half)."
     },
     {
       "msid": "481014",
@@ -3793,7 +3692,8 @@
         }
       ],
       "source": "OCPS website / NCES",
-      "verified": null
+      "verified": "2026-12-25",
+      "official_name": "OCPS ACADEMIC CENTER FOR EXCELLENCE"
     },
     {
       "msid": "480601",
@@ -3822,7 +3722,7 @@
         }
       ],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "481561",
@@ -3852,7 +3752,7 @@
         }
       ],
       "source": "OCPS website",
-      "verified": null,
+      "verified": "2026-12-25",
       "note": "ESE center school"
     },
     {
@@ -3871,7 +3771,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null,
+      "verified": "2026-12-25",
       "note": "Alternative education transition program"
     },
     {
@@ -3892,7 +3792,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS website",
-      "verified": null,
+      "verified": "2026-12-25",
       "note": "Alternative education K-12 learning center"
     },
     {
@@ -3921,27 +3821,7 @@
         }
       ],
       "source": "OCPS website",
-      "verified": null
-    },
-    {
-      "msid": "48XXXX",
-      "district_number": "48",
-      "district_name": "Orange",
-      "school_name": "Alternative Education Center",
-      "type": "alternative",
-      "levels": [
-        "MS",
-        "HS"
-      ],
-      "grades": "6-12",
-      "status": "open",
-      "charter": false,
-      "title_i": null,
-      "locale": "Orlando",
-      "programs": [],
-      "source": "OCPS website",
-      "verified": null,
-      "note": "Umbrella for 9 alternative education school sites"
+      "verified": "2026-12-25"
     },
     {
       "msid": "481811",
@@ -3969,7 +3849,8 @@
         }
       ],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25",
+      "official_name": "ACCELERATION EAST"
     },
     {
       "msid": "481841",
@@ -3997,39 +3878,11 @@
         }
       ],
       "source": "OCPS website",
-      "verified": null
+      "verified": "2026-12-25",
+      "official_name": "ACCELERATION WEST"
     },
     {
-      "msid": "48XXXX",
-      "district_number": "48",
-      "district_name": "Orange",
-      "school_name": "UCP Charter School - Orlando",
-      "type": "charter",
-      "levels": [
-        "ES",
-        "MS"
-      ],
-      "grades": "K-8",
-      "status": "open",
-      "charter": true,
-      "title_i": null,
-      "locale": "Orlando",
-      "programs": [
-        {
-          "program_name": "Fully Inclusive Learning Communities",
-          "program_type": "charter",
-          "focus": "Inclusive education for all students including those with disabilities",
-          "grades": "K-8",
-          "application_required": true,
-          "status": "active",
-          "source": "ucpcharter.org"
-        }
-      ],
-      "source": "OCPS charter list / ucpcharter.org",
-      "verified": null
-    },
-    {
-      "msid": "480172",
+      "msid": "480272",
       "district_number": "48",
       "district_name": "Orange",
       "school_name": "Innovation Montessori Ocoee High School",
@@ -4038,7 +3891,7 @@
         "HS"
       ],
       "grades": "9-12",
-      "status": "open",
+      "status": "consolidated",
       "charter": true,
       "title_i": null,
       "locale": "Ocoee",
@@ -4054,7 +3907,11 @@
         }
       ],
       "source": "OCPS charter list",
-      "verified": null
+      "verified": "2026-12-25",
+      "status_effective": "2023-06-30",
+      "id_note": "Its ID closed in 2023. Innovation Montessori Ocoee (480172) is listed as K-12 and is the one still open.",
+      "official_name": "INNOVATION MONTESSORI HIGH SCHOOL",
+      "decision_id": "dec-school-48-innovation-montessori-ocoee-high-school"
     },
     {
       "msid": "480074",
@@ -4082,7 +3939,8 @@
         }
       ],
       "source": "OCPS charter list",
-      "verified": null
+      "verified": "2026-12-25",
+      "official_name": "WORKFORCE ADVANTAGE ACADEMY CHARTER"
     },
     {
       "msid": "480133",
@@ -4101,56 +3959,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS charter list",
-      "verified": null
-    },
-    {
-      "msid": "48XXXX",
-      "district_number": "48",
-      "district_name": "Orange",
-      "school_name": "Pinecrest Academy of Orlando",
-      "type": "charter",
-      "levels": [
-        "ES",
-        "MS"
-      ],
-      "grades": "K-8",
-      "status": "open",
-      "charter": true,
-      "title_i": null,
-      "locale": "Orlando",
-      "programs": [],
-      "source": "OCPS charter list",
-      "verified": null
-    },
-    {
-      "msid": "480200",
-      "district_number": "48",
-      "district_name": "Orange",
-      "school_name": "Orlando Science Charter Schools",
-      "type": "charter",
-      "levels": [
-        "ES",
-        "MS",
-        "HS"
-      ],
-      "grades": "K-12",
-      "status": "open",
-      "charter": true,
-      "title_i": null,
-      "locale": "Orlando",
-      "programs": [
-        {
-          "program_name": "STEM-focused Charter Education",
-          "program_type": "charter",
-          "focus": "Science and STEM education",
-          "grades": "K-12",
-          "application_required": true,
-          "status": "active",
-          "source": "OCPS charter list"
-        }
-      ],
-      "source": "OCPS charter list",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480033",
@@ -4169,10 +3978,10 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS charter list",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "480133",
+      "msid": "480146",
       "district_number": "48",
       "district_name": "Orange",
       "school_name": "Cornerstone Charter Academy",
@@ -4187,7 +3996,8 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS charter list",
-      "verified": null
+      "verified": "2026-12-25",
+      "official_name": "CORNERSTONE CHARTER ACADEMY HIGH"
     },
     {
       "msid": "480119",
@@ -4205,7 +4015,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS charter list",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480177",
@@ -4224,7 +4034,7 @@
       "locale": "Orlando",
       "programs": [],
       "source": "OCPS charter list",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "480172",
@@ -4234,9 +4044,10 @@
       "type": "charter",
       "levels": [
         "ES",
-        "MS"
+        "MS",
+        "HS"
       ],
-      "grades": "K-8",
+      "grades": "K-12",
       "status": "open",
       "charter": true,
       "title_i": null,
@@ -4253,7 +4064,1878 @@
         }
       ],
       "source": "OCPS charter list",
-      "verified": null
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "480011",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Hospital Homebound",
+      "type": "exceptional",
+      "levels": [
+        "ES",
+        "MS",
+        "HS"
+      ],
+      "grades": "PK-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Winter Garden",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "480031",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "La Amistad",
+      "type": "exceptional",
+      "levels": [
+        "ES",
+        "MS",
+        "HS"
+      ],
+      "grades": "K-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Maitland",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "480035",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "ESE Transition",
+      "type": "exceptional",
+      "levels": [
+        "HS"
+      ],
+      "grades": "12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Winter Garden",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "480041",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Simon Youth Academy at Outlet Marketplace",
+      "type": "alternative",
+      "levels": [
+        "HS"
+      ],
+      "grades": "10-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "official_name": "SIMON YOUTH FOUND ACAD AT OUTLET MKTPLCE",
+      "id_evidence": "OCPS's page for the school uses this name (read 2026-12-25).",
+      "former_names": [
+        "Florida Mall Education Center"
+      ],
+      "part_of": "Alternative Education Center",
+      "decision_id": "dec-school-48-alternative-education-center"
+    },
+    {
+      "msid": "480042",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Expecting Excellence Academy",
+      "type": "alternative",
+      "levels": [
+        "MS",
+        "HS"
+      ],
+      "grades": "6-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "former_names": [
+        "BETA"
+      ],
+      "part_of": "Alternative Education Center",
+      "decision_id": "dec-school-48-alternative-education-center"
+    },
+    {
+      "msid": "480053",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Passport Charter School",
+      "type": "charter",
+      "levels": [
+        "ES",
+        "MS"
+      ],
+      "grades": "K-8",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "480055",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Princeton House Charter School",
+      "type": "charter",
+      "levels": [
+        "ES"
+      ],
+      "grades": "PK-5",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "480056",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Lake Eola Charter School",
+      "type": "charter",
+      "levels": [
+        "ES",
+        "MS"
+      ],
+      "grades": "K-8",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "480061",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "HOPE Charter School",
+      "type": "charter",
+      "levels": [
+        "ES",
+        "MS"
+      ],
+      "grades": "K-8",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Ocoee",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "480065",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "UCP Downtown Charter School",
+      "type": "charter",
+      "levels": [
+        "ES"
+      ],
+      "grades": "PK-5",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [
+        {
+          "program_name": "Fully Inclusive Learning Communities",
+          "program_type": "other",
+          "focus": "Inclusive education for all students including those with disabilities",
+          "grades": null,
+          "application_required": true,
+          "status": "active",
+          "source": "ucpcharter.org"
+        }
+      ],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "former_names": [
+        "UCP Orange Charter"
+      ],
+      "part_of": "UCP Charter School - Orlando",
+      "decision_id": "dec-school-48-ucp-charter-school-orlando"
+    },
+    {
+      "msid": "480068",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "UCP West Orange Charter School",
+      "type": "charter",
+      "levels": [
+        "ES"
+      ],
+      "grades": "PK-6",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Winter Garden",
+      "programs": [
+        {
+          "program_name": "Fully Inclusive Learning Communities",
+          "program_type": "other",
+          "focus": "Inclusive education for all students including those with disabilities",
+          "grades": null,
+          "application_required": true,
+          "status": "active",
+          "source": "ucpcharter.org"
+        }
+      ],
+      "source": "FLDOE School Verification Report; town and grades from OCPS's list of charter schools",
+      "verified": "2026-12-25",
+      "id_evidence": "Town: Florida's file and the federal list of 2023 say Orlando; OCPS's list of charter schools (read 2026-12-25) and the federal lists of 2015-2022 say Winter Garden. Grades: Florida's code says PK-5; OCPS's list and the federal lists of 2022-2023 say PK-6.",
+      "part_of": "UCP Charter School - Orlando",
+      "decision_id": "dec-school-48-ucp-charter-school-orlando"
+    },
+    {
+      "msid": "480070",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "UCP Pine Hills Charter School",
+      "type": "charter",
+      "levels": [
+        "ES"
+      ],
+      "grades": "PK-5",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [
+        {
+          "program_name": "Fully Inclusive Learning Communities",
+          "program_type": "other",
+          "focus": "Inclusive education for all students including those with disabilities",
+          "grades": null,
+          "application_required": true,
+          "status": "active",
+          "source": "ucpcharter.org"
+        }
+      ],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "part_of": "UCP Charter School - Orlando",
+      "decision_id": "dec-school-48-ucp-charter-school-orlando"
+    },
+    {
+      "msid": "480072",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Oakland Avenue Charter School",
+      "type": "charter",
+      "levels": [
+        "ES"
+      ],
+      "grades": "K-5",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Oakland",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "480084",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Sheeler High Charter School",
+      "type": "charter",
+      "levels": [
+        "MS",
+        "HS"
+      ],
+      "grades": "7-12",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Apopka",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "480085",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Chancery High Charter School",
+      "type": "charter",
+      "levels": [
+        "MS",
+        "HS"
+      ],
+      "grades": "7-12",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "480089",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Orlando Science Middle High Charter School",
+      "type": "charter",
+      "levels": [
+        "MS",
+        "HS"
+      ],
+      "grades": "6-12",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [
+        {
+          "program_name": "STEM-focused Charter Education",
+          "program_type": "other",
+          "focus": "Science and STEM education",
+          "grades": null,
+          "application_required": true,
+          "status": "active",
+          "source": "OCPS charter list"
+        }
+      ],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "part_of": "Orlando Science Charter Schools",
+      "decision_id": "dec-school-48-orlando-science-charter-schools"
+    },
+    {
+      "msid": "480090",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "UCP East Charter School",
+      "type": "charter",
+      "levels": [
+        "PK"
+      ],
+      "grades": "PK",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [
+        {
+          "program_name": "Fully Inclusive Learning Communities",
+          "program_type": "other",
+          "focus": "Inclusive education for all students including those with disabilities",
+          "grades": null,
+          "application_required": true,
+          "status": "active",
+          "source": "ucpcharter.org"
+        }
+      ],
+      "source": "FLDOE School Verification Report; grades from OCPS's list of charter schools",
+      "verified": "2026-12-25",
+      "id_evidence": "OCPS's list of charter schools calls it UCP Bailes Early Childhood Academy (UCP East) and gives Pre-K (read 2026-12-25), as do the federal lists of 2020-2023. Florida's grade code says K-2; the school's own page says infants to kindergarten (www.ucpcharter.org/beca, read 2026-12-25).",
+      "school_display_name": "UCP Bailes Early Childhood Academy (BECA)",
+      "part_of": "UCP Charter School - Orlando",
+      "decision_id": "dec-school-48-ucp-charter-school-orlando"
+    },
+    {
+      "msid": "480103",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Orlando Science Charter School K-8",
+      "type": "charter",
+      "levels": [
+        "ES",
+        "MS"
+      ],
+      "grades": "K-8",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [
+        {
+          "program_name": "STEM-focused Charter Education",
+          "program_type": "other",
+          "focus": "Science and STEM education",
+          "grades": null,
+          "application_required": true,
+          "status": "active",
+          "source": "OCPS charter list"
+        }
+      ],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "part_of": "Orlando Science Charter Schools",
+      "decision_id": "dec-school-48-orlando-science-charter-schools"
+    },
+    {
+      "msid": "480113",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Project Compass",
+      "type": "alternative",
+      "levels": [
+        "MS",
+        "HS"
+      ],
+      "grades": "7-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "part_of": "Alternative Education Center",
+      "decision_id": "dec-school-48-alternative-education-center"
+    },
+    {
+      "msid": "480114",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Juvenile Offenders Program",
+      "type": "alternative",
+      "levels": [
+        "MS",
+        "HS"
+      ],
+      "grades": "7-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "former_names": [
+        "Youthful Offenders Program"
+      ],
+      "part_of": "Alternative Education Center",
+      "decision_id": "dec-school-48-alternative-education-center"
+    },
+    {
+      "msid": "480120",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Aloma High Charter School",
+      "type": "charter",
+      "levels": [
+        "MS",
+        "HS"
+      ],
+      "grades": "7-12",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Winter Park",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "480128",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Universal Education Center",
+      "type": "alternative",
+      "levels": [
+        "HS"
+      ],
+      "grades": "10-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "part_of": "Alternative Education Center",
+      "decision_id": "dec-school-48-alternative-education-center"
+    },
+    {
+      "msid": "480149",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Central Florida Leadership Academy Charter School",
+      "type": "charter",
+      "levels": [
+        "MS",
+        "HS"
+      ],
+      "grades": "6-12",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "480152",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Innovations Middle Charter School",
+      "type": "charter",
+      "levels": [
+        "MS",
+        "HS"
+      ],
+      "grades": "6-9",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "480155",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Pinecrest Preparatory Charter School",
+      "type": "charter",
+      "levels": [
+        "ES",
+        "MS"
+      ],
+      "grades": "K-8",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "former_names": [
+        "Pinecrest Academy of Orlando"
+      ],
+      "decision_id": "dec-school-48-pinecrest-academy-of-orlando"
+    },
+    {
+      "msid": "480163",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Aspire Academy Charter School",
+      "type": "charter",
+      "levels": [
+        "ES"
+      ],
+      "grades": "K-5",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "480183",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "UCP Transitional Learning Academy Charter School",
+      "type": "charter",
+      "levels": [
+        "MS",
+        "HS"
+      ],
+      "grades": "6-12",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "part_of": "UCP Charter School - Orlando",
+      "decision_id": "dec-school-48-ucp-charter-school-orlando"
+    },
+    {
+      "msid": "480184",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "UCP Bailes Community Academy",
+      "type": "charter",
+      "levels": [
+        "ES",
+        "MS"
+      ],
+      "grades": "K-8",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [
+        {
+          "program_name": "Fully Inclusive Learning Communities",
+          "program_type": "other",
+          "focus": "Inclusive education for all students including those with disabilities",
+          "grades": null,
+          "application_required": true,
+          "status": "active",
+          "source": "ucpcharter.org"
+        }
+      ],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "part_of": "UCP Charter School - Orlando",
+      "decision_id": "dec-school-48-ucp-charter-school-orlando"
+    },
+    {
+      "msid": "480185",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Renaissance Charter School at Chickasaw Trail",
+      "type": "charter",
+      "levels": [
+        "ES",
+        "MS"
+      ],
+      "grades": "K-8",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report; grades from OCPS's list of charter schools",
+      "verified": "2026-12-25",
+      "id_evidence": "Florida's grade code says K-12; OCPS's list of charter schools (read 2026-12-25) and every federal list say K-8."
+    },
+    {
+      "msid": "480200",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Orlando Science Elementary Charter School",
+      "type": "charter",
+      "levels": [
+        "ES"
+      ],
+      "grades": "K-5",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [
+        {
+          "program_name": "STEM-focused Charter Education",
+          "program_type": "other",
+          "focus": "Science and STEM education",
+          "grades": null,
+          "application_required": true,
+          "status": "active",
+          "source": "OCPS charter list"
+        }
+      ],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "part_of": "Orlando Science Charter Schools",
+      "decision_id": "dec-school-48-orlando-science-charter-schools"
+    },
+    {
+      "msid": "480202",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Sunshine High School - Greater Orlando Campus",
+      "type": "charter",
+      "levels": [
+        "MS",
+        "HS"
+      ],
+      "grades": "7-12",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "former_names": [
+        "Sunshine High Charter"
+      ]
+    },
+    {
+      "msid": "480203",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Pinecrest Creek Charter School",
+      "type": "charter",
+      "levels": [
+        "ES"
+      ],
+      "grades": "K-5",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "former_names": [
+        "Pinecrest Academy of Orlando"
+      ],
+      "decision_id": "dec-school-48-pinecrest-academy-of-orlando"
+    },
+    {
+      "msid": "480204",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Renaissance Charter School at Hunter's Creek",
+      "type": "charter",
+      "levels": [
+        "ES",
+        "MS"
+      ],
+      "grades": "K-8",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "480214",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Endeavor Elementary School",
+      "type": "traditional",
+      "levels": [
+        "ES"
+      ],
+      "grades": "PK-5",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "480236",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Eagle's Nest Elementary School",
+      "type": "traditional",
+      "levels": [
+        "ES"
+      ],
+      "grades": "PK-5",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "480238",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Pinecrest Academy Avalon",
+      "type": "charter",
+      "levels": [
+        "ES"
+      ],
+      "grades": "K-5",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "former_names": [
+        "Pinecrest Academy of Orlando"
+      ],
+      "decision_id": "dec-school-48-pinecrest-academy-of-orlando"
+    },
+    {
+      "msid": "480241",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Lake Gem Elementary School",
+      "type": "traditional",
+      "levels": [
+        "ES"
+      ],
+      "grades": "PK-5",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "480261",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Riverdale Elementary School",
+      "type": "traditional",
+      "levels": [
+        "ES"
+      ],
+      "grades": "PK-5",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "480282",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Apopka Middle School",
+      "type": "traditional",
+      "levels": [
+        "MS"
+      ],
+      "grades": "6-8",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Apopka",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "school_display_name": "Apopka Memorial Middle School",
+      "id_evidence": "OCPS's school directory calls it Apopka Memorial Middle (read 2026-12-25)."
+    },
+    {
+      "msid": "480283",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Pinecrest Collegiate Academy",
+      "type": "charter",
+      "levels": [
+        "MS",
+        "HS"
+      ],
+      "grades": "6-12",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "id_evidence": "Florida's grade code says 6-12, as does the federal list of 2023; OCPS's list of charter schools says 6-8 (read 2026-12-25).",
+      "former_names": [
+        "Pinecrest Academy of Orlando"
+      ],
+      "decision_id": "dec-school-48-pinecrest-academy-of-orlando"
+    },
+    {
+      "msid": "480331",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Laureate Park Elementary School",
+      "type": "traditional",
+      "levels": [
+        "ES"
+      ],
+      "grades": "PK-5",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "480395",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Village School",
+      "type": "alternative",
+      "levels": [
+        "ES",
+        "MS",
+        "HS"
+      ],
+      "grades": "4-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "part_of": "Alternative Education Center",
+      "decision_id": "dec-school-48-alternative-education-center"
+    },
+    {
+      "msid": "480401",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Pinewood Elementary School",
+      "type": "traditional",
+      "levels": [
+        "ES"
+      ],
+      "grades": "PK-5",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "480431",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Union Park Elementary School",
+      "type": "traditional",
+      "levels": [
+        "ES"
+      ],
+      "grades": "PK-5",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [
+        {
+          "program_name": "Magnet program",
+          "program_type": "magnet",
+          "focus": "Foreign language",
+          "status": "active",
+          "source": "FLDOE School Verification Report"
+        }
+      ],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "480441",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Devereux Treatment Program",
+      "type": "alternative",
+      "levels": [
+        "ES",
+        "MS",
+        "HS"
+      ],
+      "grades": "K-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "part_of": "Alternative Education Center",
+      "decision_id": "dec-school-48-alternative-education-center"
+    },
+    {
+      "msid": "480510",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Vista Pointe Elementary School",
+      "type": "traditional",
+      "levels": [
+        "ES"
+      ],
+      "grades": "PK-5",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "480520",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Summerlake Elementary School",
+      "type": "traditional",
+      "levels": [
+        "ES"
+      ],
+      "grades": "PK-5",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Winter Garden",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "480791",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Mollie Ray Elementary School",
+      "type": "traditional",
+      "levels": [
+        "ES"
+      ],
+      "grades": "PK-5",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "480961",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Palm Lake Elementary School",
+      "type": "traditional",
+      "levels": [
+        "ES"
+      ],
+      "grades": "K-5",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "481002",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Econ River High Charter School",
+      "type": "charter",
+      "levels": [
+        "MS",
+        "HS"
+      ],
+      "grades": "7-12",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "481003",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Lucious and Emma Nixon Academy Charter School",
+      "type": "charter",
+      "levels": [
+        "ES"
+      ],
+      "grades": "K-5",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "481009",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "BridgePrep Academy Charter School",
+      "type": "charter",
+      "levels": [
+        "ES",
+        "MS"
+      ],
+      "grades": "K-8",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "481010",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Renaissance Charter School at Crown Point",
+      "type": "charter",
+      "levels": [
+        "ES",
+        "MS"
+      ],
+      "grades": "K-8",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Ocoee",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "481013",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "UCP Immersive Learning Academy",
+      "type": "virtual",
+      "levels": [
+        "ES",
+        "MS"
+      ],
+      "grades": "K-8",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [
+        {
+          "program_name": "Fully Inclusive Learning Communities",
+          "program_type": "other",
+          "focus": "Inclusive education for all students including those with disabilities",
+          "grades": null,
+          "application_required": true,
+          "status": "active",
+          "source": "ucpcharter.org"
+        }
+      ],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "id_evidence": "Sources disagree about its grades: Florida's code says K-8, OCPS's list of charter schools 6-12, the school's own page K-5 (www.ucpcharter.org/virtualschool; both read 2026-12-25).",
+      "part_of": "UCP Charter School - Orlando",
+      "decision_id": "dec-school-48-ucp-charter-school-orlando"
+    },
+    {
+      "msid": "481015",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Hamlin Middle School",
+      "type": "traditional",
+      "levels": [
+        "MS"
+      ],
+      "grades": "6-8",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Winter Garden",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "481018",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Mater Academy Narcoossee",
+      "type": "charter",
+      "levels": [
+        "ES",
+        "MS"
+      ],
+      "grades": "K-8",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "481019",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Mater Academy Narcoossee High School",
+      "type": "charter",
+      "levels": [
+        "HS"
+      ],
+      "grades": "9-12",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "481020",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Olympus Academy Charter School",
+      "type": "charter",
+      "levels": [
+        "ES",
+        "MS"
+      ],
+      "grades": "K-8",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "481023",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Sunshine Elementary School",
+      "type": "traditional",
+      "levels": [
+        "ES"
+      ],
+      "grades": "PK-5",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "481024",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Water Spring Elementary School",
+      "type": "traditional",
+      "levels": [
+        "ES"
+      ],
+      "grades": "PK-5",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Winter Garden",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "481025",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Ovation Elementary School",
+      "type": "traditional",
+      "levels": [
+        "ES"
+      ],
+      "grades": "PK-5",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Winter Garden",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "481026",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Kelly Park School",
+      "type": "combination",
+      "levels": [
+        "ES",
+        "MS"
+      ],
+      "grades": "PK-8",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Apopka",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "481081",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "John Young Elementary School",
+      "type": "traditional",
+      "levels": [
+        "ES"
+      ],
+      "grades": "PK-5",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "481141",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Little River Elementary School",
+      "type": "traditional",
+      "levels": [
+        "ES"
+      ],
+      "grades": "PK-5",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "481161",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Village Park Elementary School",
+      "type": "traditional",
+      "levels": [
+        "ES"
+      ],
+      "grades": "K-5",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "481171",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Winegard Elementary School",
+      "type": "traditional",
+      "levels": [
+        "ES"
+      ],
+      "grades": "PK-5",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "481311",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Juvenile Detention Center",
+      "type": "alternative",
+      "levels": [
+        "ES",
+        "MS",
+        "HS"
+      ],
+      "grades": "K-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "official_name": "JUVENILE DETENTION",
+      "part_of": "Alternative Education Center",
+      "decision_id": "dec-school-48-alternative-education-center"
+    },
+    {
+      "msid": "481322",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Panther Lake Elementary School",
+      "type": "traditional",
+      "levels": [
+        "ES"
+      ],
+      "grades": "K-5",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Winter Garden",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "481341",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Southwood Elementary School",
+      "type": "traditional",
+      "levels": [
+        "ES"
+      ],
+      "grades": "PK-5",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "481361",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Phillis Wheatley Elementary School",
+      "type": "traditional",
+      "levels": [
+        "ES"
+      ],
+      "grades": "PK-5",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Apopka",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "former_names": [
+        "Phyllis Wheatley Elementary School"
+      ]
+    },
+    {
+      "msid": "481371",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Sunrise Elementary School",
+      "type": "traditional",
+      "levels": [
+        "ES"
+      ],
+      "grades": "PK-5",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "481441",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Shenandoah Elementary School",
+      "type": "traditional",
+      "levels": [
+        "ES"
+      ],
+      "grades": "PK-5",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "481444",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Luminary Elementary School",
+      "type": "traditional",
+      "levels": [
+        "ES"
+      ],
+      "grades": "K-5",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "481481",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Stonewyck Elementary School",
+      "type": "traditional",
+      "levels": [
+        "ES"
+      ],
+      "grades": "PK-5",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "481482",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Independence Elementary School",
+      "type": "traditional",
+      "levels": [
+        "ES"
+      ],
+      "grades": "K-5",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Winter Garden",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "481521",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Apopka High School",
+      "type": "traditional",
+      "levels": [
+        "HS"
+      ],
+      "grades": "9-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Apopka",
+      "programs": [
+        {
+          "program_name": "Magnet program",
+          "program_type": "magnet",
+          "focus": "Medical",
+          "status": "active",
+          "source": "FLDOE School Verification Report"
+        }
+      ],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "481611",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "William Frangus Elementary School",
+      "type": "traditional",
+      "levels": [
+        "ES"
+      ],
+      "grades": "PK-5",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "481763",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Avalon Middle School",
+      "type": "traditional",
+      "levels": [
+        "MS"
+      ],
+      "grades": "6-8",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "481781",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Innovation Elementary School",
+      "type": "traditional",
+      "levels": [
+        "ES"
+      ],
+      "grades": "K-5",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "481851",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Audubon Park School",
+      "type": "combination",
+      "levels": [
+        "ES",
+        "MS"
+      ],
+      "grades": "PK-8",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "481881",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Washington Shores Primary Learning Center",
+      "type": "traditional",
+      "levels": [
+        "PK"
+      ],
+      "grades": "PK",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "481941",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Wetherbee Elementary School",
+      "type": "traditional",
+      "levels": [
+        "ES"
+      ],
+      "grades": "PK-5",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "485717",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Orange Technical College - AGE and Apprenticeship",
+      "type": "other",
+      "levels": [],
+      "grades": "Adult",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "official_name": "OTC AGE AND APPRENTICESHIP",
+      "former_names": [
+        "CTE Virtual Center"
+      ],
+      "id_note": "Florida gives this ID the district office's address; the program itself may run elsewhere."
+    },
+    {
+      "msid": "485831",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Randall Academy",
+      "type": "alternative",
+      "levels": [
+        "HS"
+      ],
+      "grades": "9-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Apopka",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "part_of": "Alternative Education Center",
+      "decision_id": "dec-school-48-alternative-education-center"
+    },
+    {
+      "msid": "485861",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "Washington Shores Elementary School",
+      "type": "traditional",
+      "levels": [
+        "ES"
+      ],
+      "grades": "K-5",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "487001",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "OCVS Virtual Instruction Program",
+      "type": "virtual",
+      "levels": [
+        "ES",
+        "MS",
+        "HS"
+      ],
+      "grades": "K-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "id_note": "This ID is the virtual program the district runs with an outside provider.",
+      "part_of": "Orange County Virtual School (OCVS)",
+      "decision_id": "dec-school-48-orange-county-virtual-school-ocvs"
+    },
+    {
+      "msid": "487004",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "OCVS Virtual Franchise",
+      "type": "virtual",
+      "levels": [
+        "ES",
+        "MS",
+        "HS"
+      ],
+      "grades": "K-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [
+        {
+          "program_name": "Full-Time Virtual School",
+          "program_type": "other",
+          "focus": "Full-time K-12 virtual instruction; asynchronous learning model",
+          "grades": null,
+          "application_required": true,
+          "status": "active",
+          "source": "OCPS / ocvs.ocps.net"
+        },
+        {
+          "program_name": "OCVS FLEX (Part-Time)",
+          "program_type": "other",
+          "focus": "Part-time supplemental virtual courses; rolling enrollment year-round",
+          "grades": null,
+          "application_required": true,
+          "status": "active",
+          "source": "OCPS / ocvs.ocps.net"
+        }
+      ],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "id_note": "This ID is the district's Florida Virtual School franchise.",
+      "part_of": "Orange County Virtual School (OCVS)",
+      "decision_id": "dec-school-48-orange-county-virtual-school-ocvs"
+    },
+    {
+      "msid": "487006",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "OCVS Virtual Instruction (Course Offerings)",
+      "type": "virtual",
+      "levels": [
+        "ES",
+        "MS",
+        "HS"
+      ],
+      "grades": "K-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "id_note": "This ID is for single online courses the district offers.",
+      "part_of": "Orange County Virtual School (OCVS)",
+      "decision_id": "dec-school-48-orange-county-virtual-school-ocvs"
+    },
+    {
+      "msid": "487023",
+      "district_number": "48",
+      "district_name": "Orange",
+      "school_name": "OCVS Digital Academy",
+      "type": "virtual",
+      "levels": [
+        "ES",
+        "MS",
+        "HS"
+      ],
+      "grades": "K-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Orlando",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "id_note": "This ID is the virtual program the district runs itself.",
+      "part_of": "Orange County Virtual School (OCVS)",
+      "decision_id": "dec-school-48-orange-county-virtual-school-ocvs"
     }
   ]
 }

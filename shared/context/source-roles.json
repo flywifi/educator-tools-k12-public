@@ -1,7 +1,7 @@
 {
   "_comment": "Canonical source-of-truth registry for the teaching domain. For each kind of CLAIM, it says which source is authoritative (and at what rank), and which sources must NOT be used to prove it. The sot_resolver consumes this to pick a winner and to build an auditable decision + minority report. Offline JSON; fill in over time. Edit here (canonical) and run tools/sync_check.py. Prose: shared/context/source-of-truth.md.",
   "version": "0.1.0",
-  "updated": "2026-06-23",
+  "updated": "2026-12-24",
   "compliance_source_ladder": {
     "_comment": "Default ranking for COMPLIANCE/MANDATE claims, highest authority first. Reused by several claim types. Mirrors authority_precedence but for legal/regulatory sources.",
     "order": [
@@ -301,6 +301,37 @@
       ],
       "hard_rule": "On SIS<->local conflict, never auto-merge: raise with the user (which source wins + update local?). Real student data never enters a tracked/committed file.",
       "escalates": true,
+      "status": "seed"
+    },
+    "school_identity": {
+      "proves": "Which Florida public school an entry is: its state school ID (MSID), official name, and whether it is open.",
+      "authoritative_sources": [
+        {
+          "source": "fldoe_msid",
+          "rank": 100,
+          "ref": "FLDOE Master School ID: the School Verification Report (tools/msid_lookup.py --fetch)",
+          "note": "authoritative for the ID, the current official name and open/closed status; it shows current names only"
+        },
+        {
+          "source": "nces_ccd",
+          "rank": 80,
+          "ref": "NCES Common Core of Data school directory, by year (canonical-sources/schools/HARVESTING.md)",
+          "note": "keeps each year's name under the same state school number: the way to find a renamed school"
+        },
+        {
+          "source": "district_site",
+          "rank": 60,
+          "ref": "the district's or the school's own website or directory",
+          "note": "authoritative for the everyday name, campus addresses and whether a program is running; not for the state ID"
+        }
+      ],
+      "must_not_prove_from": [
+        "the 2026-06 seed list alone (it gave no page or date for its IDs, and ten of its entries match no official record)",
+        "a name match that ignores the level (Elementary / Middle / High)",
+        "a grade span or a partial name alone, when several open official schools fit"
+      ],
+      "hard_rule": "Take the ID and the open/closed status from FLDOE's list. Before calling a school missing, look up its old name in the federal lists. When several open official schools fit, assign none and record the alternatives (canonical-sources/schools/school-decisions.json). The ranks are for the ID and the official status; whether a program is running today is for the district's or the school's own site to say.",
+      "escalates": false,
       "status": "seed"
     }
   }

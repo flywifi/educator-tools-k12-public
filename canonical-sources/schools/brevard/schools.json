@@ -1,14 +1,15 @@
 {
-  "_comment": "Brevard County Public Schools (Brevard) school + program index. Compiled from FLDOE MSID, NCES CCD, district website, and public school directories. MSID numbers use district prefix 05 followed by 4-digit school number. Verified=null means the MSID has not been individually confirmed against the FLDOE MSID file. NEVER add student or unconsented staff PII here.",
+  "_comment": "Brevard County Public Schools (Brevard) school + program index. Compiled from FLDOE MSID, NCES CCD, district website, and public school directories. State IDs and open/closed status are checked against FLDOE's list with tools/msid_lookup.py (authority.msid_provenance says when). A DDXXXX placeholder means the school has no single state ID; its id_note says why (schools-model.md). Entries whose source is FLDOE's report take type, levels, grades, charter flag and town from its codes; the tool says when one of the first four changes (FACTS). For other entries it does not compare grade spans, and it never compares towns or programs. NEVER add student or unconsented staff PII here.",
   "district_name": "Brevard County Public Schools",
   "district_number": "05",
   "snapshot": "2026-27",
   "generated": "2026-06-27",
-  "completeness": "partial",
+  "completeness": "complete",
   "authority": {
-    "school_list": "https://www.fldoe.org/accountability/data-sys/school-fin-data/master-school-id-files.stml",
+    "school_list": "https://eds.fldoe.org/EDS/MasterSchoolID/",
     "district_site": "https://www.brevardschools.org/",
-    "note": "MSID is canonical for the school list + open/closed status; Brevard Public Schools website is canonical for magnet/choice programs. District serves Melbourne, Palm Bay, Titusville, Cocoa, Merritt Island, Rockledge, Viera, Satellite Beach, and surrounding communities along the Space Coast."
+    "note": "MSID is canonical for the school list + open/closed status; Brevard Public Schools website is canonical for magnet/choice programs. District serves Melbourne, Palm Bay, Titusville, Cocoa, Merritt Island, Rockledge, Viera, Satellite Beach, and surrounding communities along the Space Coast.",
+    "msid_provenance": "Checked 2026-12-25 against the FLDOE MSID School Verification Report (https://eds.fldoe.org/EDS/MasterSchoolID/ → Downloads) by tools/msid_lookup.py --reconcile: 116 MSIDs verified, 0 listed for review. Every open school Florida lists under this district's number is in this list (HARVESTING.md says what counts)."
   },
   "schools": [
     {
@@ -27,7 +28,7 @@
       "locale": "Titusville",
       "programs": [],
       "source": "FLDOE MSID / NCES CCD",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "050201",
@@ -45,7 +46,7 @@
       "locale": "Cocoa",
       "programs": [],
       "source": "FLDOE MSID / NCES CCD",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "054051",
@@ -63,7 +64,7 @@
       "locale": "Merritt Island",
       "programs": [],
       "source": "FLDOE MSID / NCES CCD",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "051041",
@@ -81,7 +82,8 @@
       "locale": "Cocoa",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25",
+      "official_name": "CAMBRIDGE ELEMENTARY MAGNET SCHOOL"
     },
     {
       "msid": "055031",
@@ -99,7 +101,7 @@
       "locale": "Cape Canaveral",
       "programs": [],
       "source": "FLDOE MSID / NCES CCD",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "050191",
@@ -117,7 +119,7 @@
       "locale": "Cocoa",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "052161",
@@ -132,10 +134,10 @@
       "status": "open",
       "charter": false,
       "title_i": null,
-      "locale": "Cocoa",
+      "locale": "Palm Bay",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "052131",
@@ -150,10 +152,10 @@
       "status": "open",
       "charter": false,
       "title_i": null,
-      "locale": "Titusville",
+      "locale": "Palm Bay",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "050091",
@@ -171,7 +173,7 @@
       "locale": "Titusville",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "053091",
@@ -189,7 +191,7 @@
       "locale": "Melbourne",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "052151",
@@ -204,10 +206,10 @@
       "status": "open",
       "charter": false,
       "title_i": null,
-      "locale": "Melbourne",
+      "locale": "Palm Bay",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "056141",
@@ -225,7 +227,7 @@
       "locale": "Melbourne",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "051051",
@@ -243,7 +245,7 @@
       "locale": "Cocoa",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "050301",
@@ -261,7 +263,7 @@
       "locale": "Cocoa",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "051091",
@@ -279,7 +281,7 @@
       "locale": "Cocoa",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "055021",
@@ -307,7 +309,7 @@
         }
       ],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "056101",
@@ -325,7 +327,7 @@
       "locale": "Melbourne Beach",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "051071",
@@ -353,7 +355,7 @@
         }
       ],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "053061",
@@ -371,7 +373,7 @@
       "locale": "Melbourne",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "056013",
@@ -389,7 +391,7 @@
       "locale": "Satellite Beach",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "050151",
@@ -407,7 +409,7 @@
       "locale": "Titusville",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "056081",
@@ -425,7 +427,7 @@
       "locale": "Indialantic",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "052191",
@@ -443,7 +445,7 @@
       "locale": "Palm Bay",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "054121",
@@ -461,7 +463,7 @@
       "locale": "Merritt Island",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "052111",
@@ -479,7 +481,7 @@
       "locale": "Palm Bay",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "051161",
@@ -497,7 +499,7 @@
       "locale": "Viera",
       "programs": [],
       "source": "FLDOE MSID / NCES CCD",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "052031",
@@ -515,7 +517,7 @@
       "locale": "West Melbourne",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "052041",
@@ -533,7 +535,7 @@
       "locale": "West Melbourne",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "054031",
@@ -551,7 +553,7 @@
       "locale": "Merritt Island",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "056071",
@@ -569,10 +571,10 @@
       "locale": "Indian Harbour Beach",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "056501",
+      "msid": "052081",
       "district_number": "05",
       "district_name": "Brevard",
       "school_name": "Palm Bay Elementary School",
@@ -587,7 +589,7 @@
       "locale": "Palm Bay",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "050181",
@@ -602,10 +604,10 @@
       "status": "open",
       "charter": false,
       "title_i": null,
-      "locale": "Cocoa",
+      "locale": "Mims",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "052061",
@@ -623,7 +625,7 @@
       "locale": "Palm Bay",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "053151",
@@ -641,7 +643,7 @@
       "locale": "Viera",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "052171",
@@ -659,13 +661,13 @@
       "locale": "Palm Bay",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "05XXXX",
+      "msid": "054071",
       "district_number": "05",
       "district_name": "Brevard",
-      "school_name": "Robert Louis Stevenson Elementary School of the Arts",
+      "school_name": "Robert L. Stevenson Elementary School",
       "type": "choice",
       "levels": [
         "ES"
@@ -687,7 +689,9 @@
         }
       ],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25",
+      "school_display_name": "Robert Louis Stevenson Elementary School of the Arts",
+      "id_evidence": "FLDOE report 2026-12-24; federal lists: 05-4071 was ROBERT LOUIS STEVENSON ELEMENTARY SCHOOL OF THE AR(TS) in 2000-2002 (read 2026-12-24; years are school years by their first half)."
     },
     {
       "msid": "053101",
@@ -705,7 +709,7 @@
       "locale": "Melbourne",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "053071",
@@ -723,7 +727,7 @@
       "locale": "Melbourne",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "051131",
@@ -741,7 +745,7 @@
       "locale": "Cocoa",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "056051",
@@ -759,7 +763,7 @@
       "locale": "Satellite Beach",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "053041",
@@ -777,7 +781,7 @@
       "locale": "Melbourne",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "050122",
@@ -805,7 +809,7 @@
         }
       ],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "052221",
@@ -823,7 +827,7 @@
       "locale": "Palm Bay",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "053121",
@@ -841,7 +845,7 @@
       "locale": "Melbourne",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "056061",
@@ -859,7 +863,7 @@
       "locale": "Satellite Beach",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "055012",
@@ -877,7 +881,7 @@
       "locale": "Cocoa Beach",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "054041",
@@ -895,7 +899,7 @@
       "locale": "Merritt Island",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "052121",
@@ -910,10 +914,10 @@
       "status": "open",
       "charter": false,
       "title_i": null,
-      "locale": "Titusville",
+      "locale": "Palm Bay",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "052051",
@@ -931,10 +935,10 @@
       "locale": "Melbourne",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "056540",
+      "msid": "053161",
       "district_number": "05",
       "district_name": "Brevard",
       "school_name": "Viera Elementary School",
@@ -949,10 +953,10 @@
       "locale": "Viera",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "05XXXX",
+      "msid": "052042",
       "district_number": "05",
       "district_name": "Brevard",
       "school_name": "West Melbourne Elementary School for Science",
@@ -977,7 +981,8 @@
         }
       ],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25",
+      "official_name": "W. MELBOURNE ELEMENTARY SCHOOL FOR SCIENCE"
     },
     {
       "msid": "052212",
@@ -992,10 +997,10 @@
       "status": "open",
       "charter": false,
       "title_i": null,
-      "locale": "Cocoa",
+      "locale": "Palm Bay",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "051151",
@@ -1010,10 +1015,10 @@
       "status": "open",
       "charter": false,
       "title_i": null,
-      "locale": "Melbourne",
+      "locale": "Rockledge",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "050141",
@@ -1031,7 +1036,7 @@
       "locale": "Titusville",
       "programs": [],
       "source": "FLDOE MSID / NCES CCD",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "053021",
@@ -1049,7 +1054,7 @@
       "locale": "West Melbourne",
       "programs": [],
       "source": "FLDOE MSID / NCES CCD",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "056012",
@@ -1067,7 +1072,7 @@
       "locale": "Satellite Beach",
       "programs": [],
       "source": "FLDOE MSID / NCES CCD",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "056082",
@@ -1085,7 +1090,7 @@
       "locale": "Indialantic",
       "programs": [],
       "source": "FLDOE MSID / NCES CCD",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "051101",
@@ -1103,7 +1108,7 @@
       "locale": "Rockledge",
       "programs": [],
       "source": "FLDOE MSID / NCES CCD",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "053031",
@@ -1121,10 +1126,11 @@
       "locale": "Melbourne",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25",
+      "school_display_name": "L.B. Johnson Middle School"
     },
     {
-      "msid": "05XXXX",
+      "msid": "050052",
       "district_number": "05",
       "district_name": "Brevard",
       "school_name": "Madison Middle School",
@@ -1149,10 +1155,11 @@
         }
       ],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25",
+      "official_name": "JAMES MADISON MIDDLE SCHOOL"
     },
     {
-      "msid": "05XXXX",
+      "msid": "051081",
       "district_number": "05",
       "district_name": "Brevard",
       "school_name": "McNair Magnet Middle School",
@@ -1177,7 +1184,8 @@
         }
       ],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25",
+      "official_name": "RONALD MCNAIR MAGNET MIDDLE SCHOOL"
     },
     {
       "msid": "052122",
@@ -1195,7 +1203,7 @@
       "locale": "Palm Bay",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "052071",
@@ -1223,7 +1231,7 @@
         }
       ],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "050161",
@@ -1241,7 +1249,7 @@
       "locale": "Titusville",
       "programs": [],
       "source": "FLDOE MSID / NCES CCD",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "052211",
@@ -1259,7 +1267,7 @@
       "locale": "Palm Bay",
       "programs": [],
       "source": "FLDOE MSID / NCES CCD",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "051121",
@@ -1277,7 +1285,7 @@
       "locale": "Cocoa",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "053011",
@@ -1295,7 +1303,7 @@
       "locale": "Melbourne",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "052311",
@@ -1313,7 +1321,7 @@
       "locale": "Palm Bay",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "052011",
@@ -1341,10 +1349,11 @@
         }
       ],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25",
+      "official_name": "MELBOURNE SENIOR HIGH SCHOOL"
     },
     {
-      "msid": "056501",
+      "msid": "052021",
       "district_number": "05",
       "district_name": "Brevard",
       "school_name": "Palm Bay Magnet High School",
@@ -1369,7 +1378,8 @@
         }
       ],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25",
+      "official_name": "PALM BAY MAGNET SENIOR HIGH SCHOOL"
     },
     {
       "msid": "051011",
@@ -1387,7 +1397,8 @@
       "locale": "Rockledge",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25",
+      "official_name": "ROCKLEDGE SENIOR HIGH SCHOOL"
     },
     {
       "msid": "056011",
@@ -1405,7 +1416,8 @@
       "locale": "Satellite Beach",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25",
+      "official_name": "SATELLITE SENIOR HIGH SCHOOL"
     },
     {
       "msid": "050011",
@@ -1423,10 +1435,10 @@
       "locale": "Titusville",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "056540",
+      "msid": "051171",
       "district_number": "05",
       "district_name": "Brevard",
       "school_name": "Viera High School",
@@ -1441,7 +1453,7 @@
       "locale": "Viera",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "055011",
@@ -1470,7 +1482,7 @@
         }
       ],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "054021",
@@ -1489,7 +1501,7 @@
       "locale": "Merritt Island",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "050302",
@@ -1508,7 +1520,7 @@
       "locale": "Cocoa",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "053141",
@@ -1537,7 +1549,7 @@
         }
       ],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "056501",
@@ -1555,7 +1567,7 @@
       "locale": "Palm Bay",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "056523",
@@ -1573,7 +1585,7 @@
       "locale": "Cocoa",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "056540",
@@ -1602,13 +1614,13 @@
         }
       ],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "05XXXX",
+      "msid": "056543",
       "district_number": "05",
       "district_name": "Brevard",
-      "school_name": "Pineapple Cove Classical Academy - Palm Bay",
+      "school_name": "Pineapple Cove Classical Academy",
       "type": "charter",
       "levels": [
         "ES",
@@ -1631,7 +1643,9 @@
         }
       ],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25",
+      "school_display_name": "Pineapple Cove Classical Academy - Palm Bay",
+      "id_evidence": "FLDOE report 2026-12-24; 6162 Minton Rd NW, Palm Bay; the other Palm Bay campus is '... at Lockmar' (056529)."
     },
     {
       "msid": "056554",
@@ -1660,7 +1674,7 @@
         }
       ],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "056508",
@@ -1679,7 +1693,7 @@
       "locale": "Titusville",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "056507",
@@ -1697,7 +1711,7 @@
       "locale": "Palm Bay",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "056511",
@@ -1715,7 +1729,7 @@
       "locale": "West Melbourne",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "056509",
@@ -1730,40 +1744,10 @@
       "status": "open",
       "charter": true,
       "title_i": null,
-      "locale": "Melbourne",
+      "locale": "Palm Bay",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
-    },
-    {
-      "msid": "05XXXX",
-      "district_number": "05",
-      "district_name": "Brevard",
-      "school_name": "Brevard Virtual School",
-      "type": "virtual",
-      "levels": [
-        "ES",
-        "MS",
-        "HS"
-      ],
-      "grades": "K-12",
-      "status": "open",
-      "charter": false,
-      "title_i": null,
-      "locale": "Cocoa",
-      "programs": [
-        {
-          "program_name": "Full-Time Virtual",
-          "program_type": "other",
-          "focus": "Full-time blended online K-12 program powered by FLVS curriculum",
-          "grades": "K-12",
-          "application_required": true,
-          "status": "active",
-          "source": "district website"
-        }
-      ],
-      "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "051025",
@@ -1782,13 +1766,169 @@
       "locale": "Cocoa",
       "programs": [],
       "source": "FLDOE MSID / district website",
-      "verified": null
+      "verified": "2026-12-25",
+      "official_name": "BREVARD COUNTY JUVENILE DETENTION CENTER"
     },
     {
-      "msid": "05XXXX",
+      "msid": "050051",
       "district_number": "05",
       "district_name": "Brevard",
-      "school_name": "Crossover Academy",
+      "school_name": "Oak Park Elementary School",
+      "type": "traditional",
+      "levels": [
+        "ES"
+      ],
+      "grades": "PK-6",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Titusville",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "050082",
+      "district_number": "05",
+      "district_name": "Brevard",
+      "school_name": "Brevard Adult Education at Titusville",
+      "type": "other",
+      "levels": [],
+      "grades": "Adult",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Titusville",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "former_names": [
+        "North Area Adult Education"
+      ]
+    },
+    {
+      "msid": "050089",
+      "district_number": "05",
+      "district_name": "Brevard",
+      "school_name": "Gardendale Separate Day School",
+      "type": "exceptional",
+      "levels": [
+        "ES",
+        "MS",
+        "HS"
+      ],
+      "grades": "K-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Merritt Island",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "former_names": [
+        "Fieldston Preparatory School"
+      ]
+    },
+    {
+      "msid": "050101",
+      "district_number": "05",
+      "district_name": "Brevard",
+      "school_name": "Mims Elementary School",
+      "type": "traditional",
+      "levels": [
+        "ES"
+      ],
+      "grades": "PK-6",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Mims",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "050527",
+      "district_number": "05",
+      "district_name": "Brevard",
+      "school_name": "Brevard County Acceleration Academies",
+      "type": "alternative",
+      "levels": [
+        "MS",
+        "HS"
+      ],
+      "grades": "8-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Viera",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "id_note": "Florida gives this ID the district office's address; the program itself may run elsewhere."
+    },
+    {
+      "msid": "051010",
+      "district_number": "05",
+      "district_name": "Brevard",
+      "school_name": "Brevard Adult Education Online Academy",
+      "type": "other",
+      "levels": [],
+      "grades": "Adult",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Cocoa",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "former_names": [
+        "Central Area Adult Education - Night Program"
+      ]
+    },
+    {
+      "msid": "051012",
+      "district_number": "05",
+      "district_name": "Brevard",
+      "school_name": "Brevard Adult Education at Cocoa",
+      "type": "other",
+      "levels": [],
+      "grades": "Adult",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Cocoa",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "former_names": [
+        "Central Area Adult Education - Day Program"
+      ]
+    },
+    {
+      "msid": "051014",
+      "district_number": "05",
+      "district_name": "Brevard",
+      "school_name": "Brevard County Jail Complex",
+      "type": "alternative",
+      "levels": [
+        "MS",
+        "HS"
+      ],
+      "grades": "5-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Cocoa",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "051018",
+      "district_number": "05",
+      "district_name": "Brevard",
+      "school_name": "South Area Alternative Learning Center",
       "type": "alternative",
       "levels": [
         "MS",
@@ -1798,70 +1938,387 @@
       "status": "open",
       "charter": false,
       "title_i": null,
-      "locale": "Cocoa",
+      "locale": "Melbourne",
       "programs": [],
-      "source": "FLDOE MSID / district website",
-      "verified": null
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
     },
     {
-      "msid": "05XXXX",
+      "msid": "051021",
       "district_number": "05",
       "district_name": "Brevard",
-      "school_name": "Brevard ESE Center - North",
+      "school_name": "Pre-K ESE Services",
       "type": "exceptional",
       "levels": [
-        "ES",
-        "MS",
-        "HS"
+        "PK"
       ],
-      "grades": "PK-12",
+      "grades": "PK",
       "status": "open",
       "charter": false,
       "title_i": null,
-      "locale": "Titusville",
-      "programs": [
-        {
-          "program_name": "Exceptional Student Education",
-          "program_type": "ese",
-          "focus": "Specialized programs for students with disabilities",
-          "grades": "PK-12",
-          "application_required": false,
-          "status": "active",
-          "source": "district website"
-        }
-      ],
-      "source": "FLDOE MSID / district website",
-      "verified": null
+      "locale": "Viera",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "id_note": "Florida gives this ID the district office's address; the program itself may run elsewhere."
     },
     {
-      "msid": "05XXXX",
+      "msid": "051028",
       "district_number": "05",
       "district_name": "Brevard",
-      "school_name": "Brevard ESE Center - South",
+      "school_name": "Devereux Hospital",
       "type": "exceptional",
       "levels": [
         "ES",
         "MS",
         "HS"
       ],
-      "grades": "PK-12",
+      "grades": "K-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Viera",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "051073",
+      "district_number": "05",
+      "district_name": "Brevard",
+      "school_name": "Project Search",
+      "type": "exceptional",
+      "levels": [
+        "HS"
+      ],
+      "grades": "12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Cocoa Beach",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "051141",
+      "district_number": "05",
+      "district_name": "Brevard",
+      "school_name": "Hans Christian Andersen Elementary School",
+      "type": "traditional",
+      "levels": [
+        "ES"
+      ],
+      "grades": "PK-6",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Rockledge",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "052022",
+      "district_number": "05",
+      "district_name": "Brevard",
+      "school_name": "Brevard Adult Education at Palm Bay",
+      "type": "other",
+      "levels": [],
+      "grades": "Adult",
       "status": "open",
       "charter": false,
       "title_i": null,
       "locale": "Melbourne",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "former_names": [
+        "Palm Bay High Adult Education"
+      ]
+    },
+    {
+      "msid": "052072",
+      "district_number": "05",
+      "district_name": "Brevard",
+      "school_name": "Brevard Adult Education at Melbourne",
+      "type": "other",
+      "levels": [],
+      "grades": "Adult",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Melbourne",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "former_names": [
+        "South Area Adult Education"
+      ]
+    },
+    {
+      "msid": "053131",
+      "district_number": "05",
+      "district_name": "Brevard",
+      "school_name": "Longleaf Elementary School",
+      "type": "traditional",
+      "levels": [
+        "ES"
+      ],
+      "grades": "PK-6",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Melbourne",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "053171",
+      "district_number": "05",
+      "district_name": "Brevard",
+      "school_name": "Viera Middle School",
+      "type": "traditional",
+      "levels": [
+        "MS"
+      ],
+      "grades": "7-8",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Viera",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "054011",
+      "district_number": "05",
+      "district_name": "Brevard",
+      "school_name": "Merritt Island High School",
+      "type": "traditional",
+      "levels": [
+        "HS"
+      ],
+      "grades": "9-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Merritt Island",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "054111",
+      "district_number": "05",
+      "district_name": "Brevard",
+      "school_name": "Thomas Jefferson Middle School",
+      "type": "traditional",
+      "levels": [
+        "MS"
+      ],
+      "grades": "7-8",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Merritt Island",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "056515",
+      "district_number": "05",
+      "district_name": "Brevard",
+      "school_name": "Imagine Schools at West Melbourne",
+      "type": "charter",
+      "levels": [
+        "ES",
+        "MS"
+      ],
+      "grades": "K-8",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "West Melbourne",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "056521",
+      "district_number": "05",
+      "district_name": "Brevard",
+      "school_name": "Riverside Charter High School",
+      "type": "charter",
+      "levels": [
+        "MS",
+        "HS"
+      ],
+      "grades": "7-12",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Melbourne",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "056529",
+      "district_number": "05",
+      "district_name": "Brevard",
+      "school_name": "Pineapple Cove Classical Academy at Lockmar",
+      "type": "charter",
+      "levels": [
+        "ES",
+        "MS"
+      ],
+      "grades": "K-8",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Palm Bay",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "056541",
+      "district_number": "05",
+      "district_name": "Brevard",
+      "school_name": "Odyssey Preparatory Charter Academy",
+      "type": "charter",
+      "levels": [
+        "ES"
+      ],
+      "grades": "K-5",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Palm Bay",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "056558",
+      "district_number": "05",
+      "district_name": "Brevard",
+      "school_name": "Pinecrest Academy Space Coast",
+      "type": "charter",
+      "levels": [
+        "ES",
+        "MS"
+      ],
+      "grades": "K-8",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Viera",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "057001",
+      "district_number": "05",
+      "district_name": "Brevard",
+      "school_name": "Brevard Virtual Instruction Program",
+      "type": "virtual",
+      "levels": [
+        "HS"
+      ],
+      "grades": "9-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Cocoa",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "id_note": "This ID is the virtual program the district runs with an outside provider.",
+      "part_of": "Brevard Virtual School",
+      "decision_id": "dec-school-05-brevard-virtual-school"
+    },
+    {
+      "msid": "057004",
+      "district_number": "05",
+      "district_name": "Brevard",
+      "school_name": "Brevard Virtual Franchise",
+      "type": "virtual",
+      "levels": [
+        "ES",
+        "MS",
+        "HS"
+      ],
+      "grades": "K-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Cocoa",
       "programs": [
         {
-          "program_name": "Exceptional Student Education",
-          "program_type": "ese",
-          "focus": "Specialized programs for students with disabilities",
-          "grades": "PK-12",
-          "application_required": false,
+          "program_name": "Full-Time Virtual",
+          "program_type": "other",
+          "focus": "Full-time blended online K-12 program powered by FLVS curriculum",
+          "grades": null,
+          "application_required": true,
           "status": "active",
           "source": "district website"
         }
       ],
-      "source": "FLDOE MSID / district website",
-      "verified": null
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "id_note": "This ID is the district's Florida Virtual School franchise.",
+      "part_of": "Brevard Virtual School",
+      "decision_id": "dec-school-05-brevard-virtual-school"
+    },
+    {
+      "msid": "057006",
+      "district_number": "05",
+      "district_name": "Brevard",
+      "school_name": "Brevard Virtual Instruction (Course Offerings)",
+      "type": "virtual",
+      "levels": [
+        "MS",
+        "HS"
+      ],
+      "grades": "6-12",
+      "status": "closed",
+      "charter": false,
+      "title_i": null,
+      "locale": "Cocoa",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "status_effective": "2023-06-30",
+      "part_of": "Brevard Virtual School",
+      "id_note": "Brevard Virtual School's open IDs are 057004 and 057001."
+    },
+    {
+      "msid": "057023",
+      "district_number": "05",
+      "district_name": "Brevard",
+      "school_name": "Brevard Virtual Eschool",
+      "type": "virtual",
+      "levels": [
+        "ES",
+        "MS"
+      ],
+      "grades": "K-8",
+      "status": "closed",
+      "charter": false,
+      "title_i": null,
+      "locale": "Cocoa",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "status_effective": "2023-06-30",
+      "part_of": "Brevard Virtual School",
+      "id_note": "Brevard Virtual School's open IDs are 057004 and 057001."
     }
   ]
 }

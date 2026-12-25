@@ -219,13 +219,10 @@ def check_mcp() -> dict:
     # fresh clone with no database at all.
     try:
         sys.path.insert(0, str(ROOT / "tools"))
-        from offline_index import drift_report
-        rep = drift_report()
-        why = rep.get("reason") or "sources changed since the manifest was written"
-        out["offline_index_fresh"] = ("yes — sources match the committed manifest"
-                                      if not rep.get("stale") else
-                                      f"NO — {why}; run: python tools/offline_index.py --build "
-                                      f"&& commit index-manifest.json")
+        from offline_index import OLD_DB, fix_hint, freshness
+        fine, line = freshness()
+        out["offline_index_fresh"] = (f"yes — {line}" if fine else f"NO — {line}" if line == OLD_DB else
+                                      f"NO — {line}; {fix_hint('the index is out of date')}")
     except Exception as exc:  # noqa: BLE001 — the doctor reports, it never fails the run
         out["offline_index_fresh"] = f"could not check ({exc.__class__.__name__}: {exc})"
     if os.name == "nt":
@@ -288,8 +285,8 @@ def verdict(rep: dict) -> list[str]:
     if stdlib_missing:
         msgs.append(f"[BLOCKER] Missing stdlib modules: {stdlib_missing} — your Python install is broken; reinstall it.")
     else:
-        msgs.append("[OK] All required stdlib modules present — the save-page->parse->stamp->query "
-                    "workflow needs NOTHING else installed.")
+        msgs.append("[OK] All required stdlib modules present — the school-ID check (msid_lookup.py --fetch, "
+                    "--reconcile) and the queries need NOTHING else installed.")
 
     pythons = rep["all_pythons_found"]
 
@@ -323,7 +320,7 @@ def verdict(rep: dict) -> list[str]:
 
     smoke = rep["smoke"]
     if smoke.get("html_parse_smoke_test", "").startswith("PASS"):
-        msgs.append("[OK] Live smoke test passed — the offline HTML MSID parser works on this machine.")
+        msgs.append("[OK] Live smoke test passed — the MSID parser works on this machine.")
     else:
         msgs.append(f"[CHECK] Smoke test: {smoke.get('html_parse_smoke_test')}")
     return msgs

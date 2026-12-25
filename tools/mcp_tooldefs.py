@@ -18,7 +18,7 @@ clarification back would blow the ~100-400-token budget that is the index's reas
 `limit` is clamped to 1..10 everywhere. Both are asserted by broken-twin self-tests.
 
 EXCLUDED from this surface, by decision (do not add without the MAINTAINER approval gate):
-  offline_index --build       destructive + non-atomic (unlinks the db) — build is a SETUP step
+  offline_index --build       writes the db and the committed manifest — build is a SETUP step
   validate_outputs --promote  writes files
   harvest/crawl/venv tools    network + write surface; never teacher-callable
   shared/cache/cache.py       a redundant second FTS index over the same standards
@@ -84,8 +84,7 @@ def _index_rows(table: str, search_cols: list[str], text: str,
         return offline_index._q(table, search_cols, text, filters, limit)
     except FileNotFoundError:
         return {"error": "index_unavailable",
-                "fix": "run: python3 tools/offline_index.py --build (from a repo clone with "
-                       "canonical-sources/ present)"}
+                "fix": offline_index.fix_hint("there is no index here")}
 
 
 # ------------------------------------------------------------------------------------ handlers
@@ -111,17 +110,24 @@ def _lookup_course_code(args: dict) -> dict:
 
 def _lookup_school(args: dict) -> dict:
     if args.get("private"):
-        rows = _index_rows("private_schools", ["school_name", "head"],
-                           str(args["query"]), [], _clamp_limit(args))
-        label = "private_schools"
+        rows = _index_rows("private_schools", ["school_name", "head"], str(args["query"]), [], 100000)
+        if isinstance(rows, dict):
+            return rows
+        label, more, rows = "private_schools", len(rows) - _clamp_limit(args), rows[:_clamp_limit(args)]
     else:
-        filters = [("district", str(args["district"]))] if args.get("district") else []
-        rows = _index_rows("schools", ["school_name", "locale", "programs"],
-                           str(args["query"]), filters, _clamp_limit(args))
-        label = "schools"
-    if isinstance(rows, dict):
-        return rows
+        import offline_index
+        try:
+            rows, total = offline_index.search_schools(str(args["query"]), str(args.get("district") or ""), _clamp_limit(args))
+        except FileNotFoundError:
+            return {"error": "index_unavailable", "fix": offline_index.fix_hint("there is no index here")}
+        except ValueError as exc:
+            return {"error": "unknown_district", "fix": str(exc)}
+        label, more = "schools", total - len(rows)
     return {"index": label, "count": len(rows), "results": rows,
+            # Say that rows were left out: a teacher whose campus is the sixth must not read "5 schools" as "not listed".
+            **({"more": f"{more} more match: {'' if label == 'private_schools' else 'add the district, '}type more of the name, or raise limit"}
+               if more > 0 else {}),
+            **({"note": "the district filter does not apply to the private-school directory"} if args.get("private") and args.get("district") else {}),
             "advisory": "Public, non-PII school/program data — confirm with the school."}
 
 
@@ -192,8 +198,7 @@ def _index_status(args: dict) -> dict:
         except (sqlite3.Error, OSError) as exc:
             out["error"] = "index_corrupt"
             out["detail"] = f"{exc.__class__.__name__}: {exc}"
-            out["fix"] = ("delete canonical-sources/index/offline.db and run: "
-                          "python3 tools/offline_index.py --build")
+            out["fix"] = offline_index.fix_hint("the index cannot be read")
         finally:
             if conn is not None:
                 conn.close()
@@ -201,10 +206,13 @@ def _index_status(args: dict) -> dict:
             out["drift"] = offline_index.drift_report()
         except Exception as exc:
             out["drift"] = {"error": f"{exc.__class__.__name__}: {exc}"}
+        out["db_current"] = offline_index.db_current()      # False = built from older data than is here
+        if out["db_current"] is False and "error" not in out:
+            out["fix"] = offline_index.fix_hint()
     else:
-        out["fix"] = "run: python3 tools/offline_index.py --build"
-    out["advisory"] = ("If drift shows changed/missing sources, results may be stale — "
-                       "rebuild the index from a current clone.")
+        out["fix"] = offline_index.fix_hint("there is no index here")
+    out["advisory"] = ("If `fix` is there, do what it says. drift.removed lists sources this copy does not "
+                       "carry, which is normal for an installed bundle or pack.")
     return out
 
 
@@ -288,7 +296,7 @@ TOOLS: list[dict] = [
                      "school directory). Public, non-PII data only. " + DATA_NOT_INSTRUCTIONS),
      "inputSchema": _schema({"query": {"type": "string"},
                              "district": {"type": "string",
-                                          "description": "public-school district filter"},
+                                          "description": "public-school district: number or county, e.g. 48 or Orange"},
                              "private": {"type": "boolean",
                                          "description": "search the private-school directory"},
                              "limit": _LIMIT}, ["query"]),
@@ -467,12 +475,21 @@ def self_test() -> int:  # noqa: C901
     conn = sqlite3.connect(fixture_db)
     conn.execute("CREATE TABLE idx_meta (key TEXT, value TEXT)")
     conn.execute("INSERT INTO idx_meta VALUES ('engine','like_fallback')")
+    conn.execute("INSERT INTO idx_meta VALUES ('districts',?)", (json.dumps({"48": ["Orange", "ocps"]}),))
     conn.execute("CREATE TABLE standards (code TEXT, statement TEXT, detail TEXT, "
                  "subject TEXT, grade TEXT)")
     conn.execute("INSERT INTO standards VALUES ('MA.3.FR.1.1','Understand fractions.',"
                  "'CLARIFICATION-MUST-NEVER-LEAK','math','3')")
     conn.execute("CREATE TABLE courses (course_number TEXT, title TEXT)")
     conn.execute("INSERT INTO courses VALUES ('1200310','Algebra 1')")
+    conn.execute("CREATE TABLE schools (msid TEXT, school_name TEXT, status TEXT, aka TEXT, "
+                 "id_note TEXT, district TEXT, locale TEXT, programs TEXT)")
+    conn.execute("INSERT INTO schools VALUES ('480741','Sally Ride Elementary School','open',"
+                 "'Cypress Park Elementary School','','48','Orlando','')")
+    conn.execute("CREATE TABLE private_schools (school_name TEXT, head TEXT, city TEXT)")
+    conn.executemany("INSERT INTO private_schools VALUES (?,'','Orlando')", [("EXAMPLE Academy North",), ("EXAMPLE Academy South",)])
+    conn.execute("INSERT INTO schools VALUES ('481041','Meadow Woods Elementary School',"
+                 "'closed 2026-06-30','','','48','Orlando','')")
     conn.commit(), conn.close()
     real_db = offline_index.DB
     offline_index.DB = fixture_db
@@ -492,6 +509,25 @@ def self_test() -> int:  # noqa: C901
            and _clamp_limit({"limit": "x"}) == 5)
         ck("lookup_course_code works on the fixture",
            call_tool("lookup_course_code", {"query": "Algebra"})["count"] == 1)
+        r = call_tool("lookup_school", {"query": "Cypress Park"})
+        ck("lookup_school finds a school by its FORMER name", r["count"] == 1
+           and r["results"][0]["msid"] == "480741" and "id_note" not in r["results"][0])
+        r = call_tool("lookup_school", {"query": "Meadow Woods"})
+        ck("lookup_school shows a closed school as closed, with the date (empty aka dropped)",
+           r["results"][0]["status"] == "closed 2026-06-30" and "aka" not in r["results"][0])
+        r = call_tool("lookup_school", {"query": "Elementary", "limit": 1})
+        ck("lookup_school says when it left schools out", r["count"] == 1 and r["more"].startswith("1 more")
+           and "more" not in call_tool("lookup_school", {"query": "Elementary"}))
+        r = call_tool("lookup_school", {"query": "EXAMPLE Academy", "private": True, "limit": 1, "district": "48"})
+        ck("...for private schools too, and it says that a district does not apply there", r["count"] == 1
+           and r["more"].startswith("1 more match: type") and "does not apply" in r["note"]
+           and "note" not in call_tool("lookup_school", {"query": "Sally Ride", "district": "48"}))
+        ck("lookup_school takes the district by name, and an unknown one is an error, not zero schools",
+           call_tool("lookup_school", {"query": "Sally Ride", "district": "Orange"})["count"] == 1
+           and call_tool("lookup_school", {"query": "Sally Ride", "district": "Alachua"})["error"] == "unknown_district")
+        r = call_tool("index_status", {})
+        ck("index_status: an index with no record of what it was built from is reported out of date",
+           r["db_current"] is False and ("--build" in r["fix"] or "install it again" in r["fix"]))
         ck("unknown tool -> structured error with the available list",
            "available" in call_tool("frobnicate", {}))
         ck("missing required arg -> structured error",

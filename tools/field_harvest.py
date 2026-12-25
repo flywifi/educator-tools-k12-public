@@ -15,8 +15,8 @@ NO DEPENDENCY HELL — by design:
 
 WHAT IT GATHERS
   1. Environment report (doctor_env.py)                    -> so Claude can spot setup issues
-  2. School MSIDs: ingests saved pages in harvest_inbox/ (+ any live fetch), stamps real FLDOE MSIDs
-     onto all 7 Central FL districts (msid_lookup.py --force)
+  2. School MSIDs: downloads FLDOE's School Verification Report (or uses a copy you put in
+     harvest_inbox/) and checks all 7 Central FL districts against it (msid_lookup.py --reconcile)
   3. Live OCPS/district pages (best-effort, requests+bs4)  -> raw HTML saved for Claude to parse
   4. Coverage summary + change deltas
   5. Packages everything into  tos_update_<timestamp>.zip  -> upload this to Claude
@@ -24,7 +24,7 @@ WHAT IT GATHERS
 USAGE (run from anywhere)
   python field_harvest.py                 # first run builds the venv, then collects + packages
   python field_harvest.py --push          # also git commit+push the refreshed data to the branch
-  python field_harvest.py --inbox-only    # skip live fetches; only ingest saved pages
+  python field_harvest.py --inbox-only    # skip live fetches; use the files already here
   python field_harvest.py --reset-venv    # delete + rebuild the isolated venv
   python field_harvest.py --no-venv       # force stdlib-only mode (no installs)
 """
@@ -173,8 +173,8 @@ LIVE_TARGETS = {
     "ocps_charter_list":     "https://www.ocps.net/current-list-of-charter-schools",
 }
 SAVE_MANUALLY = {
-    "FLDOE Master School ID (all FL schools + MSIDs)":
-        "https://eds.fldoe.org/EDS/MasterSchoolID/Selection.cfm",
+    "FLDOE School Verification Report (every school, with open/closed status)":
+        "https://eds.fldoe.org/EDS/MasterSchoolID/",
 }
 
 
@@ -223,7 +223,7 @@ def _coverage() -> dict:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--push", action="store_true", help="git commit+push refreshed data to the branch")
-    ap.add_argument("--inbox-only", action="store_true", help="skip live fetches; only ingest saved pages")
+    ap.add_argument("--inbox-only", action="store_true", help="skip live fetches; use the files already here")
     ap.add_argument("--no-venv", action="store_true", help="force stdlib-only mode (no venv/installs)")
     ap.add_argument("--reset-venv", action="store_true", help="delete + rebuild the isolated venv")
     ap.add_argument("--with-browser", action="store_true",
@@ -257,38 +257,53 @@ def main(argv=None) -> int:
     say("      saved env.json")
 
     # 2. Live fetches
-    before = _coverage()
+    before, fetched = _coverage(), False
     if not args.inbox_only:
         say("\n[2/5] Live fetch (best-effort, polite, browser UA)")
         for name, url in LIVE_TARGETS.items():
             _fetch(url, raw / f"{name}.html", log)
-        _fetch("https://eds.fldoe.org/EDS/MasterSchoolID/Selection.cfm", raw / "fldoe_msid_live.html", log)
+        rc, _out = _run([sys.executable, str(TOOLS / "msid_lookup.py"), "--fetch"])
+        fetched = rc == 0
+        log.append(f"  [{'OK' if rc == 0 else 'GAP'}]   FLDOE School Verification Report -> .harvest-cache/ "
+                   "(lists staff: never packaged or uploaded)")
         for line in log[-5:]:
             print(line) if line.strip().startswith("[") else None
     else:
         say("\n[2/5] Live fetch skipped (--inbox-only)")
 
     # 3. Ingest + stamp MSIDs
-    say("\n[3/5] Ingest school lists + stamp FLDOE MSIDs")
-    sources = list(INBOX.glob("*.html")) + list(INBOX.glob("*.csv")) + list(INBOX.glob("*.xlsx"))
-    live_msid = raw / "fldoe_msid_live.html"
-    if live_msid.exists() and live_msid.stat().st_size > 50_000:
-        sources.insert(0, live_msid)
+    say("\n[3/5] Check school MSIDs against FLDOE's report")
+    # FLDOE's School Verification Report, the only list that says open or closed: the one fetched in
+    # this run, else the newest copy (cached, or downloaded into the inbox). Other files in the inbox
+    # are ignored. A browser-saved EDS page (.html) lists names only, so it can preview but not write.
+    # msid_lookup stamps the file's own date and refuses one older than the last check.
+    refused = False                            # the check refused the file or could not run: never pushed
+    cached = ROOT / ".harvest-cache" / "msid" / "SchoolVerification.tsv"
+
+    def is_report(f: Path) -> bool:
+        return f.is_file() and f.read_bytes()[:16].lstrip(b"\xef\xbb\xbf").startswith((b"DISTRICT\t", b"DISTRICT,"))
+
+    reports = sorted((f for f in [cached, *INBOX.glob("*")] if is_report(f)), key=lambda f: -f.stat().st_mtime)
+    sources = ([cached] if fetched and cached.exists() else []) + reports + sorted(INBOX.glob("*.html"))
     if not sources:
-        say("      no MSID source found.")
-        say(f"      ACTION: save this page from a browser into  {INBOX}")
+        say("      no MSID source found, so no school ID was checked.")
+        say(f"      ACTION: download this file in a browser into  {INBOX}")
         for label, url in SAVE_MANUALLY.items():
-            say(f"        - {label}\n          {url}   (Ctrl+S -> 'Webpage, HTML Only')")
+            say(f"        - {label}\n          {url}   (Downloads -> 'School Verification Report')")
         say("      then re-run:  python tools/field_harvest.py --inbox-only")
     else:
         src = sources[0]
-        say(f"      MSID source: {src.name}")
+        say(f"      MSID source: {src.name}, from {datetime.fromtimestamp(src.stat().st_mtime):%Y-%m-%d}")
         rc, out = _run([sys.executable, str(TOOLS / "msid_lookup.py"),
-                        "--match", "--district", DISTRICTS, "--apply", "--confirm", "--force",
+                        "--reconcile", "--district", DISTRICTS, "--confirm",
                         "--msid-file", str(src)])
-        for line in out.splitlines():
-            if "District" in line and "matched" in line:
+        for line in out.splitlines():          # the summaries, every change, every school a person must look at
+            if line.startswith(("District ", "  CHANGED", "  STATUS", "  REVIEW", "  NO MATCH",
+                                "  MISSING", "  NOT COUNTED", "  SET ASIDE", "  NOT CHECKED", "  FACTS", "  BLOCKED")):
                 say("      " + line.strip())
+        refused = rc != 0
+        if rc not in (0, 2):
+            say(f"      The check could not run (exit {rc}): " + " / ".join(out.strip().splitlines()[-3:]))
 
     # 4. Coverage
     say("\n[4/5] Coverage")
@@ -315,11 +330,13 @@ def main(argv=None) -> int:
     say(f"DONE.  Upload this file to Claude:\n    {zip_path}")
     say("=" * 68)
 
-    if args.push:
+    if args.push and refused:
+        say("\n[push] SKIPPED: the school check did not pass, and nothing was written (see step 3).")
+    elif args.push:
         say("\n[push] commit + push refreshed data")
         rc, branch = _run(["git", "rev-parse", "--abbrev-ref", "HEAD"])
         branch = branch.strip() or "HEAD"
-        _run(["git", "add", "canonical-sources/schools"])
+        _run(["git", "add", "canonical-sources/schools", "canonical-sources/index/index-manifest.json"])
         rc, out = _run(["git", "commit", "-m", f"data(schools): field harvest {stamp}"])
         if "nothing to commit" in out.lower():
             say("      nothing changed.")

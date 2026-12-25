@@ -11,7 +11,8 @@ it. Stdlib, fully offline.
 ## Pieces
 - **`source-roles.json`** — for each *claim type* (standard_code, course_code, assessment_requirement,
   graduation_promotion_requirement, compliance_mandate, operating_rule, instructional_method,
-  iep_504_requirement, eligibility_scholarship, accreditation_requirement): what proves it, the ranked
+  iep_504_requirement, eligibility_scholarship, accreditation_requirement, school_identity,
+  student_record): what proves it, the ranked
   authoritative sources, and **what must NOT be used to prove it**. Offline data; filled in over time.
 - **`sot_resolver.py`** — `resolve(claim, claim_type, candidates, context)` → a decision record.
 - **`decision.schema.json`** — the decision-record + minority-report contract.

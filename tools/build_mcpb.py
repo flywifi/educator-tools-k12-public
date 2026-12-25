@@ -116,9 +116,12 @@ def stage(root: Path | None = None, staging: Path | None = None,
     for rel in DATA_TREES:
         shutil.copytree(root / rel, staging / rel)
     db = root / INDEX_FILES[0]
-    if not db.exists():  # build from the committed sources so the bundle always carries it
-        subprocess.run([sys.executable, str(root / "tools" / "offline_index.py"), "--build"],
-                       check=True)
+    # Build from the committed sources so the bundle always carries an index, and never an old one: an
+    # existing db can predate the data (--verify exits 1), and a packaged copy cannot rebuild itself.
+    tool = [sys.executable, str(root / "tools" / "offline_index.py")]
+    if not db.exists() or subprocess.run([*tool, "--verify"], capture_output=True).returncode:
+        if subprocess.run([*tool, "--build"]).returncode:          # it says why: sources are missing here
+            raise SystemExit("build_mcpb: no bundle without a complete index (see above)")
     for rel in INDEX_FILES:
         dst = staging / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
@@ -157,6 +160,11 @@ def verify(staging: Path | None = None) -> list[str]:
     if (cfg.get("platform_overrides") or {}).get("win32", {}).get("command") != "python":
         issues.append("no win32 platform override — a bare python3 command cannot start on "
                       "Windows (python.org ships python.exe/py.exe, never python3.exe)")
+    # the staged index must be the one the staged manifest describes
+    probe = subprocess.run([sys.executable, "-c", "import offline_index as o; print(o.db_current())"],
+                           cwd=staging / "tools", capture_output=True, text=True, timeout=120)
+    if probe.stdout.strip() != "True":
+        issues.append(f"staged index does not match its manifest (db_current: {probe.stdout.strip() or 'no answer'})")
     # the staged server must answer over real stdio from INSIDE the staging tree
     probe = subprocess.run([sys.executable, str(staging / "tools" / "mcp_server.py")],
                            input='{"jsonrpc":"2.0","id":1,"method":"tools/list"}\n',

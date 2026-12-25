@@ -1,4 +1,4 @@
-<!-- last_reviewed: 2026-07-15 | owner: index-maintainer -->
+<!-- last_reviewed: 2026-12-25 | owner: index-maintainer -->
 # Offline reference index — zero-token lookups
 
 `tools/offline_index.py` builds a local SQLite **FTS5** index (`offline.db`, a gitignored,
@@ -12,23 +12,23 @@ python3 tools/offline_index.py --verify    # is the index stale vs its sources? 
 python3 tools/offline_index.py --stats     # row counts + token-savings + freshness
 python3 tools/offline_index.py --course "Precalculus Honors"
 python3 tools/offline_index.py --standards "fractions" --grade 3 --subject math
-python3 tools/offline_index.py --school "Boone" --district 48
+python3 tools/offline_index.py --school "Boone" --district 48   # former names match; shows open/closed; also: --district Orange, --school 480111
 python3 tools/offline_index.py --resource SC.5.P.10.1     # CPALMS toolkit links for a standard
 python3 tools/offline_index.py --source assessment        # authoritative data endpoints
 ```
 
 ## What's indexed
 
-| table | rows | source |
-|---|---|---|
-| `standards` | 6,574 | `shared/standards/resources/florida/data/*.json` |
-| `courses` | 4,607 | `canonical-sources/references/fl-course-codes.json` |
-| `schools` | 712 | `canonical-sources/schools/*/schools.json` |
-| `private_schools` | 508 | `canonical-sources/schools/private/*.json` |
-| `toolkit_resources` | 1,445 | `canonical-sources/references/toolkit-content/*.json` + `references/fl-instructional-toolkits.json` (standard → CPALMS link) |
-| `data_sources` | 60 | `canonical-sources/registries/fldoe-data-sources.json` |
+| table | source |
+|---|---|
+| `standards` | `shared/standards/resources/florida/data/*.json` |
+| `courses` | `canonical-sources/references/fl-course-codes.json` |
+| `schools` | `canonical-sources/schools/*/schools.json` |
+| `private_schools` | `canonical-sources/schools/private/*.json` |
+| `toolkit_resources` | `canonical-sources/references/toolkit-content/*.json` + `references/fl-instructional-toolkits.json` (standard → CPALMS link) |
+| `data_sources` | `canonical-sources/registries/fldoe-data-sources.json` |
 
-(Counts are also recorded in `index-manifest.json`; regenerate with `--build` if this table drifts.)
+(How many rows each has: `counts` in `index-manifest.json`, which `--build` writes, or `--stats`.)
 
 ## Token reduction — how it's achieved, and how much
 
@@ -48,7 +48,7 @@ chars/token), against the corpus you would otherwise have to load:
 | lookup | corpus tokens (if loaded) | measured lookup tokens | reduction |
 |---|---|---|---|
 | course code ("Precalculus") | 272,579 | **244** | 99.91% |
-| school ("Boone", district 48) | 93,728 | **95** | 99.90% |
+| school ("Boone", district 48) | over 100,000 | **101** | 99.9% |
 | standards ("fractions", gr 3) | 469,986 | **344** | 99.93% |
 | toolkit resources (SC.5.P.10.1) | 169,368 | **191** | 99.89% |
 | data source ("assessment") | 7,236 | **155** | 97.86% |
@@ -78,12 +78,20 @@ indexed. Three things then keep the db honest:
 2. **The drift guard** (`tools/sync_check.py`, a CI hard gate) fails the build if the index is stale,
    naming the changed files and the one-line fix.
 3. **Producers self-heal:** the tools that regenerate an index source (`parse_fl_standards.py`,
-   `msid_lookup.py --apply`, and the harvest orchestrators) rebuild the index automatically, so the
+   `msid_lookup.py --reconcile --confirm`, and the harvest orchestrators) rebuild the index automatically, so the
    manifest travels with the data change.
+4. **Lookups self-heal:** the db records a fingerprint of the sources it was built from. A lookup
+   (`offline_index.py --school ...`) or the tool server at start-up rebuilds a db that is older than
+   the data beside it, which is what `git pull` leaves behind: new sources, new manifest, old db.
+   `--verify`, `--stats` and the `index_status` tool report that state too. Where files the manifest
+   lists are missing (a bundle, a pack, a sparse checkout) no index is built, by itself or by `--build`,
+   because the db there is the only copy of that data; a lookup says when the two disagree. The bundle
+   and pack builders refresh the db before they copy it, and stop if a source is missing.
 
 **The rule:** after editing any source in the table above, run `python3 tools/offline_index.py
 --build` and **commit `index-manifest.json`** alongside the data change. (Most producers do this for
-you; the guard catches it if something didn't.)
+you; the guard catches it if something didn't.) After removing or renaming a source on purpose, add
+`--drop-missing`: `--build` alone refuses to drop a listed file's data.
 
 ## Maintainer gotchas (learned the hard way — read before changing the index tooling)
 
@@ -112,13 +120,16 @@ you; the guard catches it if something didn't.)
   `sync_check` fails. Do not "soften" this back to a note — that reopens a silent bypass
   (`git rm` the manifest → guard goes quiet).
 - **Producers rebuild non-fatally with a `--no-index` escape hatch.** `parse_fl_standards.py`,
-  `msid_lookup.py --apply`, and the harvest tools rebuild after writing a source. `--no-index`
+  `msid_lookup.py --reconcile --confirm`, and the harvest tools rebuild after writing a source. `--no-index`
   skips it (for parse-only runs) — but then YOU must rebuild + commit the manifest, or CI reddens.
   A build hiccup only warns; it never fails the producer.
-- **`--build` is destructive + non-atomic:** it `unlink`s and fully recreates `offline.db`, and
-  `write_text` on the manifest isn't atomic. A crash mid-build leaves a partial db (fine — it's
-  regenerable) and an *unchanged* manifest (write happens only after a clean build), so `--verify`
-  correctly still reports stale. Don't move `write_manifest()` inside the build's `try` block.
-- **"index fresh" ≠ "db exists."** `--verify` checks sources-vs-manifest, not the db. On a fresh
-  clone it can say fresh before any `--build`; the query path still errors `index not built` until
-  you build. This is intended.
+- **Every build goes through `_swap_in()`:** it writes `offline.new.<pid>.db` and moves it over
+  `offline.db` when it is finished. Never write `offline.db` in place: a lookup that runs meanwhile takes
+  a half-written file for an old index and swaps its own over it, which wrecked both. A crash mid-build
+  leaves the old db and an *unchanged* manifest (written only after a clean build), so `--verify`
+  correctly still reports stale.
+- **The source hashes are taken before the first source is read**, and go into both the db and the
+  manifest. Taken afterwards, a file that changed during the build was recorded as indexed when it wasn't.
+- **"index fresh" ≠ "db exists."** `--verify` compares the sources with the manifest, and the db with
+  the sources when there is a db. On a fresh clone it can say fresh before any `--build`; the query path
+  still errors `index not built` until you build. This is intended.

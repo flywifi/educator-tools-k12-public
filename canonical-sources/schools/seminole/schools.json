@@ -1,15 +1,16 @@
 {
-  "_comment": "Seminole County Public Schools (SCPS) school + program index. Built from FLDOE MSID data, NCES CCD, SCPS district site, and public school directories. MSID numbers use the FLDOE convention (district 59 + 4-digit school number); where the exact MSID could not be confirmed from FLDOE data, the value is marked best-effort and verified is null. NEVER add student or unconsented staff PII here.",
+  "_comment": "Seminole County Public Schools (SCPS) school + program index. Built from FLDOE MSID data, NCES CCD, SCPS district site, and public school directories. State IDs and open/closed status are checked against FLDOE's list with tools/msid_lookup.py (authority.msid_provenance says when). A DDXXXX placeholder means the school has no single state ID; its id_note says why (schools-model.md). Entries whose source is FLDOE's report take type, levels, grades, charter flag and town from its codes; the tool says when one of the first four changes (FACTS). For other entries it does not compare grade spans, and it never compares towns or programs. NEVER add student or unconsented staff PII here.",
   "district_name": "Seminole County Public Schools",
   "district_number": "59",
   "snapshot": "2026-27",
   "generated": "2026-06-27",
-  "completeness": "partial",
+  "completeness": "complete",
   "authority": {
-    "school_list": "https://www.fldoe.org/accountability/data-sys/school-fin-data/master-school-id-files.stml",
+    "school_list": "https://eds.fldoe.org/EDS/MasterSchoolID/",
     "district_site": "https://www.scps.k12.fl.us",
     "nces_district": "https://nces.ed.gov/ccd/districtsearch/district_detail.asp?ID2=1201710",
-    "note": "MSID is canonical for the school list + open/closed status; SCPS website is canonical for magnet/choice programs and school branding."
+    "note": "MSID is canonical for the school list + open/closed status; SCPS website is canonical for magnet/choice programs and school branding.",
+    "msid_provenance": "Checked 2026-12-25 against the FLDOE MSID School Verification Report (https://eds.fldoe.org/EDS/MasterSchoolID/ → Downloads) by tools/msid_lookup.py --reconcile: 77 MSIDs verified, 0 listed for review. Every open school Florida lists under this district's number is in this list (HARVESTING.md says what counts)."
   },
   "schools": [
     {
@@ -28,7 +29,7 @@
       "locale": "Altamonte Springs",
       "programs": [],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "590031",
@@ -46,7 +47,7 @@
       "locale": "Altamonte Springs",
       "programs": [],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "590801",
@@ -64,7 +65,7 @@
       "locale": "Sanford",
       "programs": [],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "590441",
@@ -82,7 +83,7 @@
       "locale": "Oviedo",
       "programs": [],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "590202",
@@ -100,7 +101,7 @@
       "locale": "Casselberry",
       "programs": [],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "590821",
@@ -118,7 +119,7 @@
       "locale": "Lake Mary",
       "programs": [],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "590531",
@@ -136,7 +137,7 @@
       "locale": "Winter Park",
       "programs": [],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "590041",
@@ -154,7 +155,7 @@
       "locale": "Fern Park",
       "programs": [],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "590111",
@@ -172,7 +173,7 @@
       "locale": "Oviedo",
       "programs": [],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "590502",
@@ -190,7 +191,7 @@
       "locale": "Altamonte Springs",
       "programs": [],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "590051",
@@ -208,7 +209,7 @@
       "locale": "Geneva",
       "programs": [],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "590271",
@@ -236,10 +237,10 @@
         }
       ],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "59XXXX",
+      "msid": "590021",
       "district_number": "59",
       "district_name": "Seminole",
       "school_name": "Hamilton Elementary School of Engineering and Technology",
@@ -264,7 +265,8 @@
         }
       ],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25",
+      "official_name": "HAMILTON ELEMENTARY SCHOOL"
     },
     {
       "msid": "590691",
@@ -282,7 +284,7 @@
       "locale": "Lake Mary",
       "programs": [],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "590331",
@@ -300,10 +302,10 @@
       "locale": "Winter Springs",
       "programs": [],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "59XXXX",
+      "msid": "590521",
       "district_number": "59",
       "district_name": "Seminole",
       "school_name": "Idyllwilde Elementary Future Ready Academy",
@@ -328,7 +330,8 @@
         }
       ],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25",
+      "official_name": "IDYLLWILDE ELEMENTARY SCHOOL"
     },
     {
       "msid": "590661",
@@ -346,7 +349,7 @@
       "locale": "Winter Springs",
       "programs": [],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "590081",
@@ -364,7 +367,7 @@
       "locale": "Lake Mary",
       "programs": [],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "590601",
@@ -382,7 +385,7 @@
       "locale": "Altamonte Springs",
       "programs": [],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "590131",
@@ -400,7 +403,7 @@
       "locale": "Oviedo",
       "programs": [],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "590121",
@@ -418,7 +421,7 @@
       "locale": "Winter Springs",
       "programs": [],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "590091",
@@ -436,10 +439,10 @@
       "locale": "Longwood",
       "programs": [],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "59XXXX",
+      "msid": "590301",
       "district_number": "59",
       "district_name": "Seminole",
       "school_name": "Midway Elementary School of the Arts",
@@ -464,7 +467,8 @@
         }
       ],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25",
+      "official_name": "MIDWAY ELEMENTARY SCHOOL"
     },
     {
       "msid": "590701",
@@ -482,10 +486,10 @@
       "locale": "Oviedo",
       "programs": [],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "59XXXX",
+      "msid": "590141",
       "district_number": "59",
       "district_name": "Seminole",
       "school_name": "Pine Crest Elementary School of Innovation",
@@ -510,7 +514,8 @@
         }
       ],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25",
+      "official_name": "PINE CREST ELEMENTARY SCHOOL"
     },
     {
       "msid": "590361",
@@ -528,7 +533,7 @@
       "locale": "Winter Springs",
       "programs": [],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "590511",
@@ -546,7 +551,7 @@
       "locale": "Casselberry",
       "programs": [],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "590581",
@@ -564,7 +569,7 @@
       "locale": "Longwood",
       "programs": [],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "590401",
@@ -582,7 +587,7 @@
       "locale": "Altamonte Springs",
       "programs": [],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "590681",
@@ -600,7 +605,7 @@
       "locale": "Oviedo",
       "programs": [],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "590611",
@@ -618,7 +623,7 @@
       "locale": "Casselberry",
       "programs": [],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "590651",
@@ -636,10 +641,10 @@
       "locale": "Longwood",
       "programs": [],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "59XXXX",
+      "msid": "590811",
       "district_number": "59",
       "district_name": "Seminole",
       "school_name": "Wicklow Elementary School for Global Pathways",
@@ -664,7 +669,8 @@
         }
       ],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25",
+      "official_name": "WICKLOW ELEMENTARY SCHOOL"
     },
     {
       "msid": "590231",
@@ -682,7 +688,7 @@
       "locale": "Sanford",
       "programs": [],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "590391",
@@ -700,7 +706,7 @@
       "locale": "Winter Springs",
       "programs": [],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "590591",
@@ -718,7 +724,7 @@
       "locale": "Longwood",
       "programs": [],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "590671",
@@ -736,7 +742,7 @@
       "locale": "Lake Mary",
       "programs": [],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "590711",
@@ -754,7 +760,7 @@
       "locale": "Winter Springs",
       "programs": [],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "590291",
@@ -772,10 +778,10 @@
       "locale": "Oviedo",
       "programs": [],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "59XXXX",
+      "msid": "590721",
       "district_number": "59",
       "district_name": "Seminole",
       "school_name": "Lawton Chiles Middle School",
@@ -790,7 +796,8 @@
       "locale": "Oviedo",
       "programs": [],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25",
+      "official_name": "CHILES MIDDLE SCHOOL"
     },
     {
       "msid": "590731",
@@ -808,7 +815,7 @@
       "locale": "Lake Mary",
       "programs": [],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "590182",
@@ -845,7 +852,7 @@
         }
       ],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "590101",
@@ -873,7 +880,7 @@
         }
       ],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "590621",
@@ -891,7 +898,7 @@
       "locale": "Longwood",
       "programs": [],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "590151",
@@ -919,13 +926,13 @@
         }
       ],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "59XXXX",
+      "msid": "590201",
       "district_number": "59",
       "district_name": "Seminole",
-      "school_name": "South Seminole Academy of Leadership, Law and Advanced Studies",
+      "school_name": "South Seminole Middle School",
       "type": "magnet",
       "levels": [
         "MS"
@@ -956,7 +963,12 @@
         }
       ],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25",
+      "school_display_name": "South Seminole Academy of Career Exploration",
+      "former_names": [
+        "South Seminole Academy of Leadership, Law and Advanced Studies"
+      ],
+      "id_evidence": "FLDOE report 2026-12-24; same address, 101 S Winter Park Dr, Casselberry; the district's magnet list uses the display name."
     },
     {
       "msid": "590501",
@@ -974,7 +986,7 @@
       "locale": "Altamonte Springs",
       "programs": [],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "590541",
@@ -992,7 +1004,7 @@
       "locale": "Oviedo",
       "programs": [],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "590251",
@@ -1029,7 +1041,7 @@
         }
       ],
       "source": "FLDOE MSID / SCPS website / NCES 120171002533",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "590931",
@@ -1057,7 +1069,7 @@
         }
       ],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "590491",
@@ -1085,7 +1097,7 @@
         }
       ],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "590551",
@@ -1113,10 +1125,10 @@
         }
       ],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "590081",
+      "msid": "590071",
       "district_number": "59",
       "district_name": "Seminole",
       "school_name": "Lake Mary High School",
@@ -1141,7 +1153,7 @@
         }
       ],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "590431",
@@ -1169,7 +1181,7 @@
         }
       ],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "590421",
@@ -1197,7 +1209,7 @@
         }
       ],
       "source": "FLDOE MSID / SCPS website / NCES 120171001886",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "590181",
@@ -1234,7 +1246,7 @@
         }
       ],
       "source": "FLDOE MSID / SCPS website / NCES 120171001872",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "59XXXX",
@@ -1252,10 +1264,12 @@
       "locale": "Sanford",
       "programs": [],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": null,
+      "id_note": "A campus of Seminole High (590181), at 21 Lakeview Dr, Sanford; no state ID of its own.",
+      "decision_id": "dec-school-59-seminole-high-school-9th-grade-center"
     },
     {
-      "msid": "590391",
+      "msid": "590911",
       "district_number": "59",
       "district_name": "Seminole",
       "school_name": "Winter Springs High School",
@@ -1289,7 +1303,7 @@
         }
       ],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "59XXXX",
@@ -1326,7 +1340,9 @@
         }
       ],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": null,
+      "id_note": "A program at Seminole High's 9th Grade Center; no state ID of its own (Seminole High is 590181).",
+      "decision_id": "dec-school-59-psi-high-problem-solving-incubator"
     },
     {
       "msid": "590311",
@@ -1354,10 +1370,11 @@
         }
       ],
       "source": "FLDOE MSID / SCPS website / NCES 120171001883",
-      "verified": null
+      "verified": "2026-12-25",
+      "school_display_name": "Endeavor Center"
     },
     {
-      "msid": "59XXXX",
+      "msid": "599224",
       "district_number": "59",
       "district_name": "Seminole",
       "school_name": "SCPS Consequence Unit (Eugene Gregory Memorial Youth Academy)",
@@ -1382,35 +1399,8 @@
         }
       ],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
-    },
-    {
-      "msid": "597023",
-      "district_number": "59",
-      "district_name": "Seminole",
-      "school_name": "Seminole County Virtual School",
-      "type": "virtual",
-      "levels": [
-        "combo"
-      ],
-      "grades": "K-12",
-      "status": "open",
-      "charter": false,
-      "title_i": null,
-      "locale": "Lake Mary",
-      "programs": [
-        {
-          "program_name": "Full-Time Virtual Instruction",
-          "program_type": "virtual",
-          "focus": "Online K-12 instruction",
-          "grades": "K-12",
-          "application_required": true,
-          "status": "active",
-          "source": "SCPS website / NCES 120171007703"
-        }
-      ],
-      "source": "FLDOE MSID / SCPS website / NCES",
-      "verified": null
+      "verified": "2026-12-25",
+      "official_name": "SCPS CONSEQUENCE UNIT"
     },
     {
       "msid": "599229",
@@ -1428,7 +1418,8 @@
       "locale": "Winter Springs",
       "programs": [],
       "source": "FLDOE MSID / SCPS website / NCES 120171003803",
-      "verified": null
+      "verified": "2026-12-25",
+      "official_name": "CHOICES IN LEARNING CHARTER"
     },
     {
       "msid": "599236",
@@ -1457,7 +1448,7 @@
         }
       ],
       "source": "FLDOE MSID / SCPS website / NCES",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "599255",
@@ -1486,13 +1477,14 @@
         }
       ],
       "source": "FLDOE MSID / SCPS website / NCES",
-      "verified": null
+      "verified": "2026-12-25",
+      "official_name": "GALILEO SCHOOL FOR GIFTED LEARNING SKYWAY"
     },
     {
-      "msid": "59XXXX",
+      "msid": "599233",
       "district_number": "59",
       "district_name": "Seminole",
-      "school_name": "Galileo School for Gifted Learning - Riverbend Campus",
+      "school_name": "Galileo School for Gifted Learning",
       "type": "charter",
       "levels": [
         "ES",
@@ -1515,7 +1507,9 @@
         }
       ],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25",
+      "school_display_name": "Galileo School for Gifted Learning - Riverbend Campus",
+      "id_evidence": "FLDOE report 2026-12-24; same address, 3900 E State Road 46, Sanford (district directory)."
     },
     {
       "msid": "599228",
@@ -1543,7 +1537,8 @@
         }
       ],
       "source": "FLDOE MSID / SCPS website",
-      "verified": null
+      "verified": "2026-12-25",
+      "official_name": "UCP SEMINOLE CHILD DEVELOPMENT"
     },
     {
       "msid": "599263",
@@ -1571,7 +1566,273 @@
         }
       ],
       "source": "FLDOE MSID / public school directories",
-      "verified": null
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "590171",
+      "district_number": "59",
+      "district_name": "Seminole",
+      "school_name": "Walker Elementary School",
+      "type": "traditional",
+      "levels": [
+        "ES"
+      ],
+      "grades": "PK-5",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Chuluota",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "590571",
+      "district_number": "59",
+      "district_name": "Seminole",
+      "school_name": "Journeys Academy",
+      "type": "alternative",
+      "levels": [
+        "ES",
+        "MS",
+        "HS"
+      ],
+      "grades": "1-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Sanford",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "597001",
+      "district_number": "59",
+      "district_name": "Seminole",
+      "school_name": "Seminole Virtual Instruction Program (SVIP)",
+      "type": "virtual",
+      "levels": [
+        "ES",
+        "MS",
+        "HS"
+      ],
+      "grades": "K-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Sanford",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "id_note": "This ID is the virtual program the district runs with an outside provider.",
+      "part_of": "Seminole County Virtual School",
+      "decision_id": "dec-school-59-seminole-county-virtual-school"
+    },
+    {
+      "msid": "597004",
+      "district_number": "59",
+      "district_name": "Seminole",
+      "school_name": "Seminole County Virtual School (Franchise)",
+      "type": "virtual",
+      "levels": [
+        "ES",
+        "MS",
+        "HS"
+      ],
+      "grades": "K-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Lake Mary",
+      "programs": [
+        {
+          "program_name": "Full-Time Virtual Instruction",
+          "program_type": "other",
+          "focus": "Online K-12 instruction",
+          "grades": null,
+          "application_required": true,
+          "status": "active",
+          "source": "SCPS website / NCES 120171007703"
+        }
+      ],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "official_name": "A SEMINOLE COUNTY VIRTUAL SCHOOL",
+      "id_evidence": "The federal lists had it as Seminole County Virtual Franchise (SCVS) in 2011-2023, and the federal number the 2026-06 list gave for the school (120171007703) is this ID's.",
+      "former_names": [
+        "Seminole County Virtual Franchise (SCVS)"
+      ],
+      "id_note": "This ID is the district's Florida Virtual School franchise.",
+      "part_of": "Seminole County Virtual School",
+      "decision_id": "dec-school-59-seminole-county-virtual-school"
+    },
+    {
+      "msid": "597023",
+      "district_number": "59",
+      "district_name": "Seminole",
+      "school_name": "Seminole County Virtual School (District Program)",
+      "type": "virtual",
+      "levels": [
+        "ES",
+        "MS",
+        "HS"
+      ],
+      "grades": "K-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Lake Mary",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "official_name": "A SEMINOLE COUNTY VIRTUAL SCHOOL",
+      "id_evidence": "7023 is Florida's number for the virtual program a district runs itself.",
+      "former_names": [
+        "Seminole Academy of Digital Learning"
+      ],
+      "id_note": "This ID is the virtual program the district runs itself.",
+      "part_of": "Seminole County Virtual School",
+      "decision_id": "dec-school-59-seminole-county-virtual-school"
+    },
+    {
+      "msid": "599207",
+      "district_number": "59",
+      "district_name": "Seminole",
+      "school_name": "Hospital Homebound Program",
+      "type": "exceptional",
+      "levels": [
+        "ES",
+        "MS",
+        "HS"
+      ],
+      "grades": "PK-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Sanford",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "id_note": "Florida gives this ID the district office's address; the program itself may run elsewhere."
+    },
+    {
+      "msid": "599218",
+      "district_number": "59",
+      "district_name": "Seminole",
+      "school_name": "TAPP Childcare Center",
+      "type": "traditional",
+      "levels": [
+        "PK"
+      ],
+      "grades": "PK",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Sanford",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "id_note": "Florida gives this ID the district office's address; the program itself may run elsewhere."
+    },
+    {
+      "msid": "599225",
+      "district_number": "59",
+      "district_name": "Seminole",
+      "school_name": "John Polk Alternative School",
+      "type": "alternative",
+      "levels": [
+        "MS",
+        "HS"
+      ],
+      "grades": "6-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Sanford",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "599234",
+      "district_number": "59",
+      "district_name": "Seminole",
+      "school_name": "Seminole County Detention Center",
+      "type": "alternative",
+      "levels": [
+        "ES",
+        "MS",
+        "HS"
+      ],
+      "grades": "4-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Sanford",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "599235",
+      "district_number": "59",
+      "district_name": "Seminole",
+      "school_name": "SCPS Early Learning Center",
+      "type": "traditional",
+      "levels": [
+        "PK"
+      ],
+      "grades": "PK",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Sanford",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "599705",
+      "district_number": "59",
+      "district_name": "Seminole",
+      "school_name": "Contracted Services",
+      "type": "exceptional",
+      "levels": [
+        "ES"
+      ],
+      "grades": "PK-5",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Sanford",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "id_note": "Florida gives this ID the district office's address; the program itself may run elsewhere."
+    },
+    {
+      "msid": "597006",
+      "district_number": "59",
+      "district_name": "Seminole",
+      "school_name": "Seminole County Virtual School (Course Offerings)",
+      "type": "virtual",
+      "levels": [
+        "MS",
+        "HS"
+      ],
+      "grades": "6-12",
+      "status": "closed",
+      "charter": false,
+      "title_i": null,
+      "locale": "Sanford",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "status_effective": "2025-07-23",
+      "official_name": "A SEMINOLE COUNTY VIRTUAL SCHOOL",
+      "part_of": "Seminole County Virtual School",
+      "id_note": "The open IDs with this name are 597004 (franchise) and 597023 (district program)."
     }
   ]
 }

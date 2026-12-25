@@ -1,15 +1,16 @@
 {
-  "_comment": "Polk County Public Schools school + program index. SEED DATA — compiled from web research of the FLDOE MSID database, NCES Common Core of Data (NCES district ID 1201590), and the official Polk County Schools website (polkschoolsfl.com). MSIDs use the '53XXXX' pattern (district 53 + 4-digit school number); where the exact 4-digit school number was not confirmed via FLDOE MSID, a placeholder 'XXXX' suffix is used. Open/close status and program details must be verified against the FLDOE MSID authority before any reliance. NEVER add student or unconsented staff PII here.",
+  "_comment": "Polk County Public Schools school + program index. Compiled from web research of the FLDOE MSID database, NCES Common Core of Data (NCES district ID 1201590), and the official Polk County Schools website (polkschoolsfl.com). State IDs and open/closed status are checked against FLDOE's list with tools/msid_lookup.py (authority.msid_provenance says when). A DDXXXX placeholder means the school has no single state ID; its id_note says why (schools-model.md). Entries whose source is FLDOE's report take type, levels, grades, charter flag and town from its codes; the tool says when one of the first four changes (FACTS). For other entries it does not compare grade spans, and it never compares towns or programs. NEVER add student or unconsented staff PII here.",
   "district_name": "Polk County Public Schools",
   "district_number": "53",
   "snapshot": "2026-27",
   "generated": "2026-06-28",
-  "completeness": "partial",
+  "completeness": "complete",
   "authority": {
     "school_list": "FLDOE MSID + Polk County Schools website",
     "district_site": "https://www.polkschoolsfl.com",
     "nces_district_id": "1201590",
-    "note": "MSID is canonical for the school list + open/closed status. Polk County is Florida district 53, the 6th-largest district in the state with 165+ schools. Key cities: Lakeland, Winter Haven, Bartow (county seat), Haines City, Lake Wales, Auburndale, Mulberry, Davenport, Frostproof, Fort Meade, Eagle Lake, Lake Alfred, Dundee, Poinciana."
+    "note": "MSID is canonical for the school list + open/closed status. Polk County is Florida district 53, the 6th-largest district in the state with 165+ schools. Key cities: Lakeland, Winter Haven, Bartow (county seat), Haines City, Lake Wales, Auburndale, Mulberry, Davenport, Frostproof, Fort Meade, Eagle Lake, Lake Alfred, Dundee, Poinciana.",
+    "msid_provenance": "Checked 2026-12-25 against the FLDOE MSID School Verification Report (https://eds.fldoe.org/EDS/MasterSchoolID/ → Downloads) by tools/msid_lookup.py --reconcile: 171 MSIDs verified, 0 listed for review. Every open school Florida lists under this district's number is in this list (HARVESTING.md says what counts)."
   },
   "schools": [
     {
@@ -25,10 +26,10 @@
       "status": "open",
       "charter": false,
       "title_i": null,
-      "locale": "Lakeland",
+      "locale": "Haines City",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "530851",
@@ -46,7 +47,7 @@
       "locale": "Auburndale",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "530941",
@@ -64,7 +65,7 @@
       "locale": "Bartow",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "531921",
@@ -82,7 +83,8 @@
       "locale": "Frostproof",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25",
+      "official_name": "FROSTPROOF BEN HILL GRIFFIN, JR ELEMENTARY SCHOOL"
     },
     {
       "msid": "530391",
@@ -100,7 +102,7 @@
       "locale": "Haines City",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "530061",
@@ -118,7 +120,7 @@
       "locale": "Lakeland",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "530933",
@@ -136,7 +138,7 @@
       "locale": "Winter Haven",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "531841",
@@ -154,10 +156,10 @@
       "locale": "Lakeland",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "53XXXX",
+      "msid": "531032",
       "district_number": "53",
       "district_name": "Polk",
       "school_name": "Citrus Ridge: A Civics Academy",
@@ -182,7 +184,7 @@
         }
       ],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "531811",
@@ -200,7 +202,7 @@
       "locale": "Auburndale",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "530081",
@@ -218,7 +220,7 @@
       "locale": "Lakeland",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "530091",
@@ -246,7 +248,7 @@
         }
       ],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "530101",
@@ -264,7 +266,7 @@
       "locale": "Lakeland",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "531421",
@@ -282,7 +284,7 @@
       "locale": "Babson Park",
       "programs": [],
       "source": "Lake Wales Charter Schools / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "530925",
@@ -300,7 +302,7 @@
       "locale": "Davenport",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "530131",
@@ -318,10 +320,10 @@
       "locale": "Lakeland",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "53XXXX",
+      "msid": "531851",
       "district_number": "53",
       "district_name": "Polk",
       "school_name": "Dr. N.E. Roberts Elementary School",
@@ -336,7 +338,7 @@
       "locale": "Lakeland",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "531781",
@@ -354,7 +356,8 @@
       "locale": "Dundee",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25",
+      "official_name": "DUNDEE ELEMENTARY ACADEMY"
     },
     {
       "msid": "531701",
@@ -372,7 +375,7 @@
       "locale": "Eagle Lake",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "531451",
@@ -390,7 +393,7 @@
       "locale": "Lakeland",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "530961",
@@ -408,13 +411,13 @@
       "locale": "Bartow",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "530601",
       "district_number": "53",
       "district_name": "Polk",
-      "school_name": "Fred G. Garner Elementary School",
+      "school_name": "Fred G. Garner Academy",
       "type": "traditional",
       "levels": [
         "ES"
@@ -426,7 +429,11 @@
       "locale": "Winter Haven",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25",
+      "former_names": [
+        "Fred G. Garner Elementary School"
+      ],
+      "id_evidence": "FLDOE report 2026-12-24: same ID, renamed."
     },
     {
       "msid": "531711",
@@ -444,7 +451,7 @@
       "locale": "Winter Haven",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "530981",
@@ -456,13 +463,14 @@
         "ES"
       ],
       "grades": "PK-5",
-      "status": "open",
+      "status": "closed",
       "charter": false,
       "title_i": null,
       "locale": "Bartow",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25",
+      "status_effective": "2018-06-30"
     },
     {
       "msid": "531061",
@@ -480,7 +488,7 @@
       "locale": "Highland City",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "531281",
@@ -498,7 +506,7 @@
       "locale": "Lakeland",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "531361",
@@ -516,7 +524,7 @@
       "locale": "Lake Wales",
       "programs": [],
       "source": "Lake Wales Charter Schools / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "531362",
@@ -534,7 +542,7 @@
       "locale": "Davenport",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "530611",
@@ -552,13 +560,13 @@
       "locale": "Winter Haven",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "531751",
       "district_number": "53",
       "district_name": "Polk",
-      "school_name": "James E. Stephens Elementary School",
+      "school_name": "James E. Stephens Academy",
       "type": "traditional",
       "levels": [
         "ES"
@@ -570,7 +578,11 @@
       "locale": "Bartow",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25",
+      "former_names": [
+        "James E. Stephens Elementary School"
+      ],
+      "id_evidence": "FLDOE report 2026-12-24: same ID, renamed."
     },
     {
       "msid": "531401",
@@ -588,7 +600,8 @@
       "locale": "Lake Wales",
       "programs": [],
       "source": "Lake Wales Charter Schools / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25",
+      "official_name": "JANIE HOWARD WILSON SCHOOL"
     },
     {
       "msid": "531241",
@@ -606,7 +619,7 @@
       "locale": "Lakeland",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "531221",
@@ -624,7 +637,7 @@
       "locale": "Lakeland",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "531151",
@@ -636,13 +649,14 @@
         "ES"
       ],
       "grades": "PK-5",
-      "status": "open",
+      "status": "closed",
       "charter": false,
       "title_i": null,
-      "locale": "Lakeland",
+      "locale": "Mulberry",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25",
+      "status_effective": "2021-06-30"
     },
     {
       "msid": "530651",
@@ -660,7 +674,7 @@
       "locale": "Lake Alfred",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "530621",
@@ -678,7 +692,7 @@
       "locale": "Winter Haven",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "531611",
@@ -693,10 +707,10 @@
       "status": "open",
       "charter": false,
       "title_i": null,
-      "locale": "Lakeland",
+      "locale": "Poinciana",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "530841",
@@ -714,7 +728,7 @@
       "locale": "Auburndale",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "530251",
@@ -732,7 +746,7 @@
       "locale": "Lakeland",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "531941",
@@ -750,7 +764,7 @@
       "locale": "Davenport",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "530181",
@@ -768,25 +782,7 @@
       "locale": "Lakeland",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
-    },
-    {
-      "msid": "531161",
-      "district_number": "53",
-      "district_name": "Polk",
-      "school_name": "Mulberry Elementary School",
-      "type": "traditional",
-      "levels": [
-        "ES"
-      ],
-      "grades": "PK-5",
-      "status": "open",
-      "charter": false,
-      "title_i": null,
-      "locale": "Mulberry",
-      "programs": [],
-      "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "530201",
@@ -814,7 +810,7 @@
         }
       ],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "531521",
@@ -829,10 +825,10 @@
       "status": "open",
       "charter": false,
       "title_i": null,
-      "locale": "Haines City",
+      "locale": "Lakeland",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "531702",
@@ -850,7 +846,7 @@
       "locale": "Poinciana",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "530151",
@@ -868,7 +864,7 @@
       "locale": "Lakeland",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "531731",
@@ -883,10 +879,10 @@
       "status": "open",
       "charter": false,
       "title_i": null,
-      "locale": "Lakeland",
+      "locale": "Eagle Lake",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "531351",
@@ -904,7 +900,7 @@
       "locale": "Lake Wales",
       "programs": [],
       "source": "Lake Wales Charter Schools / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "530881",
@@ -922,7 +918,7 @@
       "locale": "Polk City",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "531141",
@@ -940,7 +936,12 @@
       "locale": "Mulberry",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25",
+      "former_names": [
+        "Mulberry Elementary School"
+      ],
+      "id_evidence": "FLDOE report 2026-12-24; federal lists: 53-1141 was MULBERRY ELEM in 1986, PURCELL ELEMENTARY from 1987 (read 2026-12-24; years are school years by their first half).",
+      "decision_id": "dec-school-53-mulberry-elementary-school"
     },
     {
       "msid": "530191",
@@ -958,7 +959,7 @@
       "locale": "Lakeland",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "530341",
@@ -976,7 +977,7 @@
       "locale": "Haines City",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "531681",
@@ -994,7 +995,7 @@
       "locale": "Lakeland",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "531271",
@@ -1012,7 +1013,7 @@
       "locale": "Lakeland",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "531901",
@@ -1030,7 +1031,7 @@
       "locale": "Lakeland",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "530231",
@@ -1048,7 +1049,7 @@
       "locale": "Lakeland",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "531908",
@@ -1066,7 +1067,7 @@
       "locale": "Bartow",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "531371",
@@ -1084,7 +1085,7 @@
       "locale": "Lake Wales",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "531891",
@@ -1102,7 +1103,7 @@
       "locale": "Lakeland",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "530681",
@@ -1120,7 +1121,7 @@
       "locale": "Winter Haven",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "530861",
@@ -1138,7 +1139,7 @@
       "locale": "Auburndale",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "531881",
@@ -1156,7 +1157,8 @@
       "locale": "Lakeland",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25",
+      "official_name": "WENDELL WATSON ELEMENTARY SCHOOL"
     },
     {
       "msid": "531251",
@@ -1184,7 +1186,7 @@
         }
       ],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "530712",
@@ -1213,7 +1215,7 @@
         }
       ],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "530261",
@@ -1242,7 +1244,7 @@
         }
       ],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "530401",
@@ -1271,7 +1273,7 @@
         }
       ],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "530321",
@@ -1289,10 +1291,10 @@
       "locale": "Haines City",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "530101",
+      "msid": "531501",
       "district_number": "53",
       "district_name": "Polk",
       "school_name": "Crystal Lake Middle School",
@@ -1307,7 +1309,7 @@
       "locale": "Lakeland",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "530491",
@@ -1325,7 +1327,7 @@
       "locale": "Winter Haven",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "531981",
@@ -1343,43 +1345,7 @@
       "locale": "Dundee",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
-    },
-    {
-      "msid": "531621",
-      "district_number": "53",
-      "district_name": "Polk",
-      "school_name": "Edward W. Bok Academy",
-      "type": "charter",
-      "levels": [
-        "MS"
-      ],
-      "grades": "6-8",
-      "status": "open",
-      "charter": true,
-      "title_i": null,
-      "locale": "Lake Wales",
-      "programs": [],
-      "source": "Lake Wales Charter Schools / FLDOE MSID",
-      "verified": null
-    },
-    {
-      "msid": "531791",
-      "district_number": "53",
-      "district_name": "Polk",
-      "school_name": "Haines City Middle School",
-      "type": "traditional",
-      "levels": [
-        "MS"
-      ],
-      "grades": "6-8",
-      "status": "open",
-      "charter": false,
-      "title_i": null,
-      "locale": "Haines City",
-      "programs": [],
-      "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "530821",
@@ -1397,13 +1363,13 @@
       "locale": "Auburndale",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "530651",
+      "msid": "531662",
       "district_number": "53",
       "district_name": "Polk",
-      "school_name": "Lake Alfred-Addair Middle School",
+      "school_name": "Lake Alfred Polytech Academy",
       "type": "traditional",
       "levels": [
         "MS"
@@ -1415,7 +1381,11 @@
       "locale": "Lake Alfred",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25",
+      "former_names": [
+        "Lake Alfred-Addair Middle School"
+      ],
+      "id_evidence": "FLDOE report 2026-12-24; federal lists: 53-1662 was LAKE ALFRED-ADDAIR MIDDLE SCHOOL through 2016 (read 2026-12-24; years are school years by their first half)."
     },
     {
       "msid": "531831",
@@ -1433,7 +1403,7 @@
       "locale": "Poinciana",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "531771",
@@ -1451,7 +1421,7 @@
       "locale": "Lakeland",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "530043",
@@ -1469,13 +1439,13 @@
       "locale": "Lakeland",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "53XXXX",
+      "msid": "531341",
       "district_number": "53",
       "district_name": "Polk",
-      "school_name": "McLaughlin Middle School and Fine Arts Academy",
+      "school_name": "McLaughlin Academy of Excellence",
       "type": "magnet",
       "levels": [
         "MS"
@@ -1497,7 +1467,11 @@
         }
       ],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25",
+      "former_names": [
+        "McLaughlin Middle School and Fine Arts Academy"
+      ],
+      "id_evidence": "FLDOE report 2026-12-24; federal lists: 53-1341 was MCLAUGHLIN MIDDLE SCHOOL AND FINE ARTS ACADEMY in 2013-2021 (read 2026-12-24; years are school years by their first half)."
     },
     {
       "msid": "531161",
@@ -1515,10 +1489,10 @@
       "locale": "Mulberry",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "531271",
+      "msid": "531971",
       "district_number": "53",
       "district_name": "Polk",
       "school_name": "Sleepy Hill Middle School",
@@ -1533,10 +1507,10 @@
       "locale": "Lakeland",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "530231",
+      "msid": "530051",
       "district_number": "53",
       "district_name": "Polk",
       "school_name": "Southwest Middle School",
@@ -1551,7 +1525,7 @@
       "locale": "Lakeland",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "530971",
@@ -1579,7 +1553,7 @@
         }
       ],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "530571",
@@ -1597,7 +1571,7 @@
       "locale": "Winter Haven",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "530811",
@@ -1615,10 +1589,10 @@
       "locale": "Auburndale",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "530941",
+      "msid": "530901",
       "district_number": "53",
       "district_name": "Polk",
       "school_name": "Bartow Senior High School",
@@ -1633,10 +1607,10 @@
       "locale": "Bartow",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "530925",
+      "msid": "532002",
       "district_number": "53",
       "district_name": "Polk",
       "school_name": "Davenport High School",
@@ -1651,7 +1625,7 @@
       "locale": "Davenport",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "530791",
@@ -1670,7 +1644,7 @@
       "locale": "Fort Meade",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "531801",
@@ -1689,7 +1663,7 @@
       "locale": "Frostproof",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "531931",
@@ -1707,7 +1681,7 @@
       "locale": "Lakeland",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "531791",
@@ -1725,7 +1699,7 @@
       "locale": "Haines City",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "530033",
@@ -1737,7 +1711,7 @@
         "HS"
       ],
       "grades": "9-12",
-      "status": "open",
+      "status": "consolidated",
       "charter": false,
       "title_i": null,
       "locale": "Lakeland",
@@ -1753,10 +1727,13 @@
         }
       ],
       "source": "Polk County Schools website / harrisonarts.com / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25",
+      "status_effective": "2007-06-30",
+      "id_note": "Still open as the arts magnet beside Lakeland Senior High (530031); its own state ID was closed in 2007.",
+      "decision_id": "dec-school-53-harrison-school-for-the-arts"
     },
     {
-      "msid": "531221",
+      "msid": "531181",
       "district_number": "53",
       "district_name": "Polk",
       "school_name": "Kathleen Senior High School",
@@ -1771,10 +1748,10 @@
       "locale": "Lakeland",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "531761",
+      "msid": "531762",
       "district_number": "53",
       "district_name": "Polk",
       "school_name": "Lake Gibson Senior High School",
@@ -1789,7 +1766,7 @@
       "locale": "Lakeland",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "531991",
@@ -1807,7 +1784,8 @@
       "locale": "Eagle Lake",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25",
+      "official_name": "LAKE REGION HIGH SCHOOL"
     },
     {
       "msid": "531721",
@@ -1825,7 +1803,7 @@
       "locale": "Lake Wales",
       "programs": [],
       "source": "Lake Wales Charter Schools / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "530031",
@@ -1843,10 +1821,10 @@
       "locale": "Lakeland",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "531161",
+      "msid": "531131",
       "district_number": "53",
       "district_name": "Polk",
       "school_name": "Mulberry Senior High School",
@@ -1861,7 +1839,7 @@
       "locale": "Mulberry",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "530937",
@@ -1879,7 +1857,7 @@
       "locale": "Davenport",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "531051",
@@ -1897,7 +1875,8 @@
       "locale": "Lakeland",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25",
+      "official_name": "TENOROC HIGH SCHOOL"
     },
     {
       "msid": "530481",
@@ -1915,7 +1894,7 @@
       "locale": "Winter Haven",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "531671",
@@ -1944,7 +1923,7 @@
         }
       ],
       "source": "mckeelschools.com / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "531682",
@@ -1972,7 +1951,7 @@
         }
       ],
       "source": "mckeelschools.com / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "531692",
@@ -2001,7 +1980,7 @@
         }
       ],
       "source": "mckeelschools.com / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "538142",
@@ -2020,7 +1999,8 @@
       "locale": "Auburndale",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25",
+      "official_name": "BERKLEY ACCELERATED"
     },
     {
       "msid": "530441",
@@ -2050,7 +2030,7 @@
         }
       ],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "538005",
@@ -2079,7 +2059,7 @@
         }
       ],
       "source": "magnoliamontessoriacademy.com / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "538141",
@@ -2107,7 +2087,7 @@
         }
       ],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "538201",
@@ -2136,7 +2116,7 @@
         }
       ],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "531961",
@@ -2155,7 +2135,7 @@
       "locale": "Lake Alfred",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "538031",
@@ -2171,16 +2151,16 @@
       "status": "open",
       "charter": true,
       "title_i": null,
-      "locale": "Winter Haven",
+      "locale": "Lakeland",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "538131",
       "district_number": "53",
       "district_name": "Polk",
-      "school_name": "Polk State College Collegiate High School (Lakeland)",
+      "school_name": "Polk State College Collegiate High School",
       "type": "charter",
       "levels": [
         "HS"
@@ -2202,7 +2182,9 @@
         }
       ],
       "source": "polk.edu / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25",
+      "school_display_name": "Polk State College Collegiate High School (Lakeland)",
+      "id_evidence": "FLDOE report 2026-12-24; the same name at 3425 Winter Lake Rd, Lakeland; 538003, Gateway to College, is another school there."
     },
     {
       "msid": "538133",
@@ -2230,7 +2212,8 @@
         }
       ],
       "source": "polk.edu / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25",
+      "official_name": "CHAIN OF LAKES COLLEGIATE HIGH"
     },
     {
       "msid": "538002",
@@ -2242,10 +2225,10 @@
         "MS"
       ],
       "grades": "6-9",
-      "status": "open",
+      "status": "closed",
       "charter": true,
       "title_i": null,
-      "locale": "Lakeland",
+      "locale": "Winter Haven",
       "programs": [
         {
           "program_name": "Pre-Collegiate",
@@ -2253,15 +2236,16 @@
           "focus": "College Preparatory",
           "grades": "6-9",
           "application_required": true,
-          "status": "active",
+          "status": "eliminated",
           "source": "polk.edu (to verify)"
         }
       ],
       "source": "polk.edu / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25",
+      "status_effective": "2024-06-30"
     },
     {
-      "msid": "530937",
+      "msid": "531691",
       "district_number": "53",
       "district_name": "Polk",
       "school_name": "Ridge Technical College",
@@ -2286,13 +2270,13 @@
         }
       ],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "53XXXX",
+      "msid": "531591",
       "district_number": "53",
       "district_name": "Polk",
-      "school_name": "Maynard E. Traviss Technical College",
+      "school_name": "Maynard A. Traviss Technical College",
       "type": "career_technical",
       "levels": [
         "HS"
@@ -2314,7 +2298,7 @@
         }
       ],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "530311",
@@ -2343,7 +2327,8 @@
         }
       ],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25",
+      "official_name": "DANIEL JENKINS ACADEMY OF TECHNOLOGY MIDDLE SCHOOL"
     },
     {
       "msid": "532001",
@@ -2362,7 +2347,7 @@
       "locale": "Lakeland",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "530962",
@@ -2392,7 +2377,7 @@
         }
       ],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "530092",
@@ -2422,7 +2407,7 @@
         }
       ],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "530531",
@@ -2450,37 +2435,7 @@
         }
       ],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
-    },
-    {
-      "msid": "53XXXX",
-      "district_number": "53",
-      "district_name": "Polk",
-      "school_name": "Polk Virtual School",
-      "type": "virtual",
-      "levels": [
-        "ES",
-        "MS",
-        "HS"
-      ],
-      "grades": "K-12",
-      "status": "open",
-      "charter": false,
-      "title_i": null,
-      "locale": "Bartow",
-      "programs": [
-        {
-          "program_name": "Virtual Instruction Program",
-          "program_type": "virtual",
-          "focus": "Full-time Virtual Education",
-          "grades": "K-12",
-          "application_required": true,
-          "status": "active",
-          "source": "polkschoolsfl.com — note: district announced closure of PVS program; verify current status"
-        }
-      ],
-      "source": "FLDOE MSID / polkschoolsfl.com",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "537004",
@@ -2494,7 +2449,7 @@
         "HS"
       ],
       "grades": "K-12",
-      "status": "open",
+      "status": "closed",
       "charter": false,
       "title_i": null,
       "locale": "Bartow",
@@ -2505,33 +2460,18 @@
           "focus": "Virtual Education via FLVS",
           "grades": "K-12",
           "application_required": true,
-          "status": "active",
+          "status": "eliminated",
           "source": "FLDOE MSID (NCES ID 120159004180)"
         }
       ],
       "source": "FLDOE MSID / NCES",
-      "verified": null
+      "verified": "2026-12-25",
+      "status_effective": "2025-07-31",
+      "part_of": "Polk Virtual School",
+      "id_note": "Polk's school board closed Polk Virtual School at the end of the 2024-25 school year. Florida still lists its other two IDs, 537001 and 537006, as open."
     },
     {
-      "msid": "531791",
-      "district_number": "53",
-      "district_name": "Polk",
-      "school_name": "Haines City Elementary School",
-      "type": "traditional",
-      "levels": [
-        "ES"
-      ],
-      "grades": "PK-5",
-      "status": "open",
-      "charter": false,
-      "title_i": null,
-      "locale": "Haines City",
-      "programs": [],
-      "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
-    },
-    {
-      "msid": "530941",
+      "msid": "530931",
       "district_number": "53",
       "district_name": "Polk",
       "school_name": "Bartow Middle School",
@@ -2546,10 +2486,10 @@
       "locale": "Bartow",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "531221",
+      "msid": "531191",
       "district_number": "53",
       "district_name": "Polk",
       "school_name": "Kathleen Middle School",
@@ -2564,7 +2504,7 @@
       "locale": "Lakeland",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "531761",
@@ -2582,14 +2522,144 @@
       "locale": "Lakeland",
       "programs": [],
       "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "530481",
+      "msid": "531291",
       "district_number": "53",
       "district_name": "Polk",
-      "school_name": "Winter Haven Middle School",
+      "school_name": "Frostproof Elementary School",
       "type": "traditional",
+      "levels": [
+        "ES"
+      ],
+      "grades": "PK-5",
+      "status": "closed",
+      "charter": false,
+      "title_i": null,
+      "locale": "Frostproof",
+      "programs": [],
+      "source": "Polk County Schools website / FLDOE MSID",
+      "verified": "2026-12-25",
+      "status_effective": "2021-06-30"
+    },
+    {
+      "msid": "530141",
+      "district_number": "53",
+      "district_name": "Polk",
+      "school_name": "South Pointe Elementary School",
+      "type": "traditional",
+      "levels": [
+        "ES"
+      ],
+      "grades": "PK-5",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Winter Haven",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "530361",
+      "district_number": "53",
+      "district_name": "Polk",
+      "school_name": "Eastside Elementary School",
+      "type": "traditional",
+      "levels": [
+        "ES"
+      ],
+      "grades": "PK-5",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Haines City",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "530421",
+      "district_number": "53",
+      "district_name": "Polk",
+      "school_name": "Don E. Woods Opportunity Center",
+      "type": "alternative",
+      "levels": [
+        "MS",
+        "HS"
+      ],
+      "grades": "6-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Dundee",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "530591",
+      "district_number": "53",
+      "district_name": "Polk",
+      "school_name": "Elbert Elementary School",
+      "type": "traditional",
+      "levels": [
+        "ES"
+      ],
+      "grades": "PK-5",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Winter Haven",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "530631",
+      "district_number": "53",
+      "district_name": "Polk",
+      "school_name": "John Snively Elementary School",
+      "type": "traditional",
+      "levels": [
+        "ES"
+      ],
+      "grades": "PK-5",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Eloise",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "530661",
+      "district_number": "53",
+      "district_name": "Polk",
+      "school_name": "Karen M. Siegel Academy",
+      "type": "exceptional",
+      "levels": [
+        "ES",
+        "MS",
+        "HS"
+      ],
+      "grades": "PK-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Lake Alfred",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "530711",
+      "district_number": "53",
+      "district_name": "Polk",
+      "school_name": "Jewett Middle Academy Magnet",
+      "type": "magnet",
       "levels": [
         "MS"
       ],
@@ -2598,15 +2668,23 @@
       "charter": false,
       "title_i": null,
       "locale": "Winter Haven",
-      "programs": [],
-      "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "programs": [
+        {
+          "program_name": "School-wide magnet",
+          "program_type": "magnet",
+          "focus": "International Baccalaureate",
+          "status": "active",
+          "source": "FLDOE School Verification Report"
+        }
+      ],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
     },
     {
-      "msid": "530791",
+      "msid": "530802",
       "district_number": "53",
       "district_name": "Polk",
-      "school_name": "Fort Meade Elementary School",
+      "school_name": "Lewis Anna Woodbury Elementary School",
       "type": "traditional",
       "levels": [
         "ES"
@@ -2617,14 +2695,73 @@
       "title_i": null,
       "locale": "Fort Meade",
       "programs": [],
-      "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
     },
     {
-      "msid": "531801",
+      "msid": "530917",
       "district_number": "53",
       "district_name": "Polk",
-      "school_name": "Frostproof Elementary School",
+      "school_name": "Polk Grad Academy",
+      "type": "alternative",
+      "levels": [
+        "HS"
+      ],
+      "grades": "9-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Lakeland",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "former_names": [
+        "Polk Acceleration Academy"
+      ]
+    },
+    {
+      "msid": "530921",
+      "district_number": "53",
+      "district_name": "Polk",
+      "school_name": "REAL Academy (Reaching Every Adolescent Learner)",
+      "type": "alternative",
+      "levels": [
+        "ES",
+        "MS",
+        "HS"
+      ],
+      "grades": "4-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Haines City",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "530932",
+      "district_number": "53",
+      "district_name": "Polk",
+      "school_name": "Compass Middle Charter School",
+      "type": "charter",
+      "levels": [
+        "MS"
+      ],
+      "grades": "5-8",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Bartow",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "531041",
+      "district_number": "53",
+      "district_name": "Polk",
+      "school_name": "Alturas Elementary School",
       "type": "traditional",
       "levels": [
         "ES"
@@ -2633,46 +2770,731 @@
       "status": "open",
       "charter": false,
       "title_i": null,
-      "locale": "Frostproof",
+      "locale": "Alturas",
       "programs": [],
-      "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
     },
     {
-      "msid": "531721",
+      "msid": "531231",
       "district_number": "53",
       "district_name": "Polk",
-      "school_name": "Lake Wales Elementary School",
+      "school_name": "Griffin Elementary School",
       "type": "traditional",
       "levels": [
         "ES"
       ],
       "grades": "PK-5",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Lakeland",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "id_evidence": "The school's own website shows the name Griffin Academy, at 3315 Kathleen Road, grades PK-5 (griffin.polkschoolsfl.com, read 2026-12-25).",
+      "school_display_name": "Griffin Academy",
+      "id_note": "Florida also lists 531201, 'ELEMENTARY - N LAKELAND', open since 2024-07-01, with this school's mailing address and no street address. Which of the two IDs the school reports under is not confirmed.",
+      "decision_id": "dec-school-53-griffin-elementary-school"
+    },
+    {
+      "msid": "531381",
+      "district_number": "53",
+      "district_name": "Polk",
+      "school_name": "Roosevelt Academy",
+      "type": "alternative",
+      "levels": [
+        "MS",
+        "HS"
+      ],
+      "grades": "6-12",
       "status": "open",
       "charter": false,
       "title_i": null,
       "locale": "Lake Wales",
       "programs": [],
-      "source": "Polk County Schools website / FLDOE MSID",
-      "verified": null
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
     },
     {
-      "msid": "53XXXX",
+      "msid": "531441",
       "district_number": "53",
       "district_name": "Polk",
-      "school_name": "Auburndale High School Ninth Grade Center",
+      "school_name": "Willow Oak School",
       "type": "traditional",
       "levels": [
-        "HS"
+        "ES"
       ],
-      "grades": "9",
+      "grades": "PK-5",
       "status": "open",
       "charter": false,
       "title_i": null,
+      "locale": "Mulberry",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "531491",
+      "district_number": "53",
+      "district_name": "Polk",
+      "school_name": "Gause Academy of Leadership",
+      "type": "alternative",
+      "levels": [
+        "MS",
+        "HS"
+      ],
+      "grades": "6-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Bartow",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "531561",
+      "district_number": "53",
+      "district_name": "Polk",
+      "school_name": "Maynard A. Traviss Technical Academy",
+      "type": "alternative",
+      "levels": [
+        "MS",
+        "HS"
+      ],
+      "grades": "6-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Lakeland",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "531601",
+      "district_number": "53",
+      "district_name": "Polk",
+      "school_name": "Edward W. Bok Academy South",
+      "type": "charter",
+      "levels": [
+        "MS"
+      ],
+      "grades": "6-8",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Lake Wales",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "official_name": "BOK ACADEMY",
+      "id_evidence": "Lake Wales Charter Schools' website names its two Bok schools South and North (read 2026-12-25); this ID is at 13895 Hwy 27, North (531621) at 401 N 4th St."
+    },
+    {
+      "msid": "531621",
+      "district_number": "53",
+      "district_name": "Polk",
+      "school_name": "Edward W. Bok Academy North",
+      "type": "charter",
+      "levels": [
+        "MS"
+      ],
+      "grades": "6-8",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Lake Wales",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "531631",
+      "district_number": "53",
+      "district_name": "Polk",
+      "school_name": "McKeel Academy Mulberry",
+      "type": "charter",
+      "levels": [
+        "ES"
+      ],
+      "grades": "K-6",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Mulberry",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "531661",
+      "district_number": "53",
+      "district_name": "Polk",
+      "school_name": "Ridge Technical Academy",
+      "type": "alternative",
+      "levels": [
+        "MS",
+        "HS"
+      ],
+      "grades": "6-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Winter Haven",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "531821",
+      "district_number": "53",
+      "district_name": "Polk",
+      "school_name": "James W. Sikes Elementary School",
+      "type": "traditional",
+      "levels": [
+        "ES"
+      ],
+      "grades": "PK-5",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Lakeland",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "531861",
+      "district_number": "53",
+      "district_name": "Polk",
+      "school_name": "Rosabelle W. Blake Academy",
+      "type": "magnet",
+      "levels": [
+        "ES",
+        "MS"
+      ],
+      "grades": "PK-8",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Lakeland",
+      "programs": [
+        {
+          "program_name": "School-wide magnet",
+          "program_type": "magnet",
+          "focus": "Technology",
+          "status": "active",
+          "source": "FLDOE School Verification Report"
+        }
+      ],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "531951",
+      "district_number": "53",
+      "district_name": "Polk",
+      "school_name": "Berkley Elementary School",
+      "type": "charter",
+      "levels": [
+        "ES"
+      ],
+      "grades": "K-5",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
       "locale": "Auburndale",
       "programs": [],
-      "source": "Polk County Schools website / FLDOE MSID — verify if separate campus",
-      "verified": null
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "532003",
+      "district_number": "53",
+      "district_name": "Polk",
+      "school_name": "Bella Citta",
+      "type": "combination",
+      "levels": [
+        "ES",
+        "MS"
+      ],
+      "grades": "PK-8",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Davenport",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "532004",
+      "district_number": "53",
+      "district_name": "Polk",
+      "school_name": "Growth Point Academy",
+      "type": "alternative",
+      "levels": [
+        "ES"
+      ],
+      "grades": "K-5",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Lakeland",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "532012",
+      "district_number": "53",
+      "district_name": "Polk",
+      "school_name": "Scenic Terrace K-8",
+      "type": "combination",
+      "levels": [
+        "ES",
+        "MS"
+      ],
+      "grades": "K-8",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Haines City",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "537001",
+      "district_number": "53",
+      "district_name": "Polk",
+      "school_name": "Polk Virtual Instruction Program",
+      "type": "virtual",
+      "levels": [
+        "ES",
+        "MS",
+        "HS"
+      ],
+      "grades": "K-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Lakeland",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "id_note": "This ID is the virtual program the district runs with an outside provider. Polk's school board closed Polk Virtual School at the end of the 2024-25 school year; Florida still lists this ID as open.",
+      "part_of": "Polk Virtual School",
+      "decision_id": "dec-school-53-polk-virtual-school"
+    },
+    {
+      "msid": "537006",
+      "district_number": "53",
+      "district_name": "Polk",
+      "school_name": "Polk Virtual Instruction (Course Offerings)",
+      "type": "virtual",
+      "levels": [
+        "ES",
+        "MS",
+        "HS"
+      ],
+      "grades": "PK-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Lakeland",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "id_note": "This ID is for single online courses the district offers. Polk's school board closed Polk Virtual School at the end of the 2024-25 school year; Florida still lists this ID as open.",
+      "part_of": "Polk Virtual School",
+      "decision_id": "dec-school-53-polk-virtual-school"
+    },
+    {
+      "msid": "538003",
+      "district_number": "53",
+      "district_name": "Polk",
+      "school_name": "Polk State Lakeland Gateway to College Collegiate High School",
+      "type": "charter",
+      "levels": [
+        "HS"
+      ],
+      "grades": "11-12",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Lakeland",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "former_names": [
+        "Polk State Lakeland Gateway to College Charter High School"
+      ]
+    },
+    {
+      "msid": "538004",
+      "district_number": "53",
+      "district_name": "Polk",
+      "school_name": "New Beginnings High School",
+      "type": "charter",
+      "levels": [
+        "MS",
+        "HS"
+      ],
+      "grades": "6-12",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Winter Haven",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "538007",
+      "district_number": "53",
+      "district_name": "Polk",
+      "school_name": "Navigator Academy of Leadership Davenport",
+      "type": "charter",
+      "levels": [
+        "ES",
+        "MS"
+      ],
+      "grades": "K-8",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Davenport",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "538008",
+      "district_number": "53",
+      "district_name": "Polk",
+      "school_name": "Language & Literacy Academy for Learning",
+      "type": "charter",
+      "levels": [
+        "ES",
+        "MS",
+        "HS"
+      ],
+      "grades": "PK-12",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Winter Haven",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "538009",
+      "district_number": "53",
+      "district_name": "Polk",
+      "school_name": "BridgePrep Academy of Polk",
+      "type": "charter",
+      "levels": [
+        "ES"
+      ],
+      "grades": "K-5",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Davenport",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "538010",
+      "district_number": "53",
+      "district_name": "Polk",
+      "school_name": "Mater Academy Davenport",
+      "type": "charter",
+      "levels": [
+        "ES",
+        "MS"
+      ],
+      "grades": "K-7",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Davenport",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "538012",
+      "district_number": "53",
+      "district_name": "Polk",
+      "school_name": "RCMA Mulberry Community Academy",
+      "type": "charter",
+      "levels": [
+        "ES"
+      ],
+      "grades": "K-4",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Mulberry",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "538013",
+      "district_number": "53",
+      "district_name": "Polk",
+      "school_name": "BridgePrep Academy of Polk Middle-High School",
+      "type": "charter",
+      "levels": [
+        "MS",
+        "HS"
+      ],
+      "grades": "6-12",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Davenport",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "538017",
+      "district_number": "53",
+      "district_name": "Polk",
+      "school_name": "Navigator Academy of Leadership High School",
+      "type": "charter",
+      "levels": [
+        "HS"
+      ],
+      "grades": "9-12",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Davenport",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "538020",
+      "district_number": "53",
+      "district_name": "Polk",
+      "school_name": "Mater Academy Davenport Middle School",
+      "type": "charter",
+      "levels": [
+        "MS"
+      ],
+      "grades": "6-8",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Davenport",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "538121",
+      "district_number": "53",
+      "district_name": "Polk",
+      "school_name": "Hartridge Academy",
+      "type": "charter",
+      "levels": [
+        "ES"
+      ],
+      "grades": "K-5",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Winter Haven",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "538143",
+      "district_number": "53",
+      "district_name": "Polk",
+      "school_name": "Victory Ridge Academy",
+      "type": "charter",
+      "levels": [
+        "ES",
+        "MS",
+        "HS"
+      ],
+      "grades": "PK-12",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Lake Wales",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "former_names": [
+        "Our Children's Academy"
+      ]
+    },
+    {
+      "msid": "538171",
+      "district_number": "53",
+      "district_name": "Polk",
+      "school_name": "Cypress Junction Montessori",
+      "type": "charter",
+      "levels": [
+        "ES",
+        "MS"
+      ],
+      "grades": "PK-8",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Winter Haven",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "538181",
+      "district_number": "53",
+      "district_name": "Polk",
+      "school_name": "Discovery High School",
+      "type": "charter",
+      "levels": [
+        "HS"
+      ],
+      "grades": "9-12",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Lake Alfred",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "539002",
+      "district_number": "53",
+      "district_name": "Polk",
+      "school_name": "Transition School",
+      "type": "exceptional",
+      "levels": [
+        "HS"
+      ],
+      "grades": "12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Bartow",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "539003",
+      "district_number": "53",
+      "district_name": "Polk",
+      "school_name": "Hospital Homebound",
+      "type": "exceptional",
+      "levels": [
+        "ES",
+        "MS",
+        "HS"
+      ],
+      "grades": "PK-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Bartow",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "539205",
+      "district_number": "53",
+      "district_name": "Polk",
+      "school_name": "Ridge Teen Parent Program",
+      "type": "alternative",
+      "levels": [
+        "MS",
+        "HS"
+      ],
+      "grades": "6-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Winter Haven",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "539225",
+      "district_number": "53",
+      "district_name": "Polk",
+      "school_name": "Pace Center for Girls",
+      "type": "alternative",
+      "levels": [
+        "MS",
+        "HS"
+      ],
+      "grades": "6-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Lakeland",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "539228",
+      "district_number": "53",
+      "district_name": "Polk",
+      "school_name": "Polk County Sheriff's Central Center",
+      "type": "alternative",
+      "levels": [
+        "MS",
+        "HS"
+      ],
+      "grades": "7-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Bartow",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "539236",
+      "district_number": "53",
+      "district_name": "Polk",
+      "school_name": "Polk County Sheriff's Regional Detention Center",
+      "type": "alternative",
+      "levels": [
+        "MS",
+        "HS"
+      ],
+      "grades": "5-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Bartow",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
     }
-  ]
+  ],
+  "not_schools": {
+    "531201": "Looked up 2026-12-25: Florida gives it a working title and no street address, and lists Griffin Elementary School (531231) as open at its mailing address. Florida also codes it as a school-wide magnet opened 2024-07-01, so it may be meant to become that school's number: see the decision record dec-school-53-griffin-elementary-school."
+  }
 }

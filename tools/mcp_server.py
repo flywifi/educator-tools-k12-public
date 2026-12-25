@@ -25,8 +25,8 @@ else) and proves the assertion can fail with a planted-print twin.
 Tools come from tools/mcp_tooldefs.py — the single registry every transport shares.
 
 Startup index handling: offline.db present -> serve; absent but canonical sources present
-(repo clone) -> build once at startup (stderr progress; building is NEVER a callable tool —
-it is destructive and non-atomic); absent with no sources (stripped install) -> serve anyway,
+(repo clone) -> build once at startup (stderr progress; building is NEVER a callable tool: it
+writes the db and the committed manifest); absent with sources missing -> serve anyway,
 lookups return a structured `index_unavailable` error naming the fix.
 
 Usage:
@@ -69,10 +69,10 @@ def _server_info() -> dict:
 def _ensure_index() -> None:
     """Build the offline index once at startup if it's absent but buildable. Stderr only."""
     import offline_index
-    if offline_index.DB.exists():
-        return
     try:
-        if offline_index.source_files():
+        if offline_index.DB.exists():
+            offline_index.ensure_current()      # an update can leave an older index beside newer data
+        elif offline_index.source_files():
             print("[tos-tools] offline index absent — building once from committed sources…",
                   file=sys.stderr)
             # build() reports on stdout (it is also a CLI) — and stdout is the wire. On a fresh
@@ -80,8 +80,9 @@ def _ensure_index() -> None:
             # line the client reads. Every diagnostic goes to stderr; this one included.
             import contextlib
             with contextlib.redirect_stdout(sys.stderr):
-                offline_index.build()
-            print("[tos-tools] index built.", file=sys.stderr)
+                built = offline_index.build() == 0
+            print("[tos-tools] index built." if built else
+                  "[tos-tools] no index here; lookups will say so.", file=sys.stderr)
     except Exception as exc:  # startup must never kill the transport — tools degrade honestly
         print(f"[tos-tools] index build failed ({exc.__class__.__name__}: {exc}); lookups "
               f"will return index_unavailable with the fix command.", file=sys.stderr)
@@ -259,6 +260,27 @@ def self_test() -> int:
     ck("unknown method -> -32601", handle_frame(rpc("frobnicate"))["error"]["code"] == -32601)
     ck("non-JSON-RPC object -> -32600",
        handle_frame(json.dumps({"hello": 1}))["error"]["code"] == -32600)
+
+    # Start-up: a missing index is built; one that is already there is asked to refresh itself (an
+    # update leaves an older one behind). Both calls are stubbed and the path is a temp one, so this
+    # probe builds nothing and reads nothing real.
+    import contextlib
+    import tempfile
+    import offline_index
+    calls: list[str] = []
+    real = offline_index.ensure_current, offline_index.build, offline_index.DB
+    offline_index.ensure_current = lambda: calls.append("refresh") or False
+    offline_index.build = lambda *a, **k: calls.append("build") or 0
+    try:
+        with tempfile.TemporaryDirectory() as td, contextlib.redirect_stderr(io.StringIO()):
+            offline_index.DB = Path(td) / "offline.db"
+            _ensure_index()
+            offline_index.DB.write_bytes(b"")
+            _ensure_index()
+    finally:
+        offline_index.ensure_current, offline_index.build, offline_index.DB = real
+    ck("start-up builds a missing index, and asks one that is already there to refresh itself",
+       calls == ["build", "refresh"])
 
     # stdout purity: the loop writes exactly one frame per request and nothing else.
     fin = io.StringIO(rpc("ping", 1) + "\n" + rpc("tools/list", 2) + "\n")

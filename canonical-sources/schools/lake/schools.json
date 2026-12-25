@@ -1,15 +1,16 @@
 {
-  "_comment": "Lake County Schools school + program index. Compiled from FLDOE MSID, NCES CCD (district ID 1201050), Lake County Schools website (lake.k12.fl.us), and public school directories. MSID numbers use district prefix 35 followed by 4-digit school number; where the exact MSID could not be confirmed from FLDOE data, the value is marked best-effort and verified is null. Lake County is west/northwest of Orange County; key cities include Tavares (county seat), Clermont, Leesburg, Eustis, Mount Dora, Groveland, Minneola, Mascotte, Umatilla, Lady Lake, Fruitland Park, and Sorrento. NEVER add student or unconsented staff PII here.",
+  "_comment": "Lake County Schools school + program index. Compiled from FLDOE MSID, NCES CCD (district ID 1201050), Lake County Schools website (lake.k12.fl.us), and public school directories. State IDs and open/closed status are checked against FLDOE's list with tools/msid_lookup.py (authority.msid_provenance says when). A DDXXXX placeholder means the school has no single state ID; its id_note says why (schools-model.md). Entries whose source is FLDOE's report take type, levels, grades, charter flag and town from its codes; the tool says when one of the first four changes (FACTS). For other entries it does not compare grade spans, and it never compares towns or programs. Lake County is west/northwest of Orange County; key cities include Tavares (county seat), Clermont, Leesburg, Eustis, Mount Dora, Groveland, Minneola, Mascotte, Umatilla, Lady Lake, Fruitland Park, and Sorrento. NEVER add student or unconsented staff PII here.",
   "district_name": "Lake County Schools",
   "district_number": "35",
   "snapshot": "2026-27",
   "generated": "2026-06-28",
-  "completeness": "partial",
+  "completeness": "complete",
   "authority": {
     "school_list": "FLDOE MSID + Lake County Schools website",
     "district_site": "https://www.lake.k12.fl.us",
     "nces_district": "https://nces.ed.gov/ccd/districtsearch/district_detail.asp?ID2=1201050",
-    "note": "MSID is canonical for the school list + open/closed status; Lake County Schools website is canonical for charter and program information. District serves Tavares, Clermont, Leesburg, Eustis, Mount Dora, Groveland, Minneola, Mascotte, Umatilla, Lady Lake, Fruitland Park, Sorrento, Howey-in-the-Hills, Montverde, Astatula, Paisley, and Altoona."
+    "note": "MSID is canonical for the school list + open/closed status; Lake County Schools website is canonical for charter and program information. District serves Tavares, Clermont, Leesburg, Eustis, Mount Dora, Groveland, Minneola, Mascotte, Umatilla, Lady Lake, Fruitland Park, Sorrento, Howey-in-the-Hills, Montverde, Astatula, Paisley, and Altoona.",
+    "msid_provenance": "Checked 2026-12-25 against the FLDOE MSID School Verification Report (https://eds.fldoe.org/EDS/MasterSchoolID/ → Downloads) by tools/msid_lookup.py --reconcile: 69 MSIDs verified, 0 listed for review. Every open school Florida lists under this district's number is in this list (HARVESTING.md says what counts)."
   },
   "schools": [
     {
@@ -28,7 +29,7 @@
       "locale": "Astatula",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "350031",
@@ -46,7 +47,7 @@
       "locale": "Leesburg",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "350041",
@@ -58,13 +59,14 @@
         "ES"
       ],
       "grades": "PK-5",
-      "status": "open",
+      "status": "closed",
       "charter": false,
       "title_i": null,
       "locale": "Clermont",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25",
+      "status_effective": "2023-06-30"
     },
     {
       "msid": "350597",
@@ -82,7 +84,7 @@
       "locale": "Clermont",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "350061",
@@ -100,7 +102,7 @@
       "locale": "Eustis",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "350071",
@@ -118,7 +120,7 @@
       "locale": "Eustis",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "350101",
@@ -136,7 +138,7 @@
       "locale": "Fruitland Park",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "350068",
@@ -154,7 +156,7 @@
       "locale": "Minneola",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "350382",
@@ -172,10 +174,10 @@
       "locale": "Groveland",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "359043",
+      "msid": "350035",
       "district_number": "35",
       "district_name": "Lake",
       "school_name": "Lake Success Elementary School",
@@ -190,7 +192,7 @@
       "locale": "Eustis",
       "programs": [],
       "source": "FLDOE MSID / NCES CCD (120105010775)",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "350291",
@@ -208,7 +210,7 @@
       "locale": "Leesburg",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "350281",
@@ -226,25 +228,7 @@
       "locale": "Clermont",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
-    },
-    {
-      "msid": "350261",
-      "district_number": "35",
-      "district_name": "Lake",
-      "school_name": "Minneola Elementary School",
-      "type": "traditional",
-      "levels": [
-        "ES"
-      ],
-      "grades": "K-5",
-      "status": "open",
-      "charter": false,
-      "title_i": null,
-      "locale": "Minneola",
-      "programs": [],
-      "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "350591",
@@ -262,7 +246,7 @@
       "locale": "Clermont",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "350067",
@@ -280,7 +264,7 @@
       "locale": "Clermont",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "350141",
@@ -298,7 +282,7 @@
       "locale": "Eustis",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "350069",
@@ -316,7 +300,7 @@
       "locale": "Sorrento",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "350551",
@@ -334,7 +318,7 @@
       "locale": "Tavares",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "350241",
@@ -352,7 +336,7 @@
       "locale": "Leesburg",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "350521",
@@ -370,7 +354,7 @@
       "locale": "Mount Dora",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "350561",
@@ -388,7 +372,7 @@
       "locale": "Umatilla",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "350421",
@@ -407,7 +391,7 @@
       "locale": "Leesburg",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "350351",
@@ -425,10 +409,10 @@
       "locale": "Leesburg",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "35XXXX",
+      "msid": "350113",
       "district_number": "35",
       "district_name": "Lake",
       "school_name": "Cecil E. Gray Middle School",
@@ -443,10 +427,11 @@
       "locale": "Groveland",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25",
+      "official_name": "GRAY MIDDLE SCHOOL"
     },
     {
-      "msid": "350041",
+      "msid": "350401",
       "district_number": "35",
       "district_name": "Lake",
       "school_name": "Clermont Middle School",
@@ -455,16 +440,17 @@
         "MS"
       ],
       "grades": "6-8",
-      "status": "open",
+      "status": "closed",
       "charter": false,
       "title_i": null,
       "locale": "Clermont",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25",
+      "status_effective": "2021-09-02"
     },
     {
-      "msid": "350801",
+      "msid": "350080",
       "district_number": "35",
       "district_name": "Lake",
       "school_name": "East Ridge Middle School",
@@ -479,10 +465,10 @@
       "locale": "Clermont",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "350061",
+      "msid": "350697",
       "district_number": "35",
       "district_name": "Lake",
       "school_name": "Eustis Middle School",
@@ -497,10 +483,10 @@
       "locale": "Eustis",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "35XXXX",
+      "msid": "350411",
       "district_number": "35",
       "district_name": "Lake",
       "school_name": "Mount Dora Middle School",
@@ -515,7 +501,8 @@
       "locale": "Mount Dora",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25",
+      "school_display_name": "Mt. Dora Middle School"
     },
     {
       "msid": "350251",
@@ -533,10 +520,10 @@
       "locale": "Leesburg",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "350551",
+      "msid": "350213",
       "district_number": "35",
       "district_name": "Lake",
       "school_name": "Tavares Middle School",
@@ -551,10 +538,10 @@
       "locale": "Tavares",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "350561",
+      "msid": "350571",
       "district_number": "35",
       "district_name": "Lake",
       "school_name": "Umatilla Middle School",
@@ -569,7 +556,7 @@
       "locale": "Umatilla",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "350481",
@@ -587,7 +574,7 @@
       "locale": "Clermont",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "350801",
@@ -605,10 +592,10 @@
       "locale": "Clermont",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "350061",
+      "msid": "350081",
       "district_number": "35",
       "district_name": "Lake",
       "school_name": "Eustis High School",
@@ -623,7 +610,7 @@
       "locale": "Eustis",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "350901",
@@ -641,10 +628,10 @@
       "locale": "Minneola",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "350291",
+      "msid": "350161",
       "district_number": "35",
       "district_name": "Lake",
       "school_name": "Leesburg High School",
@@ -659,10 +646,10 @@
       "locale": "Leesburg",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "35XXXX",
+      "msid": "350181",
       "district_number": "35",
       "district_name": "Lake",
       "school_name": "Mount Dora High School",
@@ -677,7 +664,8 @@
       "locale": "Mount Dora",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25",
+      "school_display_name": "Mt. Dora High School"
     },
     {
       "msid": "350701",
@@ -695,10 +683,10 @@
       "locale": "Groveland",
       "programs": [],
       "source": "FLDOE MSID / NCES CCD (120105001714)",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "350551",
+      "msid": "350211",
       "district_number": "35",
       "district_name": "Lake",
       "school_name": "Tavares High School",
@@ -713,10 +701,10 @@
       "locale": "Tavares",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
-      "msid": "350561",
+      "msid": "350231",
       "district_number": "35",
       "district_name": "Lake",
       "school_name": "Umatilla High School",
@@ -731,7 +719,7 @@
       "locale": "Umatilla",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "350471",
@@ -750,7 +738,7 @@
       "locale": "Clermont",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "350533",
@@ -770,7 +758,7 @@
       "locale": "Howey-in-the-Hills",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "350532",
@@ -790,7 +778,8 @@
       "locale": "Mascotte",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25",
+      "school_display_name": "Academy of Lake Hills South"
     },
     {
       "msid": "359043",
@@ -806,10 +795,10 @@
       "status": "open",
       "charter": false,
       "title_i": null,
-      "locale": "Eustis",
+      "locale": "Howey-in-the-Hills",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "350119",
@@ -827,7 +816,7 @@
       "locale": "Lady Lake",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "350531",
@@ -855,27 +844,7 @@
         }
       ],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
-    },
-    {
-      "msid": "350531",
-      "district_number": "35",
-      "district_name": "Lake",
-      "school_name": "Lake Virtual School",
-      "type": "virtual",
-      "levels": [
-        "ES",
-        "MS",
-        "HS"
-      ],
-      "grades": "K-12",
-      "status": "open",
-      "charter": false,
-      "title_i": null,
-      "locale": "Tavares",
-      "programs": [],
-      "source": "FLDOE MSID / NCES CCD (120105008311)",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "359028",
@@ -893,7 +862,7 @@
       "locale": "Altoona",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "350541",
@@ -911,7 +880,7 @@
       "locale": "Mascotte",
       "programs": [],
       "source": "FLDOE MSID / NCES CCD (120105001119)",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "350261",
@@ -930,7 +899,11 @@
       "locale": "Minneola",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25",
+      "former_names": [
+        "Minneola Elementary School"
+      ],
+      "id_evidence": "FLDOE report 2026-12-24; federal lists: 35-0261 was MINNEOLA ELEMENTARY SCHOOL through 2013, a conversion charter from 2014 (read 2026-12-24; years are school years by their first half)."
     },
     {
       "msid": "350149",
@@ -948,7 +921,7 @@
       "locale": "Mount Dora",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "350631",
@@ -967,7 +940,7 @@
       "locale": "Paisley",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "359031",
@@ -986,7 +959,7 @@
       "locale": "Clermont",
       "programs": [],
       "source": "FLDOE MSID / NCES CCD (120105005598)",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "359018",
@@ -1014,7 +987,8 @@
         }
       ],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25",
+      "official_name": "ALEE ACADEMY CHARTER SCHOOL"
     },
     {
       "msid": "359041",
@@ -1043,7 +1017,7 @@
         }
       ],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "359039",
@@ -1062,7 +1036,7 @@
       "locale": "Tavares",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "350431",
@@ -1081,7 +1055,7 @@
       "locale": "Clermont",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "359032",
@@ -1109,7 +1083,7 @@
         }
       ],
       "source": "Lake County Schools website / Charter Schools USA",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "359027",
@@ -1128,7 +1102,7 @@
       "locale": "Clermont",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25"
     },
     {
       "msid": "359002",
@@ -1141,13 +1115,240 @@
         "MS"
       ],
       "grades": "K-8",
-      "status": "open",
+      "status": "closed",
       "charter": true,
       "title_i": null,
       "locale": "Paisley",
       "programs": [],
       "source": "FLDOE MSID / Lake County Schools website",
-      "verified": null
+      "verified": "2026-12-25",
+      "status_effective": "2024-06-30",
+      "decision_id": "dec-school-35-hope-forest-academy"
+    },
+    {
+      "msid": "350042",
+      "district_number": "35",
+      "district_name": "Lake",
+      "school_name": "Lincoln Park Education Center",
+      "type": "alternative",
+      "levels": [
+        "HS"
+      ],
+      "grades": "9-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Clermont",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "350100",
+      "district_number": "35",
+      "district_name": "Lake",
+      "school_name": "Minneola Horizon Academy K-8",
+      "type": "combination",
+      "levels": [
+        "ES",
+        "MS"
+      ],
+      "grades": "PK-8",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Minneola",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "357001",
+      "district_number": "35",
+      "district_name": "Lake",
+      "school_name": "Lake Virtual Instruction Program",
+      "type": "virtual",
+      "levels": [
+        "ES",
+        "MS",
+        "HS"
+      ],
+      "grades": "K-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Eustis",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "id_note": "This ID is the virtual program the district runs with an outside provider.",
+      "part_of": "Lake Virtual School",
+      "decision_id": "dec-school-35-lake-virtual-school"
+    },
+    {
+      "msid": "357004",
+      "district_number": "35",
+      "district_name": "Lake",
+      "school_name": "Lake Virtual Franchise",
+      "type": "virtual",
+      "levels": [
+        "ES",
+        "MS",
+        "HS"
+      ],
+      "grades": "K-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Eustis",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "id_note": "This ID is the district's Florida Virtual School franchise.",
+      "part_of": "Lake Virtual School",
+      "decision_id": "dec-school-35-lake-virtual-school"
+    },
+    {
+      "msid": "357006",
+      "district_number": "35",
+      "district_name": "Lake",
+      "school_name": "Lake Virtual Instruction Course Offerings",
+      "type": "virtual",
+      "levels": [
+        "ES",
+        "MS",
+        "HS"
+      ],
+      "grades": "K-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Eustis",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "id_note": "This ID is for single online courses the district offers.",
+      "part_of": "Lake Virtual School",
+      "decision_id": "dec-school-35-lake-virtual-school"
+    },
+    {
+      "msid": "357023",
+      "district_number": "35",
+      "district_name": "Lake",
+      "school_name": "Lake Virtual Instruction Program (District Provided)",
+      "type": "virtual",
+      "levels": [
+        "ES",
+        "MS",
+        "HS"
+      ],
+      "grades": "K-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Eustis",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "id_note": "This ID is the virtual program the district runs itself.",
+      "part_of": "Lake Virtual School",
+      "decision_id": "dec-school-35-lake-virtual-school"
+    },
+    {
+      "msid": "359004",
+      "district_number": "35",
+      "district_name": "Lake",
+      "school_name": "Nonschool Exceptional Education",
+      "type": "exceptional",
+      "levels": [
+        "ES",
+        "MS",
+        "HS"
+      ],
+      "grades": "PK-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Tavares",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "id_note": "Florida gives this ID the district office's address; the program itself may run elsewhere."
+    },
+    {
+      "msid": "359005",
+      "district_number": "35",
+      "district_name": "Lake",
+      "school_name": "Nonschool Adult Education",
+      "type": "other",
+      "levels": [],
+      "grades": "Adult",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Eustis",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "359013",
+      "district_number": "35",
+      "district_name": "Lake",
+      "school_name": "Lake County ACER Program",
+      "type": "alternative",
+      "levels": [
+        "MS",
+        "HS"
+      ],
+      "grades": "6-12",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Tavares",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25"
+    },
+    {
+      "msid": "359014",
+      "district_number": "35",
+      "district_name": "Lake",
+      "school_name": "Non School PK",
+      "type": "alternative",
+      "levels": [
+        "PK"
+      ],
+      "grades": "PK",
+      "status": "open",
+      "charter": false,
+      "title_i": null,
+      "locale": "Tavares",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "id_note": "Florida gives this ID the district office's address; the program itself may run elsewhere."
+    },
+    {
+      "msid": "359061",
+      "district_number": "35",
+      "district_name": "Lake",
+      "school_name": "Pinecrest Lakes Preparatory",
+      "type": "charter",
+      "levels": [
+        "HS"
+      ],
+      "grades": "9-12",
+      "status": "open",
+      "charter": true,
+      "title_i": null,
+      "locale": "Clermont",
+      "programs": [],
+      "source": "FLDOE School Verification Report",
+      "verified": "2026-12-25",
+      "former_names": [
+        "Pinecrest Lakes Middle/High Academy"
+      ]
     }
   ]
 }
