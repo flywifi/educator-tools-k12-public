@@ -159,11 +159,15 @@ def check() -> list[str]:
                 problems.append(f"{key}: {name} is {s['status']} without a valid date")
             if ref:
                 linked.add(ref)
-                names = [name, s.get("school_display_name"), *(s.get("former_names") or [])]
+                names = [n for n in [name, s.get("school_display_name"), s.get("part_of"), *(s.get("former_names") or [])] if isinstance(n, str)]
                 if ref not in records:
                     problems.append(f"{key}: {name} points to decision {ref}, which is not in {DECISIONS.name}")
                 elif not any(n and n in records[ref].get("claim", "") for n in names):
                     problems.append(f"{key}: {name} points to decision {ref}, which is about another school")
+        groups = [s.get("part_of") for s in idx.get("schools", []) if s.get("part_of") is not None]
+        problems += [f"{key}: part_of is not text: {g!r}" for g in groups if not isinstance(g, str)]
+        problems += [f"{key}: only one school is part of {g!r}; its siblings must carry the same words" for g in groups
+                     if isinstance(g, str) and groups.count(g) == 1]
         problems += [f"{key}: ID {m} is on {len(names)} schools: {', '.join(names)}" for m, names in seen.items() if len(names) > 1]
         aside = idx.get("not_schools", {})
         if not isinstance(aside, dict):
@@ -181,9 +185,10 @@ def check() -> list[str]:
         if own and (by_msid(own[0]) or {}).get("school_name") != own[1]:
             problems.append(f"{key}: ID {own[0]} does not resolve to {own[1]}")
     for ref, d in records.items():
-        removed = "The entry was removed on " in d.get("decision_log", {}).get("chosen_interpretation", "")
-        if ref not in linked and not removed:
-            problems.append(f"decision {ref}: no school points to it, and it does not say its entry was removed")
+        chosen = d.get("decision_log", {}).get("chosen_interpretation", "")
+        removed = "The entry was removed on " in chosen
+        if ref not in linked and not removed and "The entry was split on " not in chosen:
+            problems.append(f"decision {ref}: no school points to it, and it does not say its entry was removed or split")
         if ref in linked and removed:
             problems.append(f"decision {ref} says its entry was removed, but a school points to it")
     return problems
@@ -198,15 +203,16 @@ def query(district=None, level=None, type=None, status=None, magnet=False, find=
     if level:
         rows = [s for s in rows if level in (s.get("levels") or [])]
     if type:
-        rows = [s for s in rows if s.get("type") == type]
+        rows = [s for s in rows if s.get("type") == type or (type == "charter" and s.get("charter"))]   # a virtual charter is both
     if status:
         rows = [s for s in rows if s.get("status") == status]
     if magnet:
         rows = [s for s in rows if _has_program(s, {"magnet", "choice"})]
     if find:
-        q = find.lower()
+        flat = lambda n: re.sub("['\u2019]", "", n.lower())       # "Eagles Nest" is "Eagle's Nest"
+        q = flat(find)
         rows = [s for s in rows if q == s.get("msid", "") or any(
-            q in n.lower() for n in [s.get("school_name", ""), s.get("school_display_name") or "",
+            q in flat(n) for n in [s.get("school_name", ""), s.get("school_display_name") or "",
                                      s.get("official_name") or "", s.get("part_of") or "", *(s.get("former_names") or [])])]
     return rows
 
@@ -225,7 +231,8 @@ def stats() -> dict:
             "district": idx.get("district_name"), "key": idx["_district_key"],
             "snapshot": idx.get("snapshot"), "completeness": idx.get("completeness", "seed"),
             "schools": len(ss), "programs": programs, "by_status": by_status, "by_level": by_level,
-            "note": "SEED — populate the full index from FLDOE MSID" if idx.get("completeness") == "seed" else ""})
+            "note": {"seed": "SEED — populate the full index from FLDOE MSID",
+                     "complete": "every open school FLDOE lists under this district's number; programs are not checked"}.get(idx.get("completeness"), "")})
     return out
 
 
@@ -233,14 +240,14 @@ def _fmt(s: dict) -> str:
     progs = ", ".join(p.get("program_name", "?") for p in s.get("programs", [])) or "-"
     extra = "".join(f"  {k}: {v}" for k, v in (("since", s.get("status") != "open" and s.get("status_effective")),
                                                ("part of", s.get("part_of")),
-                                               ("formerly", "; ".join(s.get("former_names") or [])),
+                                               ("also known as", "; ".join(s.get("former_names") or [])),
                                                ("note", s.get("id_note"))) if v)
     return f"{s.get('msid','?'):8} [{s.get('status','?'):12}] {s.get('school_name','?')}  ({'/'.join(s.get('levels') or [])})  programs: {progs}{extra}"
 
 
 def main(argv) -> int:
     ap = argparse.ArgumentParser(description="Query the schools + programs index (offline, public non-PII).")
-    ap.add_argument("--district", help="district folder key, e.g. 'ocps'")
+    ap.add_argument("--district", help="48, Orange or ocps")
     ap.add_argument("--level", choices=["PK", "ES", "MS", "HS", "combo"])
     ap.add_argument("--type")
     ap.add_argument("--status", choices=["open", "closed", "planned", "consolidated", "renamed"])
@@ -252,6 +259,15 @@ def main(argv) -> int:
     ap.add_argument("--json", action="store_true", help="emit JSON instead of text")
     a = ap.parse_args(argv)
 
+    if a.district:
+        sys.path.insert(0, str(HERE.parent.parent / "tools"))
+        from offline_index import which_district
+        folders = {str(i.get("district_number", "")): [re.sub(r"\s+(County|Public|Schools?)\b.*$", "", i.get("district_name", "")), i["_district_key"]] for i in load()}
+        try:
+            a.district = folders[which_district(a.district, folders)][1]
+        except ValueError as e:                            # "0 school(s)" would read as a district without schools
+            print(e, file=sys.stderr)
+            return 1
     if not _districts():
         print(json.dumps({"status": "error", "detail": "no district indexes under canonical-sources/schools/*/schools.json"}))
         return 1
@@ -270,7 +286,7 @@ def main(argv) -> int:
     else:
         for s in rows:
             print(_fmt(s))
-        print(f"\n{len(rows)} school(s).  (completeness is per-district; see --stats)")
+        print(f"\n{len(rows)} school(s).  (--stats says how complete each district's list of schools is; programs are not checked)")
     return 0
 
 

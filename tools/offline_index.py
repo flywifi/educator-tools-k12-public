@@ -43,6 +43,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import sqlite3
 import sys
 import time
@@ -407,15 +408,17 @@ def _build_into(db: Path) -> tuple[dict, str, dict]:
         # ---- schools ----
         # `status` carries its date ("closed 2026-06-30"). `aka` holds display, group, official and former names
         # and IS searched, so "Cypress Park" finds Sally Ride Elementary. `id_note` is the line a teacher needs
-        # when a school merged, reopened under a new ID, or covers several official IDs.
+        # when a school merged, reopened under a new ID, or covers several official IDs. A name with an apostrophe
+        # is there without it too: Florida writes EAGLES NEST, and so do teachers. Likewise "NE Roberts" for "N.E. Roberts".
         conn.execute(f"CREATE {V} schools {using}(msid UNINDEXED, school_name, status UNINDEXED, aka, "
                      f"id_note UNINDEXED, district UNINDEXED, "
                      f"type UNINDEXED, levels UNINDEXED, grades UNINDEXED, locale, programs)" if fts else
                      "CREATE TABLE schools (msid TEXT, school_name TEXT, status TEXT, aka TEXT, id_note TEXT, district TEXT, type TEXT, levels TEXT, grades TEXT, locale TEXT, programs TEXT)")
-        n = 0
+        n, known = 0, {}
         for sf in _school_files():
             doc = json.loads(sf.read_text(encoding="utf-8"))
             dnum = str(doc.get("district_number", ""))
+            known[dnum] = [_county(doc.get("district_name", "")), sf.parent.name]
             for s in doc.get("schools", []):
                 progs = ", ".join(
                     (p.get("program_name", "") if isinstance(p, dict) else str(p))
@@ -423,12 +426,13 @@ def _build_into(db: Path) -> tuple[dict, str, dict]:
                 name, status = s.get("school_name", ""), s.get("status", "") or ""
                 if status != "open" and s.get("status_effective"):
                     status += " " + s["status_effective"]
-                aka = "; ".join(dict.fromkeys(
-                    n for n in [s.get("school_display_name"), s.get("part_of"), s.get("official_name"),
-                                *(s.get("former_names") or [])] if n and n != name))
+                aka = [n for n in [s.get("school_display_name"), s.get("part_of"), s.get("official_name"),
+                                   *(s.get("former_names") or [])] if n]
+                aka = "; ".join(dict.fromkeys(n for n in aka + [_bare(n) for n in [name, *aka]] if n != name))
+                kind = s.get("type", "") + (", charter" if s.get("charter") and s.get("type") != "charter" else "")
                 conn.execute("INSERT INTO schools VALUES (?,?,?,?,?,?,?,?,?,?,?)",
                              (s.get("msid", ""), name, status, aka, s.get("id_note", "") or "", dnum,
-                              s.get("type", ""), ",".join(s.get("levels", [])), s.get("grades", ""),
+                              kind, ",".join(s.get("levels", [])), s.get("grades", ""),
                               s.get("locale", "") or "", progs))
                 n += 1
         counts["schools"] = n
@@ -487,6 +491,7 @@ def _build_into(db: Path) -> tuple[dict, str, dict]:
         conn.execute("INSERT INTO idx_meta VALUES ('built_at', ?)", (built_at,))
         conn.execute("INSERT INTO idx_meta VALUES ('engine', ?)", (engine,))
         conn.execute("INSERT INTO idx_meta VALUES ('counts', ?)", (json.dumps(counts),))
+        conn.execute("INSERT INTO idx_meta VALUES ('districts', ?)", (json.dumps(known),))
         conn.execute("INSERT INTO idx_meta VALUES ('fingerprint', ?)", (_fingerprint(sources),))
         conn.commit()
     finally:
@@ -521,10 +526,9 @@ def _q(table, search_cols, text, filters, limit):
                 raise ValueError(f"unknown filter column: {col!r}")
             where.append(f"{col} = ?"); params.append(val)
         if text and engine == "fts5":
-            import re as _re
             # PREFIX match (token*) so "fraction" also matches "fractions"/"fractional" — FTS5
             # unicode61 does not stem, and exact-token match silently misses inflected forms.
-            match = " ".join(f'"{t}"*' for t in _re.findall(r"[A-Za-z0-9.]+", text))
+            match = " ".join(f'"{t}"*' for t in re.findall(r"[A-Za-z0-9.]+", text))
             sql = f"SELECT * FROM {table} WHERE {table} MATCH ?"
             params = [match] + params
             if where:
@@ -546,9 +550,168 @@ def _q(table, search_cols, text, filters, limit):
         conn.close()
 
 
+def _bare(name: str) -> str:
+    """The name without apostrophes, and with initials written together: "N.E. Roberts" -> "NE Roberts"."""
+    return re.sub(r"\b([A-Z])\. ?([A-Z])\.", r"\1\2", re.sub("['\u2019]", "", name))
+
+
+def _county(name: str) -> str:
+    """"Orange" from "Orange County Public Schools"."""
+    return re.sub(r"\s+(county|public|schools?|district)\b.*$", "", name.strip(), flags=re.I)
+
+
+_DISTRICT_WORDS = {"county", "co", "public", "school", "schools", "district", "board", "of", "the", "number", "no", "florida", "fl"}
+
+
+def which_district(value: str, known: dict[str, list[str]]) -> str:
+    """The number in `known` ({"48": ["Orange", "ocps"]}) that a person means by 48, 048, Orange, "48 Orange", "Orange
+    County, FL", "School District of Osceola County" or ocps. Every word has to belong to it: "Orange City" is a town in
+    Volusia, "Lake Wales" one in Polk. An unknown one is an error, because a filter that matches nothing looks like a
+    school that does not exist."""
+    given, short = value, re.search(r"\(([A-Za-z]{2,6})\)\s*$", value)
+    if short and short[1].upper() == "".join(w[0] for w in re.findall(r"[A-Za-z]+", value[:short.start()]) if w.lower() not in ("of", "the")).upper():
+        value = value[:short.start()]                      # "(SCPS)" after "Seminole County Public Schools": its initials say nothing new
+    words = [w for w in re.findall(r"[a-z0-9]+", value.lower()) if w not in _DISTRICT_WORDS]
+    said, digits = " ".join(w for w in words if not w.isdigit()), {w.lstrip("0") for w in words if w.isdigit()}
+    for number, names in known.items():
+        theirs = [" ".join(re.findall(r"[a-z0-9]+", n.lower())) for n in names]
+        if words and digits <= {number.lstrip("0")} and (not said or said in theirs or set(said.split()) <= set(" ".join(theirs).split())):
+            return number
+    raise ValueError(f"unknown district {given!r}. This list covers " + ", ".join(f"{n} {known[n][0]}" for n in sorted(known))
+                     + ". Give the number or the name")
+
+
+def district_number(value: str) -> str:
+    """which_district() for the districts in the index."""
+    if not DB.exists():                                    # connecting would create an empty one
+        raise FileNotFoundError(fix_hint("index not built"))
+    conn = sqlite3.connect(DB)
+    try:
+        row = conn.execute("SELECT value FROM idx_meta WHERE key='districts'").fetchone()
+    finally:
+        conn.close()
+    return which_district(value, json.loads(row[0])) if row else value.strip().zfill(2)      # none: an older index
+
+
+# What people write, and what the names in the list have. HS, MS and ES are read as the level first: as typed, "Viera
+# ES" finds whatever has a word that begins with "es". The others are tried only when a search finds nothing ("Sr."
+# stays in "John F. Turner Sr. Elementary", and is "Senior" in Florida's names of high schools).
+_LEVELS = {"hs": "high", "ms": "middle", "es": "elementary"}
+_LONG = {**_LEVELS, "saint": "st", "ft": "fort", "mt": "mount", "jr": "junior", "sr": "senior", "acad": "academy", "ctr": "center"}
+
+
+def search_schools(text: str, district: str | None = None, limit: int = 10) -> tuple[list[dict], int]:
+    """(the best `limit` rows, how many match). Six digits are a state ID. Otherwise: the school with exactly this name,
+    then those that carry it as an everyday, group or former name, then names that contain it as typed (their own name
+    before another one), then the rest; open before closed in each. "Apopka HS" and "Blankner K8" are read as written out."""
+    filters = [("district", district_number(district))] if district else []
+    cols = ["school_name", "aka", "locale", "programs"]
+    rows = _q("schools", cols, "", [*filters, ("msid", text.strip())], 10) if re.fullmatch(r"\d{6}", text.strip()) else []
+    want = text
+    for words in (_LEVELS, {}, _LONG) if not rows else ():
+        want = re.sub(r"\w+", lambda m: words.get(m[0].lower(), m[0]), text)
+        both = (want, re.sub(r"\bk(\d+)\b", r"K-\1", want, flags=re.I), re.sub(r"\bk-(\d+)\b", r"K\1", want, flags=re.I))
+        for spelled in dict.fromkeys(both):                # "K8" and "K-8" are one word, written two ways
+            rows += [r for r in _q("schools", cols, spelled, filters, 100000) if r not in rows]
+        if rows:
+            break
+
+    def plain(name: str) -> str:
+        words = re.findall(r"[a-z0-9]+", re.sub("['\u2019]", "", name.lower()))
+        return re.sub(r"\bk (\d+)\b", r"k\1", " ".join(w for w in words if w not in ("school", "the")))      # "K-8" is "K8"
+    want = plain(want)
+
+    def rank(r: dict) -> tuple[int, bool]:
+        aka = [f for n in r["aka"].split("; ") for f in (n, re.sub(r"\s*\([^()]*\)$", "", n))]
+        tier = (0 if plain(r["school_name"]) == want else 1 if want in map(plain, aka) else
+                2 if f" {want}" in f" {plain(r['school_name'])}" else 3 if any(f" {want}" in f" {plain(n)}" for n in aka) else 4)
+        return tier, r["status"] != "open"
+    rows.sort(key=rank)                                    # stable: within a rank the index's own order stays
+    return compact_schools(rows[:limit]), len(rows)
+
+
 def compact_schools(rows: list[dict]) -> list[dict]:
     """Drop `aka` and `id_note` when empty (nearly always), so an ordinary school row stays short."""
     return [{k: v for k, v in r.items() if v or k not in ("aka", "id_note")} for r in rows]
+
+
+def _test_search(ck) -> None:
+    """The part of self_test() about finding schools: on the index just built, for every school in it."""
+    global DB
+    conn = sqlite3.connect(DB)
+    every = [dict(zip(("msid", "school_name", "aka", "district", "status"), r)) for r in
+             conn.execute("SELECT msid, school_name, aka, district, status FROM schools")]
+    conn.close()
+    lost = [s["school_name"] for s in every if s["status"] == "open"
+            and [r["school_name"] for r in search_schools(s["school_name"], s["district"], 1)[0]] != [s["school_name"]]]
+    ck("search: every open school comes first for its own full name", every and not lost or print(lost) is not None)
+    lost = [s["school_name"] for s in every if s["school_name"] not in [r["school_name"] for r in search_schools(s["school_name"], s["district"])[0]]]
+    ck("search: every entry, open or closed, is found under its own name", not lost or print(lost) is not None)
+    groups: dict[tuple[str, str], set[str]] = {}
+    for s in every:
+        for n in s["aka"].split("; "):
+            if n and s["status"] == "open":
+                groups.setdefault((n, s["district"]), set()).add(s["msid"])
+    cut = [n for (n, _d), ids in groups.items() if 1 < len(ids) <= 10 and not ids <= {r["msid"] for r in search_schools(n)[0]}]
+    ck("search: a name several schools carry finds all of them, without a district and at the default limit", not cut or print(cut) is not None)
+    own = {(s["school_name"], s["district"]) for s in every}
+    late = [n for n, d in {(n, s["district"]) for s in every if s["status"] != "open" for n in s["aka"].split("; ")} & set(groups) - own
+            if search_schools(n, d, 1)[0][0]["status"] != "open"]
+    ck("search: under a name that open and closed schools share, an open one comes first", not late or print(late) is not None)
+    quoted = [s for s in every if "'" in s["school_name"] and s["status"] == "open"]
+    ck("search: a name typed without its apostrophe is found", quoted and all(
+        s["msid"] in {r["msid"] for r in search_schools(s["school_name"].replace("'", ""), s["district"])[0]} for s in quoted))
+    one = next(s for s in every if s["msid"].isdigit() and s["status"] == "open")
+    ck("search: six digits are a state ID", [r["msid"] for r in search_schools(one["msid"])[0]] == [one["msid"]])
+    few, total = search_schools("Elementary", "48", 3)
+    short = [(s, re.sub(r" (High|Middle|Elementary) School$", lambda m: f" {m[1][0]}S", s["school_name"])) for s in every if s["status"] == "open"]
+    short = [s["school_name"] for s, n in short if n != s["school_name"] and s["msid"] not in {r["msid"] for r in search_schools(n, s["district"], 50)[0]}]
+    ck("search: 'Apopka HS' finds Apopka High School, and so for every High, Middle and Elementary", not short or print(short) is not None)
+    # Two made-up schools: the search engine's own order would put the short entry first.
+    conn = sqlite3.connect(DB)
+    cols = [d[0] for d in conn.execute("SELECT * FROM schools LIMIT 0").description]
+    for row in ({"msid": "990001", "school_name": "Zzyx East Charter School", "aka": "Zzyx Quillon Early Academy"},
+                {"msid": "990002", "school_name": "Zzyx Quillon Community Academy of the Arts and Sciences at Long Harbor",
+                 "locale": "Long Harbor Township", "programs": "Arts; Sciences; Long Harbor Studies"},
+                {"msid": "990003", "school_name": "Zzyx Lakeside K8 Academy"}, {"msid": "990004", "school_name": "Zzyx Harbor K-8 School"}):
+        conn.execute("INSERT INTO schools VALUES (?,?,?,?,?,?,?,?,?,?,?)", [{"status": "open", "district": "99", **row}.get(c, "") for c in cols])
+    conn.commit()
+    got = [r["msid"] for r in search_schools("Zzyx Quillon")[0]]
+    k8 = [[r["msid"] for r in search_schools(q)[0]] for q in ("Zzyx Lakeside K8 Academy", "zzyx lakeside k8")]
+    both = [{r["msid"] for r in search_schools(q, None, 100000)[0]} for q in ("K8", "k-8")], [r["msid"] for r in search_schools("Zzyx Harbor K8")[0]]
+    conn.execute("DELETE FROM schools WHERE district = '99'")
+    conn.commit()
+    conn.close()
+    ck("search: among names that contain what was typed, a school's own name comes before another one's old name", got == ["990002", "990001"])
+    ck("search: a name that really has K8 in it is found as typed", k8 == [["990003"]] * 2)
+    ck("search: K8 and K-8 are one word: each finds the schools written either way", all({"990003", "990004"} <= found for found in both[0]) and both[1] == ["990004"])
+    real_index, DB = DB, DB.with_name("none.db")
+    try:
+        search_schools("Elementary", "48")
+        ck("search: no index is an error, and none is created by looking", False)
+    except FileNotFoundError:
+        ck("search: no index is an error, and none is created by looking", not DB.exists())
+    DB = real_index
+    ck("search: it says how many match, not how many it shows", len(few) == 3 and total > 50)
+    ck("search: a district by number, by name and by folder is one district", total == search_schools("Elementary", "Orange County", 1)[1]
+       == search_schools("Elementary", "ocps", 1)[1] and district_number("5") == district_number("Brevard") == "05")
+    try:
+        search_schools("Elementary", "Miami-Dade")
+        ck("search: a district this list does not cover is an error, not zero schools", False)
+    except ValueError as e:
+        ck("search: a district this list does not cover is an error, not zero schools", "48 Orange" in str(e))
+    known = {"05": ["Brevard", "brevard"], "35": ["Lake", "lake"], "48": ["Orange", "ocps"], "49": ["Osceola", "osceola"]}
+
+    def means(value: str) -> str | None:
+        try:
+            return which_district(value, known)
+        except ValueError:
+            return None
+    ck("a district as people write it, and as the error message lists it", [means(v) for v in ("48 Orange", "048", "District 48", "Orange, FL",
+       "OCPS", "Orange County Public Schools (OCPS)", "School District of Osceola County, FL", "School Board of Brevard County", "05 Brevard",
+   "Lake County Schools (LCS)", "School District of Osceola County (SDOC)", "Orange OCPS")] == ["48"] * 6 + ["49", "05", "05", "35", "49", "48"])
+    ck("...but a town is not a district, and a number and a name must agree", [means(v) for v in (
+       "Orange City", "Lake Wales", "49 Orange", "48 49", "", "county", "4", "Miami-Dade", "Orange Lake", "Lake County (OCPS)", "Orange (Osceola)", "Orange County (CA)")] == [None] * 12)
 
 
 def self_test() -> int:
@@ -607,6 +770,10 @@ def self_test() -> int:
         ck("a journal an older version's killed build left is gone, so SQLite can't roll it into the new index",
            files() == ["offline.db"] and db_current() is True)
         full = DB.read_bytes()
+        if _school_files():
+            _test_search(ck)
+        else:
+            print("SKIP the search checks: this copy has no school files to build an index from")
         meta("UPDATE idx_meta SET value='built-from-older-data' WHERE key='fingerprint'")
         ck("an index built from older data is noticed", db_current() is False)
 
@@ -777,7 +944,7 @@ def main(argv) -> int:
     ap.add_argument("--private", help="search private/independent schools (AISF, etc.)")
     ap.add_argument("--resource", help="toolkit resource links for a standard code")
     ap.add_argument("--source", help="search the data-source endpoint index")
-    ap.add_argument("--district"); ap.add_argument("--grade"); ap.add_argument("--subject")
+    ap.add_argument("--district", help="with --school: 48, Orange or ocps"); ap.add_argument("--grade"); ap.add_argument("--subject")
     ap.add_argument("--limit", type=int, default=10)
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--self-test", action="store_true",
@@ -793,16 +960,17 @@ def main(argv) -> int:
     if a.stats:
         return stats()
     ensure_current()        # after an update, never answer from an index older than the data
-    rows, label = None, ""
+    rows, label, total = None, "", 0
     try:
         if a.course is not None:
             rows = _q("courses", ["course_number", "title"], a.course, [], a.limit); label = "courses"
         elif a.school is not None:
-            filt = [("district", a.district)] if a.district else []
-            rows = compact_schools(_q("schools", ["school_name", "aka", "locale", "programs"],
-                                      a.school, filt, a.limit)); label = "schools"
+            rows, total = search_schools(a.school, a.district, max(1, a.limit)); label = "schools"
         elif a.private is not None:
-            rows = _q("private_schools", ["school_name", "head"], a.private, [], a.limit); label = "private_schools"
+            rows = _q("private_schools", ["school_name", "head"], a.private, [], 100000); label = "private_schools"
+            rows, total = rows[:max(1, a.limit)], len(rows)
+            if a.district:
+                print("(--district does not apply to the private-school directory)", file=sys.stderr)
         elif a.standards is not None:
             filt = [(c, v) for c, v in [("subject", a.subject), ("grade", a.grade)] if v]
             # `detail` is searched but not returned: a hit inside a clarification should surface the
@@ -819,13 +987,15 @@ def main(argv) -> int:
             rows = _q("data_sources", ["id", "label", "category"], a.source, [], a.limit); label = "data_sources"
         else:
             ap.print_help(); return 0
-    except FileNotFoundError as e:
+    except (FileNotFoundError, ValueError) as e:
         print(str(e), file=sys.stderr); return 1
+    more = max(0, total - len(rows))
     if a.json:
-        print(json.dumps({"index": label, "count": len(rows), "results": rows,
+        print(json.dumps({"index": label, "count": len(rows), **({"more": more} if more else {}), "results": rows,
                           "advisory": "verify standards/courses on CPALMS"}, indent=2))
     else:
-        print(f"{len(rows)} {label} match(es):")
+        print(f"{max(total, len(rows))} {label} match(es)" + (f", the first {len(rows)} shown. " + ("Add --district, type" if label == "schools"
+              else "Type") + " more of the name, or raise --limit" if more else "") + ":")
         for r in rows:
             # An id_note must arrive whole: "reopened as ..." cut short is worse than no note.
             print("  " + "  ".join(f"{k}={v}" for k, v in r.items() if v)[:480 if label == "schools" else 200])

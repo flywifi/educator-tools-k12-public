@@ -44,6 +44,16 @@ All notable changes to the Teacher Operating System (TOS) ecosystem. Format foll
   `macos-15` is run on `macos-26` with an empty PATH before the bundle is packed (`docs/MACOS.md`).
 
 ### Fixed
+- **School searches put the right school first and say when they leave some out** (`offline_index.py --school`, the
+  `lookup_school` tool). A school's exact name comes first, then schools that carry it as an everyday or former name,
+  open before closed; when more match than are shown, the answer says how many. A district works by name (`Orange`) and
+  as `5` for `05`, and an unknown one is an error: it used to look like a school that does not exist. A six-digit state
+  ID finds its school, and so does a name without its apostrophe, or with HS, MS or ES for High, Middle or Elementary.
+- **The setup check asks better questions** (`shared/graph/spine.py --confirm`): when a saved name fits several open
+  schools it names them, says which of their names fits, and how to settle it. A campus without an ID of its own is
+  settled by saving the ID its note gives. In a teacher pack, which has no school files, the check uses the index.
+- **`schools.py`**: `--type charter` includes virtual charters, `--district` takes a name or number and refuses an
+  unknown one, and `--check` guards `part_of` and `not_schools`.
 - **Source registries re-checked** (`canonical-sources/registries/`): the MSID source points at
   FLDOE's EDS (the old page is 404); FAST at its current `/best/` page; the House education committee
   at its 2026-2028 ID; ASN marked live (it was wrongly 'likely defunct'); the 6A entry relabelled to the

@@ -1,4 +1,4 @@
-<!-- last_reviewed: 2026-12-24 | owner: index-maintainer -->
+<!-- last_reviewed: 2026-12-25 | owner: index-maintainer -->
 # Offline reference index — zero-token lookups
 
 `tools/offline_index.py` builds a local SQLite **FTS5** index (`offline.db`, a gitignored,
@@ -12,23 +12,23 @@ python3 tools/offline_index.py --verify    # is the index stale vs its sources? 
 python3 tools/offline_index.py --stats     # row counts + token-savings + freshness
 python3 tools/offline_index.py --course "Precalculus Honors"
 python3 tools/offline_index.py --standards "fractions" --grade 3 --subject math
-python3 tools/offline_index.py --school "Boone" --district 48   # former names match; shows open/closed
+python3 tools/offline_index.py --school "Boone" --district 48   # former names match; shows open/closed; also: --district Orange, --school 480111
 python3 tools/offline_index.py --resource SC.5.P.10.1     # CPALMS toolkit links for a standard
 python3 tools/offline_index.py --source assessment        # authoritative data endpoints
 ```
 
 ## What's indexed
 
-| table | rows | source |
-|---|---|---|
-| `standards` | 6,574 | `shared/standards/resources/florida/data/*.json` |
-| `courses` | 4,607 | `canonical-sources/references/fl-course-codes.json` |
-| `schools` | 695 | `canonical-sources/schools/*/schools.json` |
-| `private_schools` | 508 | `canonical-sources/schools/private/*.json` |
-| `toolkit_resources` | 1,445 | `canonical-sources/references/toolkit-content/*.json` + `references/fl-instructional-toolkits.json` (standard → CPALMS link) |
-| `data_sources` | 62 | `canonical-sources/registries/fldoe-data-sources.json` |
+| table | source |
+|---|---|
+| `standards` | `shared/standards/resources/florida/data/*.json` |
+| `courses` | `canonical-sources/references/fl-course-codes.json` |
+| `schools` | `canonical-sources/schools/*/schools.json` |
+| `private_schools` | `canonical-sources/schools/private/*.json` |
+| `toolkit_resources` | `canonical-sources/references/toolkit-content/*.json` + `references/fl-instructional-toolkits.json` (standard → CPALMS link) |
+| `data_sources` | `canonical-sources/registries/fldoe-data-sources.json` |
 
-(Counts are also recorded in `index-manifest.json`; regenerate with `--build` if this table drifts.)
+(How many rows each has: `counts` in `index-manifest.json`, which `--build` writes, or `--stats`.)
 
 ## Token reduction — how it's achieved, and how much
 
@@ -48,7 +48,7 @@ chars/token), against the corpus you would otherwise have to load:
 | lookup | corpus tokens (if loaded) | measured lookup tokens | reduction |
 |---|---|---|---|
 | course code ("Precalculus") | 272,579 | **244** | 99.91% |
-| school ("Boone", district 48) | 96,741 | **101** | 99.89% |
+| school ("Boone", district 48) | over 100,000 | **101** | 99.9% |
 | standards ("fractions", gr 3) | 469,986 | **344** | 99.93% |
 | toolkit resources (SC.5.P.10.1) | 169,368 | **191** | 99.89% |
 | data source ("assessment") | 7,236 | **155** | 97.86% |

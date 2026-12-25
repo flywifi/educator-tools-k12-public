@@ -81,7 +81,7 @@
           },
           "district": {
             "type": "string",
-            "description": "public-school district filter"
+            "description": "public-school district: number or county, e.g. 48 or Orange"
           },
           "private": {
             "type": "boolean",

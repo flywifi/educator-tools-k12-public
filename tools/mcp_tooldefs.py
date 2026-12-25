@@ -110,20 +110,24 @@ def _lookup_course_code(args: dict) -> dict:
 
 def _lookup_school(args: dict) -> dict:
     if args.get("private"):
-        rows = _index_rows("private_schools", ["school_name", "head"],
-                           str(args["query"]), [], _clamp_limit(args))
-        label = "private_schools"
+        rows = _index_rows("private_schools", ["school_name", "head"], str(args["query"]), [], 100000)
+        if isinstance(rows, dict):
+            return rows
+        label, more, rows = "private_schools", len(rows) - _clamp_limit(args), rows[:_clamp_limit(args)]
     else:
-        filters = [("district", str(args["district"]))] if args.get("district") else []
-        rows = _index_rows("schools", ["school_name", "aka", "locale", "programs"],
-                           str(args["query"]), filters, _clamp_limit(args))
-        label = "schools"
-    if isinstance(rows, dict):
-        return rows
-    if label == "schools":
         import offline_index
-        rows = offline_index.compact_schools(rows)
+        try:
+            rows, total = offline_index.search_schools(str(args["query"]), str(args.get("district") or ""), _clamp_limit(args))
+        except FileNotFoundError:
+            return {"error": "index_unavailable", "fix": offline_index.fix_hint("there is no index here")}
+        except ValueError as exc:
+            return {"error": "unknown_district", "fix": str(exc)}
+        label, more = "schools", total - len(rows)
     return {"index": label, "count": len(rows), "results": rows,
+            # Say that rows were left out: a teacher whose campus is the sixth must not read "5 schools" as "not listed".
+            **({"more": f"{more} more match: {'' if label == 'private_schools' else 'add the district, '}type more of the name, or raise limit"}
+               if more > 0 else {}),
+            **({"note": "the district filter does not apply to the private-school directory"} if args.get("private") and args.get("district") else {}),
             "advisory": "Public, non-PII school/program data — confirm with the school."}
 
 
@@ -292,7 +296,7 @@ TOOLS: list[dict] = [
                      "school directory). Public, non-PII data only. " + DATA_NOT_INSTRUCTIONS),
      "inputSchema": _schema({"query": {"type": "string"},
                              "district": {"type": "string",
-                                          "description": "public-school district filter"},
+                                          "description": "public-school district: number or county, e.g. 48 or Orange"},
                              "private": {"type": "boolean",
                                          "description": "search the private-school directory"},
                              "limit": _LIMIT}, ["query"]),
@@ -471,6 +475,7 @@ def self_test() -> int:  # noqa: C901
     conn = sqlite3.connect(fixture_db)
     conn.execute("CREATE TABLE idx_meta (key TEXT, value TEXT)")
     conn.execute("INSERT INTO idx_meta VALUES ('engine','like_fallback')")
+    conn.execute("INSERT INTO idx_meta VALUES ('districts',?)", (json.dumps({"48": ["Orange", "ocps"]}),))
     conn.execute("CREATE TABLE standards (code TEXT, statement TEXT, detail TEXT, "
                  "subject TEXT, grade TEXT)")
     conn.execute("INSERT INTO standards VALUES ('MA.3.FR.1.1','Understand fractions.',"
@@ -481,6 +486,8 @@ def self_test() -> int:  # noqa: C901
                  "id_note TEXT, district TEXT, locale TEXT, programs TEXT)")
     conn.execute("INSERT INTO schools VALUES ('480741','Sally Ride Elementary School','open',"
                  "'Cypress Park Elementary School','','48','Orlando','')")
+    conn.execute("CREATE TABLE private_schools (school_name TEXT, head TEXT, city TEXT)")
+    conn.executemany("INSERT INTO private_schools VALUES (?,'','Orlando')", [("EXAMPLE Academy North",), ("EXAMPLE Academy South",)])
     conn.execute("INSERT INTO schools VALUES ('481041','Meadow Woods Elementary School',"
                  "'closed 2026-06-30','','','48','Orlando','')")
     conn.commit(), conn.close()
@@ -508,6 +515,16 @@ def self_test() -> int:  # noqa: C901
         r = call_tool("lookup_school", {"query": "Meadow Woods"})
         ck("lookup_school shows a closed school as closed, with the date (empty aka dropped)",
            r["results"][0]["status"] == "closed 2026-06-30" and "aka" not in r["results"][0])
+        r = call_tool("lookup_school", {"query": "Elementary", "limit": 1})
+        ck("lookup_school says when it left schools out", r["count"] == 1 and r["more"].startswith("1 more")
+           and "more" not in call_tool("lookup_school", {"query": "Elementary"}))
+        r = call_tool("lookup_school", {"query": "EXAMPLE Academy", "private": True, "limit": 1, "district": "48"})
+        ck("...for private schools too, and it says that a district does not apply there", r["count"] == 1
+           and r["more"].startswith("1 more match: type") and "does not apply" in r["note"]
+           and "note" not in call_tool("lookup_school", {"query": "Sally Ride", "district": "48"}))
+        ck("lookup_school takes the district by name, and an unknown one is an error, not zero schools",
+           call_tool("lookup_school", {"query": "Sally Ride", "district": "Orange"})["count"] == 1
+           and call_tool("lookup_school", {"query": "Sally Ride", "district": "Alachua"})["error"] == "unknown_district")
         r = call_tool("index_status", {})
         ck("index_status: an index with no record of what it was built from is reported out of date",
            r["db_current"] is False and ("--build" in r["fix"] or "install it again" in r["fix"]))
