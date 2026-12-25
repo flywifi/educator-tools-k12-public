@@ -15,7 +15,7 @@ shared/context/source-roles.json.
 
 then append `rec` to "decisions" in school-decisions.json, set the entry's `decision_id` to
 rec["decision_id"], and run: python3 canonical-sources/schools/schools.py --check
-A correction is a new record with a new id, not an edit. Stdlib only.
+A different decision is a new record with a new id; what happens to an entry later is added to its record, with the date. Stdlib only.
 """
 from __future__ import annotations
 

@@ -6,6 +6,10 @@ All notable changes to the Teacher Operating System (TOS) ecosystem. Format foll
 ## [Unreleased]
 
 ### Added
+- **217 open schools** that FLDOE lists and the seven district lists lacked, such as Apopka High, Merritt Island
+  High and Avalon Middle. All 872 open schools FLDOE lists under the seven districts' numbers are there now. That
+  includes alternative, special-education, virtual, adult and detention-center IDs, because teachers work there too.
+  Five schools we had are now also found by the name their district uses, such as Mt. Dora High.
 - **The school check now names every open school a list lacks, and can add it** (`tools/msid_lookup.py
   --reconcile --add-missing`). The type, levels, grades, charter flag, magnet and town come from FLDOE's own
   codes. `completeness` in each district's `schools.json` is now computed: `complete` means no open school under
@@ -15,7 +19,7 @@ All notable changes to the Teacher Operating System (TOS) ecosystem. Format foll
   Both harvest runners report what is missing; neither adds anything by itself.
 - **`part_of`**, a new optional field: the everyday name of a school that has several state IDs. School searches look in it.
 - **Decision records with minority reports for contested schools**
-  (`canonical-sources/schools/school-decisions.json`, 31 records): where sources disagreed or several
+  (`canonical-sources/schools/school-decisions.json`, 32 records): where sources disagreed or several
   official schools fit, the choice, the reason, the reading that was not chosen and who could settle it.
   `canonical-sources/schools/decide.py` builds one; `shared/context/source-roles.json` gains a
   `school_identity` claim type. **`schools.py --check`** runs in CI: no ID on two schools, every entry
@@ -62,7 +66,7 @@ All notable changes to the Teacher Operating System (TOS) ecosystem. Format foll
   2026-12-24). Before: 55 state IDs sat on two or more schools. Now every ID belongs to one school; 23
   schools are marked closed and 3 consolidated, with dates. 12 schools the matcher couldn't place were
   found under another name, 4 took FLDOE's current name, 7 old-name duplicates were merged (old names
-  stay searchable), 14 entries with no single ID say why and name the official IDs, and 20 schools got
+  stay searchable), 2 campuses with no ID of their own say why, and 20 schools got
   the town FLDOE gives. **If you set up a profile before this release, pick your school again: the saved
   ID may belong to another school.** The raw FLDOE file is not committed (it lists staff).
 - **`schools.py --status`, `--magnet` and `--find` no longer stop with an error** on Volusia schools whose
@@ -97,6 +101,12 @@ All notable changes to the Teacher Operating System (TOS) ecosystem. Format foll
   'Haines City Elementary'; four may be programs without an ID of their own, such as 'Brevard ESE Center -
   North'. Each keeps a decision record in `school-decisions.json` that says it was removed and who could
   confirm otherwise.
+
+### Changed
+- **12 entries that had no state ID are now their official IDs**: Orange County Virtual School is four, Osceola
+  Technical College three, UCP Charter seven. A search for the old name finds all of them, and a note says what each
+  virtual ID is for. If you teach at one, pick your school again in the setup wizard. Three closed virtual IDs are
+  listed too, so 26 schools are marked closed now.
 
 ## [1.11.0] — 2026-11-28
 

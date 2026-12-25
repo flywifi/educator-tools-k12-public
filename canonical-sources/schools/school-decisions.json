@@ -1,6 +1,6 @@
 {
-  "_comment": "Decision records for school entries where sources disagreed or several official schools fit, each with the reading that was not chosen (its minority report). A person decided each one; canonical-sources/schools/decide.py puts it in the shape of shared/context/decision.schema.json and ranks disagreeing sources through shared/context/sot_resolver.py (claim type school_identity). A school entry points here with decision_id. A record whose entry was removed says so and stays, so the removal can be re-examined. `escalate` marks the ones an office or person outside this repo still has to answer. A correction is a new record, not an edit. Policy: shared/context/minority-report.md.",
-  "updated": "2026-12-24",
+  "_comment": "Decision records for school entries where sources disagreed or several official schools fit, each with the reading that was not chosen (its minority report). A person decided each one; canonical-sources/schools/decide.py puts it in the shape of shared/context/decision.schema.json and ranks disagreeing sources through shared/context/sot_resolver.py (claim type school_identity). A school entry points here with decision_id. A record whose entry was removed or split says so and stays, so it can be re-examined. `escalate` marks the ones an office or person outside this repo still has to answer. A different decision is a new record. What happens to an entry later (split, removed, a question answered) is added to its record, with the date. Policy: shared/context/minority-report.md.",
+  "updated": "2026-12-25",
   "human_review_required": true,
   "decisions": [
     {
@@ -9,13 +9,14 @@
       "claim_type": "school_identity",
       "context_ref": null,
       "decision_log": {
-        "chosen_interpretation": "None of its own. Four state IDs: 487023 OCVS Digital Academy, 487004 Virtual Franchise, 487001 Virtual Instruction Program, 487006 course offerings.",
+        "chosen_interpretation": "None of its own. Four state IDs: 487023 OCVS Digital Academy, 487004 Virtual Franchise, 487001 Virtual Instruction Program, 487006 course offerings. The entry was split on 2026-12-25: each official ID is now an entry of its own, found by this name. Its programs went to 487004: the school's own site calls itself the OCVS Virtual Franchise (ocvs.ocps.net, read 2026-12-25).",
         "why_it_won": "Each official ID is its own school or program in FLDOE's list, and one entry cannot carry several. By source: fldoe_msid outranks seed_list for this claim type.",
         "winning_scope": "state",
         "winning_source": "fldoe_msid",
         "supporting_claim_ids": [],
         "supporting_source_ids": [
-          "FLDOE School Verification Report, 2026-12-24"
+          "FLDOE School Verification Report, 2026-12-24",
+          "Orange County Virtual School, ocvs.ocps.net, read 2026-12-25"
         ],
         "confidence": "high"
       },
@@ -30,21 +31,15 @@
       ],
       "failed_to_merge": [
         {
-          "interpretation_a": "None of its own. Four state IDs: 487023 OCVS Digital Academy, 487004 Virtual Franchise, 487001 Virtual Instruction Program, 487006 course offerings.",
-          "interpretation_b": "One entry for each official ID.",
-          "why_not_mergeable": "Each official ID is its own school or program in Florida's list. One entry cannot carry several, and picking one would be a guess."
+          "interpretation_a": "One entry for each official ID: 487001, 487004, 487006, 487023.",
+          "interpretation_b": "One combined entry without an ID, as this list had until 2026-12-25.",
+          "why_not_mergeable": "One entry cannot carry several state IDs, and a teacher there would have none to save."
         }
       ],
-      "residual_uncertainty": [
-        {
-          "statement": "A teacher there has no state ID to save that leads back to this entry.",
-          "what_would_resolve_it": "Split the entry into its official schools when the missing schools are added.",
-          "impact_if_wrong": "Their profile shows no school status or programs."
-        }
-      ],
+      "residual_uncertainty": [],
       "minority_report_required": true,
       "escalate": false,
-      "resolved_by": "maintainer review, 2026-12-24; sources ranked by shared/context/sot_resolver.py",
+      "resolved_by": "maintainer review, 2026-12-24; entry split 2026-12-25; sources ranked by shared/context/sot_resolver.py",
       "human_review_required": true
     },
     {
@@ -53,7 +48,7 @@
       "claim_type": "school_identity",
       "context_ref": null,
       "decision_log": {
-        "chosen_interpretation": "None of its own. Three schools: 480200 Elementary, 480103 K-8, 480089 Middle/High.",
+        "chosen_interpretation": "None of its own. Three schools: 480200 Elementary, 480103 K-8, 480089 Middle/High. The entry was split on 2026-12-25: each official ID is now an entry of its own, found by this name.",
         "why_it_won": "Each official ID is its own school or program in FLDOE's list, and one entry cannot carry several. By source: fldoe_msid outranks seed_list for this claim type.",
         "winning_scope": "state",
         "winning_source": "fldoe_msid",
@@ -74,21 +69,15 @@
       ],
       "failed_to_merge": [
         {
-          "interpretation_a": "None of its own. Three schools: 480200 Elementary, 480103 K-8, 480089 Middle/High.",
-          "interpretation_b": "One entry for each official ID.",
-          "why_not_mergeable": "Each official ID is its own school or program in Florida's list. One entry cannot carry several, and picking one would be a guess."
+          "interpretation_a": "One entry for each official ID: 480089, 480103, 480200.",
+          "interpretation_b": "One combined entry without an ID, as this list had until 2026-12-25.",
+          "why_not_mergeable": "One entry cannot carry several state IDs, and a teacher there would have none to save."
         }
       ],
-      "residual_uncertainty": [
-        {
-          "statement": "A teacher there has no state ID to save that leads back to this entry.",
-          "what_would_resolve_it": "Split the entry into its official schools when the missing schools are added.",
-          "impact_if_wrong": "Their profile shows no school status or programs."
-        }
-      ],
+      "residual_uncertainty": [],
       "minority_report_required": true,
       "escalate": false,
-      "resolved_by": "maintainer review, 2026-12-24; sources ranked by shared/context/sot_resolver.py",
+      "resolved_by": "maintainer review, 2026-12-24; entry split 2026-12-25; sources ranked by shared/context/sot_resolver.py",
       "human_review_required": true
     },
     {
@@ -97,34 +86,29 @@
       "claim_type": "school_identity",
       "context_ref": null,
       "decision_log": {
-        "chosen_interpretation": "None of its own. Seven campuses, each with its own state ID: 480065 Downtown, 480070 Pine Hills, 480068 West Orange, 480090 East, 480184 Bailes, 480183 Transitional Learning, 481013 Immersive Learning.",
+        "chosen_interpretation": "None of its own. Seven campuses, each with its own state ID: 480065 Downtown, 480070 Pine Hills, 480068 West Orange, 480090 East, 480184 Bailes, 480183 Transitional Learning, 481013 Immersive Learning. The entry was split on 2026-12-25: each official ID is now an entry of its own, found by this name. Not every campus got the 'fully inclusive' program: sources disagree about 480183: its own page says '100% ESE focus', and OCPS's list calls it an inclusion model (both read 2026-12-25).",
         "why_it_won": "Each official ID is its own school or program in FLDOE's list, and one entry cannot carry several.",
         "winning_scope": "state",
         "winning_source": "fldoe_msid",
         "supporting_claim_ids": [],
         "supporting_source_ids": [
-          "FLDOE School Verification Report, 2026-12-24"
+          "FLDOE School Verification Report, 2026-12-24",
+          "UCP Charter Schools, www.ucpcharter.org/tla, and OCPS's list of charter schools, ocps.net, read 2026-12-25"
         ],
         "confidence": "high"
       },
       "conflicts": [],
       "failed_to_merge": [
         {
-          "interpretation_a": "None of its own. Seven campuses, each with its own state ID: 480065 Downtown, 480070 Pine Hills, 480068 West Orange, 480090 East, 480184 Bailes, 480183 Transitional Learning, 481013 Immersive Learning.",
-          "interpretation_b": "One entry for each official ID.",
-          "why_not_mergeable": "Each official ID is its own school or program in Florida's list. One entry cannot carry several, and picking one would be a guess."
+          "interpretation_a": "One entry for each official ID: 480065, 480068, 480070, 480090, 480183, 480184, 481013.",
+          "interpretation_b": "One combined entry without an ID, as this list had until 2026-12-25.",
+          "why_not_mergeable": "One entry cannot carry several state IDs, and a teacher there would have none to save."
         }
       ],
-      "residual_uncertainty": [
-        {
-          "statement": "A teacher there has no state ID to save that leads back to this entry.",
-          "what_would_resolve_it": "Split the entry into its official schools when the missing schools are added.",
-          "impact_if_wrong": "Their profile shows no school status or programs."
-        }
-      ],
+      "residual_uncertainty": [],
       "minority_report_required": true,
       "escalate": false,
-      "resolved_by": "maintainer review, 2026-12-24; sources ranked by shared/context/sot_resolver.py",
+      "resolved_by": "maintainer review, 2026-12-24; entry split 2026-12-25; sources ranked by shared/context/sot_resolver.py",
       "human_review_required": true
     },
     {
@@ -133,35 +117,30 @@
       "claim_type": "school_identity",
       "context_ref": null,
       "decision_log": {
-        "chosen_interpretation": "None of its own. An umbrella: each alternative site has its own state ID, for example 481811 Acceleration East and 481841 Acceleration West.",
+        "chosen_interpretation": "None of its own: it is nine sites, each with its own state ID (480041, 480042, 480113, 480114, 480128, 480395, 480441, 481311, 485831). The entry was split on 2026-12-25: each official ID is now an entry of its own, found by this name. The nine are the sites with an open state ID that OCPS's own page for the center lists (alted.ocps.net, read 2026-12-25). This record first gave 481811 Acceleration East and 481841 Acceleration West as examples; that was wrong.",
         "why_it_won": "Each official ID is its own school or program in FLDOE's list, and one entry cannot carry several.",
         "winning_scope": "state",
         "winning_source": "fldoe_msid",
         "supporting_claim_ids": [],
         "supporting_source_ids": [
           "FLDOE School Verification Report, 2026-12-24",
-          "the OCPS website, as the 2026-06 list cited it (page and date not recorded)"
+          "the OCPS website, as the 2026-06 list cited it (page and date not recorded)",
+          "OCPS, alted.ocps.net, read 2026-12-25"
         ],
         "confidence": "medium"
       },
       "conflicts": [],
       "failed_to_merge": [
         {
-          "interpretation_a": "None of its own. An umbrella: each alternative site has its own state ID, for example 481811 Acceleration East and 481841 Acceleration West.",
-          "interpretation_b": "One entry for each official ID.",
-          "why_not_mergeable": "Each official ID is its own school or program in Florida's list. One entry cannot carry several, and picking one would be a guess."
+          "interpretation_a": "One entry for each official ID: 480041, 480042, 480113, 480114, 480128, 480395, 480441, 481311, 485831.",
+          "interpretation_b": "One combined entry without an ID, as this list had until 2026-12-25.",
+          "why_not_mergeable": "One entry cannot carry several state IDs, and a teacher there would have none to save."
         }
       ],
-      "residual_uncertainty": [
-        {
-          "statement": "A teacher there has no state ID to save that leads back to this entry.",
-          "what_would_resolve_it": "Split the entry into its official schools when the missing schools are added.",
-          "impact_if_wrong": "Their profile shows no school status or programs."
-        }
-      ],
+      "residual_uncertainty": [],
       "minority_report_required": true,
       "escalate": false,
-      "resolved_by": "maintainer review, 2026-12-24; sources ranked by shared/context/sot_resolver.py",
+      "resolved_by": "maintainer review, 2026-12-24; entry split 2026-12-25; sources ranked by shared/context/sot_resolver.py",
       "human_review_required": true
     },
     {
@@ -170,7 +149,7 @@
       "claim_type": "school_identity",
       "context_ref": null,
       "decision_log": {
-        "chosen_interpretation": "None of its own. Florida lists four open Pinecrest schools in Orlando and none has this name: 480155 Pinecrest Preparatory Charter, 480203 Pinecrest Creek Charter, 480238 Pinecrest Academy Avalon, 480283 Pinecrest Collegiate Academy. A fifth, 480162, closed in 2012.",
+        "chosen_interpretation": "None of its own. Florida lists four open Pinecrest schools in Orlando and none has this name: 480155 Pinecrest Preparatory Charter, 480203 Pinecrest Creek Charter, 480238 Pinecrest Academy Avalon, 480283 Pinecrest Collegiate Academy. A fifth, 480162, closed in 2012. The entry was split on 2026-12-25: each official ID is now an entry of its own, found by this name.",
         "why_it_won": "The name points to two of the four schools and the grade span to a third, so any ID would be a guess.",
         "winning_scope": "state",
         "winning_source": "fldoe_msid",
@@ -198,12 +177,12 @@
         {
           "statement": "Which of the four the 2026-06 list meant is unknown.",
           "what_would_resolve_it": "The OCPS charter-school list, or someone who knows the school.",
-          "impact_if_wrong": "A teacher there has no ID to save until this is settled."
+          "impact_if_wrong": "None for teachers: each of these schools is listed under its own name and ID."
         }
       ],
       "minority_report_required": true,
-      "escalate": true,
-      "resolved_by": "maintainer review, 2026-12-24; sources ranked by shared/context/sot_resolver.py",
+      "escalate": false,
+      "resolved_by": "maintainer review, 2026-12-24; entry split 2026-12-25; sources ranked by shared/context/sot_resolver.py",
       "human_review_required": true
     },
     {
@@ -212,7 +191,7 @@
       "claim_type": "school_identity",
       "context_ref": null,
       "decision_log": {
-        "chosen_interpretation": "None of its own. Three campuses: 490861 Kissimmee, 490950 St. Cloud, 490951 Poinciana.",
+        "chosen_interpretation": "None of its own. Three campuses: 490861 Kissimmee, 490950 St. Cloud, 490951 Poinciana. The entry was split on 2026-12-25: each official ID is now an entry of its own, found by this name.",
         "why_it_won": "Each official ID is its own school or program in FLDOE's list, and one entry cannot carry several. By source: fldoe_msid outranks seed_list for this claim type.",
         "winning_scope": "state",
         "winning_source": "fldoe_msid",
@@ -233,21 +212,15 @@
       ],
       "failed_to_merge": [
         {
-          "interpretation_a": "None of its own. Three campuses: 490861 Kissimmee, 490950 St. Cloud, 490951 Poinciana.",
-          "interpretation_b": "One entry for each official ID.",
-          "why_not_mergeable": "Each official ID is its own school or program in Florida's list. One entry cannot carry several, and picking one would be a guess."
+          "interpretation_a": "One entry for each official ID: 490861, 490950, 490951.",
+          "interpretation_b": "One combined entry without an ID, as this list had until 2026-12-25.",
+          "why_not_mergeable": "One entry cannot carry several state IDs, and a teacher there would have none to save."
         }
       ],
-      "residual_uncertainty": [
-        {
-          "statement": "A teacher there has no state ID to save that leads back to this entry.",
-          "what_would_resolve_it": "Split the entry into its official schools when the missing schools are added.",
-          "impact_if_wrong": "Their profile shows no school status or programs."
-        }
-      ],
+      "residual_uncertainty": [],
       "minority_report_required": true,
       "escalate": false,
-      "resolved_by": "maintainer review, 2026-12-24; sources ranked by shared/context/sot_resolver.py",
+      "resolved_by": "maintainer review, 2026-12-24; entry split 2026-12-25; sources ranked by shared/context/sot_resolver.py",
       "human_review_required": true
     },
     {
@@ -256,13 +229,14 @@
       "claim_type": "school_identity",
       "context_ref": null,
       "decision_log": {
-        "chosen_interpretation": "None of its own. Three state IDs: 497001 Virtual Instruction Program, 497004 Virtual Franchise (secondary), 497006 course offerings.",
+        "chosen_interpretation": "None of its own. Three state IDs: 497001 Virtual Instruction Program, 497004 Virtual Franchise (secondary), 497006 course offerings. The entry was split on 2026-12-25: each official ID is now an entry of its own, found by this name. Its full-time program went to 497004, which had 203 students in the federal list for 2023; 497001 had none.",
         "why_it_won": "Each official ID is its own school or program in FLDOE's list, and one entry cannot carry several. By source: fldoe_msid outranks seed_list for this claim type.",
         "winning_scope": "state",
         "winning_source": "fldoe_msid",
         "supporting_claim_ids": [],
         "supporting_source_ids": [
-          "FLDOE School Verification Report, 2026-12-24"
+          "FLDOE School Verification Report, 2026-12-24",
+          "NCES Common Core of Data school directory, 2023, read 2026-12-25"
         ],
         "confidence": "high"
       },
@@ -277,21 +251,15 @@
       ],
       "failed_to_merge": [
         {
-          "interpretation_a": "None of its own. Three state IDs: 497001 Virtual Instruction Program, 497004 Virtual Franchise (secondary), 497006 course offerings.",
-          "interpretation_b": "One entry for each official ID.",
-          "why_not_mergeable": "Each official ID is its own school or program in Florida's list. One entry cannot carry several, and picking one would be a guess."
+          "interpretation_a": "One entry for each official ID: 497001, 497004, 497006.",
+          "interpretation_b": "One combined entry without an ID, as this list had until 2026-12-25.",
+          "why_not_mergeable": "One entry cannot carry several state IDs, and a teacher there would have none to save."
         }
       ],
-      "residual_uncertainty": [
-        {
-          "statement": "A teacher there has no state ID to save that leads back to this entry.",
-          "what_would_resolve_it": "Split the entry into its official schools when the missing schools are added.",
-          "impact_if_wrong": "Their profile shows no school status or programs."
-        }
-      ],
+      "residual_uncertainty": [],
       "minority_report_required": true,
       "escalate": false,
-      "resolved_by": "maintainer review, 2026-12-24; sources ranked by shared/context/sot_resolver.py",
+      "resolved_by": "maintainer review, 2026-12-24; entry split 2026-12-25; sources ranked by shared/context/sot_resolver.py",
       "human_review_required": true
     },
     {
@@ -300,7 +268,7 @@
       "claim_type": "school_identity",
       "context_ref": null,
       "decision_log": {
-        "chosen_interpretation": "None of its own. Two open state IDs: 057004 Virtual Franchise, 057001 Virtual Instruction Program. Two others, 057006 and 057023, closed 2023-06-30.",
+        "chosen_interpretation": "None of its own. Two open state IDs: 057004 Virtual Franchise, 057001 Virtual Instruction Program. Two others, 057006 and 057023, closed 2023-06-30. The entry was split on 2026-12-25: each official ID is now an entry of its own, found by this name.",
         "why_it_won": "Each official ID is its own school or program in FLDOE's list, and one entry cannot carry several.",
         "winning_scope": "state",
         "winning_source": "fldoe_msid",
@@ -313,21 +281,15 @@
       "conflicts": [],
       "failed_to_merge": [
         {
-          "interpretation_a": "None of its own. Two open state IDs: 057004 Virtual Franchise, 057001 Virtual Instruction Program. Two others, 057006 and 057023, closed 2023-06-30.",
-          "interpretation_b": "One entry for each official ID.",
-          "why_not_mergeable": "Each official ID is its own school or program in Florida's list. One entry cannot carry several, and picking one would be a guess."
+          "interpretation_a": "One entry for each official ID: 057001, 057004.",
+          "interpretation_b": "One combined entry without an ID, as this list had until 2026-12-25.",
+          "why_not_mergeable": "One entry cannot carry several state IDs, and a teacher there would have none to save."
         }
       ],
-      "residual_uncertainty": [
-        {
-          "statement": "A teacher there has no state ID to save that leads back to this entry.",
-          "what_would_resolve_it": "Split the entry into its official schools when the missing schools are added.",
-          "impact_if_wrong": "Their profile shows no school status or programs."
-        }
-      ],
+      "residual_uncertainty": [],
       "minority_report_required": true,
       "escalate": false,
-      "resolved_by": "maintainer review, 2026-12-24; sources ranked by shared/context/sot_resolver.py",
+      "resolved_by": "maintainer review, 2026-12-24; entry split 2026-12-25; sources ranked by shared/context/sot_resolver.py",
       "human_review_required": true
     },
     {
@@ -336,7 +298,7 @@
       "claim_type": "school_identity",
       "context_ref": null,
       "decision_log": {
-        "chosen_interpretation": "None of its own. Four state IDs: 357023 district-provided program, 357004 Virtual Franchise, 357001 Virtual Instruction Program, 357006 course offerings.",
+        "chosen_interpretation": "None of its own. Four state IDs: 357023 district-provided program, 357004 Virtual Franchise, 357001 Virtual Instruction Program, 357006 course offerings. The entry was split on 2026-12-25: each official ID is now an entry of its own, found by this name.",
         "why_it_won": "Each official ID is its own school or program in FLDOE's list, and one entry cannot carry several. By source: fldoe_msid outranks seed_list for this claim type.",
         "winning_scope": "state",
         "winning_source": "fldoe_msid",
@@ -357,21 +319,15 @@
       ],
       "failed_to_merge": [
         {
-          "interpretation_a": "None of its own. Four state IDs: 357023 district-provided program, 357004 Virtual Franchise, 357001 Virtual Instruction Program, 357006 course offerings.",
-          "interpretation_b": "One entry for each official ID.",
-          "why_not_mergeable": "Each official ID is its own school or program in Florida's list. One entry cannot carry several, and picking one would be a guess."
+          "interpretation_a": "One entry for each official ID: 357001, 357004, 357006, 357023.",
+          "interpretation_b": "One combined entry without an ID, as this list had until 2026-12-25.",
+          "why_not_mergeable": "One entry cannot carry several state IDs, and a teacher there would have none to save."
         }
       ],
-      "residual_uncertainty": [
-        {
-          "statement": "A teacher there has no state ID to save that leads back to this entry.",
-          "what_would_resolve_it": "Split the entry into its official schools when the missing schools are added.",
-          "impact_if_wrong": "Their profile shows no school status or programs."
-        }
-      ],
+      "residual_uncertainty": [],
       "minority_report_required": true,
       "escalate": false,
-      "resolved_by": "maintainer review, 2026-12-24; sources ranked by shared/context/sot_resolver.py",
+      "resolved_by": "maintainer review, 2026-12-24; entry split 2026-12-25; sources ranked by shared/context/sot_resolver.py",
       "human_review_required": true
     },
     {
@@ -380,34 +336,35 @@
       "claim_type": "school_identity",
       "context_ref": null,
       "decision_log": {
-        "chosen_interpretation": "None of its own. Two open state IDs: 537001 Virtual Instruction Program, 537006 course offerings. Its franchise (537004) closed 2025-07-31.",
+        "chosen_interpretation": "None of its own. Two open state IDs: 537001 Virtual Instruction Program, 537006 course offerings. Its franchise (537004) closed 2025-07-31. The entry was split on 2026-12-25: each official ID is now an entry of its own, found by this name. In May 2025 the school board decided to close Polk Virtual School at the end of that school year. Florida closed the franchise ID (537004) on 2025-07-31 and still lists 537001 and 537006 as open. The program the combined entry listed is not carried over.",
         "why_it_won": "Each official ID is its own school or program in FLDOE's list, and one entry cannot carry several.",
         "winning_scope": "state",
         "winning_source": "fldoe_msid",
         "supporting_claim_ids": [],
         "supporting_source_ids": [
-          "FLDOE School Verification Report, 2026-12-24"
+          "FLDOE School Verification Report, 2026-12-24",
+          "Spectrum Bay News 9, 2025-05-13, 'Polk Virtual School to shutter at conclusion of school year', read 2026-12-25"
         ],
         "confidence": "high"
       },
       "conflicts": [],
       "failed_to_merge": [
         {
-          "interpretation_a": "None of its own. Two open state IDs: 537001 Virtual Instruction Program, 537006 course offerings. Its franchise (537004) closed 2025-07-31.",
-          "interpretation_b": "One entry for each official ID.",
-          "why_not_mergeable": "Each official ID is its own school or program in Florida's list. One entry cannot carry several, and picking one would be a guess."
+          "interpretation_a": "One entry for each official ID: 537001, 537006.",
+          "interpretation_b": "One combined entry without an ID, as this list had until 2026-12-25.",
+          "why_not_mergeable": "One entry cannot carry several state IDs, and a teacher there would have none to save."
         }
       ],
       "residual_uncertainty": [
         {
-          "statement": "A teacher there has no state ID to save that leads back to this entry.",
-          "what_would_resolve_it": "Split the entry into its official schools when the missing schools are added.",
-          "impact_if_wrong": "Their profile shows no school status or programs."
+          "statement": "Whether anyone still teaches under 537001 or 537006, which Florida lists as open, is not known.",
+          "what_would_resolve_it": "Polk County Public Schools, or Florida's next lists.",
+          "impact_if_wrong": "A teacher could save an ID whose school has closed; the notes on both say so."
         }
       ],
       "minority_report_required": true,
-      "escalate": false,
-      "resolved_by": "maintainer review, 2026-12-24; sources ranked by shared/context/sot_resolver.py",
+      "escalate": true,
+      "resolved_by": "maintainer review, 2026-12-24; entry split 2026-12-25; sources ranked by shared/context/sot_resolver.py",
       "human_review_required": true
     },
     {
@@ -416,14 +373,15 @@
       "claim_type": "school_identity",
       "context_ref": null,
       "decision_log": {
-        "chosen_interpretation": "None of its own. Florida lists two open Bok schools in Lake Wales and neither has exactly this name: 531601 Bok Academy (13895 Hwy 27) and 531621 Edward W Bok Academy North (401 N 4th St).",
+        "chosen_interpretation": "None of its own. Florida lists two open Bok schools in Lake Wales and neither has exactly this name: 531601 Bok Academy (13895 Hwy 27) and 531621 Edward W Bok Academy North (401 N 4th St). The entry was split on 2026-12-25: each official ID is now an entry of its own. Lake Wales Charter Schools' website (read 2026-12-25) names the two: Edward W. Bok Academy South is 531601, North is 531621.",
         "why_it_won": "Both schools are open, both are called Bok, and the federal lists show neither ever had exactly this name.",
         "winning_scope": "state",
         "winning_source": "fldoe_msid",
         "supporting_claim_ids": [],
         "supporting_source_ids": [
           "FLDOE School Verification Report, 2026-12-24",
-          "NCES Common Core of Data school directory, every school year 1986 to 2023, read 2026-12-24"
+          "NCES Common Core of Data school directory, every school year 1986 to 2023, read 2026-12-24",
+          "Lake Wales Charter Schools, www.lwcharterschools.com, read 2026-12-25"
         ],
         "confidence": "medium"
       },
@@ -444,12 +402,12 @@
         {
           "statement": "Which of the two the 2026-06 list meant is unknown.",
           "what_would_resolve_it": "Lake Wales Charter Schools, or someone who works there.",
-          "impact_if_wrong": "A teacher there has to pick one of the two IDs from the note."
+          "impact_if_wrong": "None for teachers: each of these schools is listed under its own name and ID."
         }
       ],
       "minority_report_required": true,
-      "escalate": true,
-      "resolved_by": "maintainer review, 2026-12-24; sources ranked by shared/context/sot_resolver.py",
+      "escalate": false,
+      "resolved_by": "maintainer review, 2026-12-24; entry split 2026-12-25; sources ranked by shared/context/sot_resolver.py",
       "human_review_required": true
     },
     {
@@ -458,7 +416,7 @@
       "claim_type": "school_identity",
       "context_ref": null,
       "decision_log": {
-        "chosen_interpretation": "None of its own. Florida lists this name under two open state IDs, 597004 and 597023; the instruction program is 597001. A third with this name, 597006, closed 2025-07-23.",
+        "chosen_interpretation": "None of its own. Florida lists this name under two open state IDs, 597004 and 597023; the instruction program is 597001. A third with this name, 597006, closed 2025-07-23. The entry was split on 2026-12-25: each official ID is now an entry of its own, found by this name. The federal number the 2026-06 list gave for the school (120171007703) is 597004's.",
         "why_it_won": "FLDOE gives the same name to two open IDs, and nothing here says which one teachers are reported under.",
         "winning_scope": "state",
         "winning_source": "fldoe_msid",
@@ -486,12 +444,12 @@
         {
           "statement": "Which of the two open IDs teachers are reported under is not confirmed.",
           "what_would_resolve_it": "Seminole County Public Schools.",
-          "impact_if_wrong": "A teacher there has to pick one of the two IDs from the note."
+          "impact_if_wrong": "A teacher there has to pick one of the two."
         }
       ],
       "minority_report_required": true,
       "escalate": true,
-      "resolved_by": "maintainer review, 2026-12-24; sources ranked by shared/context/sot_resolver.py",
+      "resolved_by": "maintainer review, 2026-12-24; entry split 2026-12-25; sources ranked by shared/context/sot_resolver.py",
       "human_review_required": true
     },
     {
@@ -1132,7 +1090,7 @@
         {
           "statement": "Whether 490812 continues the charter school or replaces it is not confirmed.",
           "what_would_resolve_it": "The School District of Osceola County, or the school.",
-          "impact_if_wrong": "A P.M. Wells teacher finds the old entry closed, with a pointer to an ID that is not in the list yet."
+          "impact_if_wrong": "A P.M. Wells teacher finds the old entry closed, with a pointer to an ID that is not in the list yet. (2026-12-25: that ID, 490812, is in the list now.)"
         }
       ],
       "minority_report_required": true,
@@ -1200,6 +1158,44 @@
       "minority_report_required": true,
       "escalate": false,
       "resolved_by": "maintainer review, 2026-12-24; sources ranked by shared/context/sot_resolver.py",
+      "human_review_required": true
+    },
+    {
+      "decision_id": "dec-school-53-griffin-elementary-school",
+      "claim": "Is state ID 531201 ('ELEMENTARY - N LAKELAND', Polk County) a school of its own, or Griffin Elementary School under a new number?",
+      "claim_type": "school_identity",
+      "context_ref": null,
+      "decision_log": {
+        "chosen_interpretation": "Not listed as a school of its own for now: 531201 is set aside in the Polk file's not_schools. Griffin Elementary School keeps 531231, which Florida lists as open at 3315 Kathleen Rd, and is also found as Griffin Academy, the name on its own website.",
+        "why_it_won": "Florida gives 531201 a working title and no street address, and lists 531231 as open at that address; nothing we could read says which of the two the school's teachers are reported under.",
+        "winning_scope": "state",
+        "winning_source": "fldoe_msid",
+        "supporting_claim_ids": [],
+        "supporting_source_ids": [
+          "FLDOE School Verification Report, 2026-12-25",
+          "griffin.polkschoolsfl.com, read 2026-12-25",
+          "NCES Common Core of Data school directory, 2022 and 2023, read 2026-12-25"
+        ],
+        "confidence": "medium"
+      },
+      "conflicts": [],
+      "failed_to_merge": [
+        {
+          "interpretation_a": "Not listed as a school of its own for now: 531201 is set aside in the Polk file's not_schools. Griffin Elementary School keeps 531231, which Florida lists as open at 3315 Kathleen Rd, and is also found as Griffin Academy, the name on its own website.",
+          "interpretation_b": "531201 is the school's number now: Florida codes it as a school-wide magnet and a school of choice, open since 2024-07-01, with Griffin Elementary's mailing address, and the school's website calls it Griffin Academy.",
+          "why_not_mergeable": "One school cannot be saved under two IDs, and Florida lists both as open."
+        }
+      ],
+      "residual_uncertainty": [
+        {
+          "statement": "Whether Griffin Academy reports under 531201 or 531231 is not confirmed. The federal lists show 531201 as planned in 2022 and as closed in 2023.",
+          "what_would_resolve_it": "Polk County Public Schools.",
+          "impact_if_wrong": "A teacher there may save 531231 while the school reports under 531201. The school is found either way, and the check names 531201 as missing once Florida gives it a street address."
+        }
+      ],
+      "minority_report_required": true,
+      "escalate": true,
+      "resolved_by": "maintainer review, 2026-12-25; sources ranked by shared/context/sot_resolver.py",
       "human_review_required": true
     }
   ]

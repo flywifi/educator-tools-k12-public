@@ -201,6 +201,9 @@ jobs:
         run: |
           python3 tools/offline_index.py --school "Cypress Park" --district 48 | grep "Sally Ride"
           python3 tools/offline_index.py --school "Meadow Woods Elementary" --district 48 | grep "status=closed"
+          python3 tools/offline_index.py --school "Apopka High" --district 48 | grep "481521"
+          test "$(python3 tools/offline_index.py --school "Orange County Virtual School" --district 48 | grep -c "msid=4870")" = 4
+          python3 canonical-sources/schools/schools.py --find "Orange County Virtual School" | grep "^4 school(s)"
           python3 -c "import sqlite3; c = sqlite3.connect('canonical-sources/index/offline.db'); c.execute(\"UPDATE idx_meta SET value='older' WHERE key='fingerprint'\"); c.commit()"
           python3 tools/offline_index.py --school "Conway Middle" --district 48 | grep "481391"
           python3 tools/offline_index.py --verify

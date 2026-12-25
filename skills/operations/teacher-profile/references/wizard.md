@@ -19,7 +19,8 @@ Keep it short — smaller is more robust; depth can be added later.
 1. **Who & where** — display name; school (offer a lookup by name → MSID via
    `python3 tools/offline_index.py --school "<name>"`; data: `canonical-sources/schools/`); district.
    If the row isn't `status=open`, or has an `id_note`, read that out and confirm before saving the MSID.
-   Save the row's `school_name` together with its MSID, not the short name that was typed.
+   If several rows come back for one school (a virtual school, a college with campuses), read each `id_note` and let
+   the teacher pick. Save the row's `school_name` together with its MSID, not the short name that was typed.
    Never save an ID that ends in `XXXX`: several schools share it. For a row like that, save the open ID its note names (one of
    them, if it names several) together with the row's own name, or leave the MSID empty.
    **Always ask school type** (public / magnet / charter / virtual / home-ed / private — and if

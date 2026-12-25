@@ -1,8 +1,37 @@
-<!-- last_reviewed: 2026-12-24 | owner: repo-maintainer -->
+<!-- last_reviewed: 2026-12-25 | owner: repo-maintainer -->
 # STATE.md
 ## Teacher Operating System — Live Status & Recovery
 Update at every phase boundary and after each skill ships. Recovery package = the charters + Quality
 Gates 001–100 + `TOS_ECOSYSTEM_BUILD_OUTLINE.md` + this file.
+
+## 2026-12-25 — Every open school in the seven districts
+- **Shipped:** 217 open schools FLDOE lists and ours lacked, Apopka High and Merritt Island High among them. The
+  rule: an open ID with grades and a street address that is not a number FLDOE keeps for something other than a
+  school (its MSID guide, July 2026: scholarships, home education, contracted services, the district office); its four
+  virtual-school numbers count. Type, levels, grades and town come from FLDOE's codes; names were read one by one.
+- **Now:** 903 entries: 872 open schools with a state ID, 2 open campuses without one, 26 closed, 3 consolidated.
+  `completeness` is `complete` in all seven, and is computed by `tools/msid_lookup.py --reconcile` on every check. It covers
+  schools under a district's own number, not programs, and not schools that report elsewhere (Florida Virtual School,
+  IDEA Lakeland).
+- **Lookups:** the exact school comes first, an answer says when it leaves schools out, and a district works by name.
+- **12 entries without an ID gave way to their official IDs** (virtual schools, colleges, multi-campus charters).
+  Ten of the twelve names are now the `part_of` of their IDs; the four Pinecrest schools have theirs as a former name, and
+  the two Bok schools have it in their own. A search for the old name finds them all. Two entries stay without an ID: Seminole High's 9th Grade Center and PSI High, which Florida reports under Seminole High.
+  Their decision records say so; 11 of the 32 still wait for an answer from a district or a school (11 of 31 before): two
+  are settled and two are new. Polk closed its virtual school in 2025 and Florida still lists two of its IDs as open; and
+  Florida lists a second open ID, without a street address, at Griffin Elementary's address.
+- **Also:** three closed virtual IDs are listed (057006, 057023, 597006), 647001 no longer claims the FLVS franchise, which
+  is 647004, and that second ID, 531201, is set aside with its reason in the Polk file's `not_schools` until Florida fills it in.
+  Earlier names are a selection: the federal lists have more for some of the added schools.
+- **Every summer:** new schools open in August. Run `--fetch`, then `--reconcile`: it lists them as `MISSING`;
+  `--add-missing --confirm` adds them.
+- **Lesson:** "about 110 missing" counted ordinary schools only. Teachers also work at alternative, special-education,
+  virtual, adult and detention-center IDs, and a list that leaves them out by judgement cannot be checked for completeness.
+  And "complete" is a promise: independent reviewers found that the first version kept it by skipping, without a word,
+  any school it could not judge. A check has to say what it left out. Fixes need review too: a second round found four
+  former names that belonged to schools that never opened, and a warning that one of the fixes had made weaker.
+- **Open:** grade spans of the older entries (46 differ in level from FLDOE's code, e.g. Cocoa High 7-12) and three of their
+  charter flags; magnet programs (47 of the 78 open schools FLDOE codes as magnets have no magnet or choice program here).
 
 ## 2026-12-24 — School IDs, school lookups and source registries
 - **Shipped:** `tools/msid_lookup.py` is level-aware (Elementary/Middle/High kept, exact matches first,
@@ -38,9 +67,7 @@ Gates 001–100 + `TOS_ECOSYSTEM_BUILD_OUTLINE.md` + this file.
   changed here; nine others changed in earlier merged work since June and were not re-verified now;
   feeds-catalog got its first.
 - **Open:** 36 model-facing eval cases unrun; a `tools/standards_refresh.py --crawl` from the owner's PC
-  (fldoe.org refuses cloud IPs; CPALMS shows a CAPTCHA); about 110 open schools FLDOE lists that these
-  seed lists don't have yet (e.g. Apopka High, Merritt Island High), which is also when the 14
-  entries without an ID get split into their official schools; content fingerprints for the four moved
+  (fldoe.org refuses cloud IPs; CPALMS shows a CAPTCHA); (the open schools the lists lacked: added 2026-12-25, entry above); content fingerprints for the four moved
   registry links (`tools/source_currency.py --update-baselines` from the owner's PC); the House committee in
   `shared/feeds/feeds.json` still has an old number (3389 is the current one); the school files
   do not fully pass their own JSON schema, which nothing checks yet; grade spans, not checked here.

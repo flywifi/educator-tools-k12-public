@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T18:32:40.176790+00:00",
+  "updated": "2026-12-25T06:48:55.020956+00:00",
   "hashes": {
     "connectors": "3ab922d84f9b0b41f02415d7d4205cb85cf5b1f9f7ce471cb6c816ad21404214",
     "grade-scales": "34862da99b6d44085385e60e9e54b49ae8a657e5d328fe07ec5cf8151574f4e7",
@@ -12,7 +12,7 @@
     "versions": "a32d1b923678105bf2836ca92739bb1dd2a92632da114812ea1b4051128496bd",
     "source-registry-florida": "70e2a595543416335198815f176aeb5da1b9e09e810b754f362ea13968f1f671",
     "source-registry-ocps-schools": "8e6c361f29a7faff35fe5d37e2382637cbe24c144134d754461c30564f95102f",
-    "schools-ocps": "1c1db2c53d76446aaed98bd538ff6f11842a1c62e41acebe6d269a59937a2dde",
+    "schools-ocps": "4f62a6603bea93c8e78169d0b68304568af162ccd449b3430d9627ffb2efc40c",
     "feeds-catalog": "24aa764ecbd93aab1327de31f0607bd7bb74a0e98a5761244f0e57599b0b112c"
   }
 }
