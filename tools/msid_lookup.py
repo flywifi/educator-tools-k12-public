@@ -8,7 +8,8 @@ file (named .xls). `--fetch` downloads it in two polite requests (the home page 
 then the file). A browser-saved EDS school list (.html), an .xlsx or a .csv also load.
 
 The report also lists principals' names and e-mail addresses. This tool reads ONLY the school id,
-name, activity code and dates. `--fetch` saves the file under .harvest-cache/ at the repo root, which
+name, activity code and dates and, for a school the list lacks, its street address, town, grade, charter,
+setting, service and magnet codes. `--fetch` saves the file under .harvest-cache/ at the repo root, which
 is gitignored and outside every folder that gets packaged or shipped: never commit the raw file.
 
   --fetch      Download the School Verification Report into the (gitignored) cache.
@@ -29,6 +30,20 @@ is gitignored and outside every folder that gets packaged or shipped: never comm
                MAXEY ELEMENTARY" for Maxey Elementary), it is kept as `official_name`, so a later
                run can tell a rename from an everyday name. To accept a rename, set `school_name` to
                the new name; to let the tool re-decide one school, delete its `verified` date.
+               Every open school the report has and the list lacks is printed as MISSING, and
+               `completeness` says "complete" only when there is none. A new school opens in Florida
+               every August, so expect these each summer. NOT COUNTED is an open ID that could not be
+               judged (a code this tool does not know, or something Florida has not filled in yet), and NOT CHECKED
+               means the file lacks the codes to say: either one makes the list `partial`. FACTS is a
+               school whose type, levels, grades or charter flag came from FLDOE's codes, which now say
+               something else. What to do with each line: canonical-sources/schools/HARVESTING.md.
+  --add-missing  With --reconcile: also add those schools (dry-run unless --confirm). FLDOE's own codes
+               give the type, levels, grades, charter flag, magnet and town. An ID counts when it is
+               open, has grades and a street address, and is not a number FLDOE keeps for something
+               other than a school (scholarships, home education, migrant students, contracted
+               residential services, the teen-parent child care program, the district office). Its four
+               virtual-school numbers do count. Left for a person: one whose name an entry already has
+               (what a renumbered school looks like), and one with a closing date that has passed.
   --match / --apply / --force   The 2026-06 flags. They now run the same check as --reconcile.
   --self-test  Offline checks of the parser, the matcher, --reconcile and --fetch (local stub server).
 
@@ -45,6 +60,7 @@ Usage:
   python3 tools/msid_lookup.py --inspect   --district 48
   python3 tools/msid_lookup.py --reconcile --district 48            # dry-run
   python3 tools/msid_lookup.py --reconcile --district 48 --confirm  # write
+  python3 tools/msid_lookup.py --reconcile --add-missing            # what would be added
   python3 tools/msid_lookup.py --self-test
 
 Pass --msid-file to use a file other than the cached report.
@@ -149,14 +165,26 @@ def _is_tsv(path: Path) -> bool:
     return b"\t" in head.split(b"\n", 1)[0]
 
 
+def _read(path: Path) -> io.StringIO:
+    """The file's text. FLDOE serves UTF-8; a copy saved again by Excel on Windows is Windows-1252."""
+    raw = path.read_bytes()
+    try:
+        text = raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        text = raw.decode("cp1252", errors="replace")
+    return io.StringIO(text, newline=None)
+
+
 def load_msid_csv(path: Path) -> list[dict]:
     """Parse an FLDOE MSID source into normalized dict rows: the School Verification Report (TSV,
     any suffix), a browser-saved EDS list (.html), an .xlsx (needs openpyxl) or a .csv."""
     rows: list[dict] = []
     if _is_tsv(path):
-        text = path.read_text(encoding="utf-8-sig", errors="replace")
-        for row in csv.DictReader(io.StringIO(text), delimiter="\t"):
-            rows.append(_normalize_row(row))
+        # FLDOE does not quote its fields, so a name that starts with a quote mark must not swallow what follows
+        # it (the next columns name the principal). Excel does quote: take whole pairs off again.
+        for row in csv.DictReader(_read(path), delimiter="\t", quoting=csv.QUOTE_NONE):
+            rows.append({k: v[1:-1].replace('""', '"').strip() if len(v) > 1 and v[0] == v[-1] == '"' else v
+                         for k, v in _normalize_row(row).items()})
         return rows
 
     suffix = path.suffix.lower()
@@ -198,8 +226,7 @@ def load_msid_csv(path: Path) -> list[dict]:
         return rows
 
     # default: CSV (handles BOM)
-    text = path.read_text(encoding="utf-8-sig", errors="replace")
-    for row in csv.DictReader(io.StringIO(text)):
+    for row in csv.DictReader(_read(path)):
         rows.append(_normalize_row(row))
     return rows
 
@@ -356,6 +383,157 @@ def _also_fits(t: frozenset[str], lv: frozenset[str], rows: list[dict]) -> list[
 
 
 # ---------------------------------------------------------------------------
+# Schools the list lacks
+# ---------------------------------------------------------------------------
+
+# FLDOE, "Master School Identification (MSID) Application Guidelines", July 2026: Appendix B (grade codes),
+# Appendix A (the other codes) and "Special Use School Numbers". 99 and 112 mean no grades.
+MSID_GUIDE = "https://www.fldoe.org/core/fileparse.php/7574/urlt/0101172-msid.pdf"
+_GRADES = {int(c): g.replace("+", ", ") for c, g in (x.split(" ", 1) for x in (
+    "1 PK; 2 K; 3 K-1; 4 PK-2; 5 K-2; 6 K-3; 7 PK-3; 8 PK-5; 9 K+3-5; 10 K+3-6; 11 K-4; 12 PK-K; "
+    "13 K+4-6; 14 PK-12; 15 K-5; 16 PK-4; 17 K+5-6; 18 K-6; 19 K+6; 20 K+1+6; 21 K+6-8; 22 K-7; "
+    "23 K+7; 24 K+7-12; 25 K-8; 26 K-9; 27 PK-8; 28 K-12; 29 PK-9; 30 2; 31 1-2; 32 1-3; 33 1-4; "
+    "34 1-5; 35 1-6; 36 PK+3-5; 37 PK+9-12; 38 PK-K+3-5; 39 PK-K+5-6; 40 1-7; 41 2-3; 42 2-4; "
+    "43 3-5; 44 3-6; 45 3-7; 46 3-4; 47 K-11; 48 PK-K+4-6; 49 PK+4-5; 50 4; 51 4-5; 52 4-6; 53 4-8; "
+    "54 6; 55 PK+6-12; 56 PK-6; 57 3-8; 58 5; 59 5-6; 60 5-7; 61 5-8; 62 7-11; 63 5-12; 64 7-9+12; "
+    "65 6+9-12; 66 6-7; 67 6-8; 68 6-9; 69 6-12; 70 8-10; 71 2-6; 72 7; 73 7-8; 74 7-9; 75 7-12; "
+    "76 6-10; 77 4-12; 78 7-10; 79 8-9; 80 8-12; 81 7-Adult; 82 9; 83 9-10; 84 9-11; 85 9-12; "
+    "86 10-12; 87 11-12; 88 9-Adult; 90 Adult; 100 K-10; 101 1-8; 102 2-8; 103 6-11; 104 PK-1; "
+    "105 1-12; 106 2-7; 107 4-9; 108 2-12; 109 PK-7; 110 6-Adult; 111 12; 113 3-10; 114 3-12; "
+    "115 11-Adult; 116 5-11; 117 12-Adult; 118 3-Adult; 119 PK-2+9-12; 120 PK+6-8; 121 2-5; "
+    "122 PK+9-Adult; 123 8-Adult; "
+).strip("; ").split("; "))}
+_SPECIAL_USE = frozenset("3450 3900 3950 9001 9045 9046 9900 9992 9993 9994 9995 9996 9997".split())      # and N998, N999
+_MAGNET = {"A": "Academically talented", "B": "Criminal justice", "C": "Foreign language", "D": "International Baccalaureate",
+           "E": "Medical", "F": "Performing arts", "G": "Science and math", "H": "Technology", "I": "Advanced Placement",
+           "J": "Career academy"}
+_CAPS = frozenset("UCP OCVS OCPS FLVS DJJ OTC RCMA SCPS SVIP ESE PK VPK TAPP REAL ACER PM STEM STEAM II III IV".split())
+_SMALL = frozenset("an and at by for in of on or the to".split())      # not "a": it is an initial far more often
+
+
+# The columns an entry for a new school is made from. Without them, nobody can say what is missing.
+_NEEDS = ("grade_code", "physical_address", "physical_city", "charter_schl_stat", "schl_func_setting",
+          "primary_serv_type", "magnet_status")
+
+
+def _code(row: dict, key: str) -> str:
+    v = str(row.get(key) or "").strip().upper()
+    return "" if v == "N/A" else v
+
+
+def _grade_code(row: dict) -> int | None:
+    """8, also from Excel's "8.0"; None when it is not a number."""
+    n = re.fullmatch(r"(\d+)(?:\.0+)?", _code(row, "grade_code"))
+    return int(n.group(1)) if n else None
+
+
+def _grades(row: dict) -> tuple[str, list[str]]:
+    """('6-12', ['MS', 'HS']) from the grade code; ('', []) when it says nothing. A pre-K class in a high
+    school ("PK, 9-12") does not make it an elementary school, so it is left out of the span."""
+    text = _GRADES.get(_grade_code(row), "")
+    if not text:
+        return "", []
+    main = text.split(", ", 1)[1] if text.startswith("PK, ") else text
+    num = {"PK": -1, "K": 0, "Adult": 13}
+    spans = [[num[x] if x in num else int(x) for x in part.split("-")] for part in main.split(", ")]
+    lo, hi = spans[0][0], spans[-1][-1]
+    levels = [lv for lv, ok in (("PK", hi < 0), ("ES", lo <= 4 and hi >= 0 or lo == hi == 5),
+                                ("MS", lo <= 8 and (hi >= 7 or (hi == 6 and lo >= 5))), ("HS", lo <= 12 and hi >= 9)) if ok]
+    return main, levels
+
+
+# The values FLDOE's guide gives each code (record layout, items 34, 36, 44 and 51). Anything else is new to this tool.
+_VALUES = {"charter_schl_stat": set("RCTBHZ"), "schl_func_setting": set("BDHJLMNPTVZ"), "primary_serv_type": set("RSBVAO"),
+           "magnet_status": set("SPZ")}
+
+
+def _teaches(row: dict) -> tuple[bool, str]:
+    """(True, "") for an open ID where students are taught: it has grades and a street address, and is not a number
+    FLDOE keeps for something other than a school (scholarships, home education, migrant students, contracted
+    residential services, the teen-parent child care program, the district office). Its four virtual-school numbers
+    do count. (False, "") when it plainly is not one; (False, why) when a person should know it was left out."""
+    n, status = _msid_col(row)[2:], _official_status(row)[0]
+    if status in ("closed", "planned") or n in _SPECIAL_USE or n.endswith(("998", "999")) or _grade_code(row) in (99, 112):
+        return False, ""
+    if status is None:
+        return False, "the file does not say whether it is open"
+    blank = [k for k in _NEEDS if k != "physical_city" and not _code(row, k)] + ["grade_code"] * (_grade_code(row) == 0)
+    if blank:                                              # FLDOE's code 0 means "not yet assigned"
+        return False, f"Florida has not filled in {', '.join(k.upper() for k in dict.fromkeys(blank))} yet"
+    if not _grades(row)[0]:
+        return False, f"grade code {_code(row, 'grade_code')} is not one this tool knows ({MSID_GUIDE}, Appendix B)"
+    odd = [f"{k.upper()} {_code(row, k)}" for k, ok in _VALUES.items() if _code(row, k) not in ok]
+    if odd:
+        return False, f"{', '.join(odd)} is not a code this tool knows ({MSID_GUIDE})"
+    return True, ""
+
+
+def _title(name: str) -> str:
+    """FLDOE's capitals as people write them: "APOPKA HIGH" -> "Apopka High School"."""
+    def word(w: str) -> str:
+        if w in _CAPS or re.fullmatch(r"K-?\d+|\d+-\d+|([A-Z]\.)+", w):
+            return w
+        if len(w) == 1:                                    # an initial: "Maynard A. Traviss"
+            return w + "." * w.isalpha()
+        if re.search(r"[-/()]", w):
+            return "".join(x if len(x) == 1 else word(x) for x in re.split(r"([-/()])", w))
+        if re.match(r"[OLD]'[A-Z]{2}", w):                 # O'Dell, L'Ouverture
+            return w[:3] + w[3:].lower()
+        w = w[:1] + w[1:].lower()
+        return "Mc" + w[2:3].upper() + w[3:] if w.startswith("Mc") and len(w) > 4 else w
+    name = re.sub(r"\bST(?:\.| )(?=[A-Z])", "ST. ", re.sub(r"(?<=\w)\(", " (", name.upper()))
+    out = " ".join(word(w) for w in name.split())
+    out = re.sub(r"^A\. ", "A ", out)
+    out = re.sub(r"(?<=[\w.,)] )(" + "|".join(_SMALL) + r")\b", lambda m: m.group(0).lower(), out, flags=re.I)
+    return out + " School" if re.search(r"\b(Elementary|Middle|High|Charter)$", out) else out
+
+
+def _town(row: dict) -> str | None:
+    t = _title(re.sub(r"^(SAINT|ST\.?) ", "ST. ", _code(row, "physical_city")))
+    return {"Deland": "DeLand", "Debary": "DeBary", "Championsgate": "ChampionsGate"}.get(t, t) or None
+
+
+_FROM_CODES = "FLDOE School Verification Report"       # an entry's `source` while its facts are FLDOE's codes
+
+
+def _new_entry(row: dict, dist: str, district_name: str, as_of: str) -> dict:
+    """A schools.json entry for a school the list lacks, from FLDOE's own codes."""
+    grades, levels = _grades(row)
+    charter = _code(row, "charter_schl_stat") in ("R", "C", "T", "B", "H")
+    setting, service, magnet = (_code(row, k) for k in ("schl_func_setting", "primary_serv_type", "magnet_status"))
+    kind = ("other" if service == "A" else "virtual" if setting == "V" else "charter" if charter else "career_technical" if "T" == setting or "V" == service
+            else "exceptional" if service == "S" else "alternative" if service == "B" else "other" if service == "O"
+            else "magnet" if magnet == "S" else "combination" if len(levels) > 1 else "traditional")
+    entry = {"msid": _msid_col(row), "district_number": dist, "district_name": district_name,
+             "school_name": _title(_school_col(row)), "type": kind, "levels": levels, "grades": grades, "status": "open",
+             "charter": charter, "title_i": None, "locale": _town(row), "programs": [],
+             "source": _FROM_CODES, "verified": as_of}
+    if magnet in ("S", "P"):
+        entry["programs"].append({
+            "program_name": "School-wide magnet" if magnet == "S" else "Magnet program", "program_type": "magnet",
+            "focus": _MAGNET.get(_code(row, "magnet_specialty")), "status": "active", "source": _FROM_CODES})
+    if _tokens(entry["school_name"]) != _tokens(_school_col(row)):
+        entry["official_name"] = _school_col(row)
+    return entry
+
+
+def _changed(school: dict, row: dict, gone: list[str]) -> list[str]:
+    """What FLDOE's codes now say otherwise about a school whose type, grades, levels and charter flag came from them.
+    A column that is `gone` from the whole file says nothing about one school."""
+    now, code, out = _new_entry(row, "", "", ""), _code(row, "grade_code"), []
+    known = {k: k not in gone and bool(_code(row, k)) and _code(row, k) in _VALUES.get(k, {_code(row, k)}) for k in _NEEDS}
+    if "grade_code" not in gone and not now["grades"]:
+        out.append("no grades" if _grade_code(row) in (99, 112) else f"grade code {code}, which this tool does not know"
+                   if _grade_code(row) else "nothing about its grades")
+    out += [f"{k.upper()} {_code(row, k)}, which this tool does not know" if _code(row, k) else f"nothing under {k.upper()}"
+            for k in _VALUES if k not in gone and not known[k]]
+    fields = (["grades", "levels"] if now["grades"] else []) + (["charter"] if known["charter_schl_stat"] else [])
+    if now["grades"] and known["charter_schl_stat"] and known["schl_func_setting"] and known["primary_serv_type"] and known["magnet_status"]:
+        fields.append("type")
+    return out + [f"{k} {school.get(k)} -> {now[k]}" for k in fields if school.get(k) != now[k]]
+
+
+# ---------------------------------------------------------------------------
 # District folder detection
 # ---------------------------------------------------------------------------
 
@@ -456,7 +634,8 @@ def _near_row(school: dict, free: list[dict], threshold: float) -> tuple[dict | 
 
 
 def reconcile(schools_path: Path, msid_rows: list[dict], as_of: str,
-              threshold: float = 0.65, confirm: bool = False, max_changed: float = 0.10) -> dict:
+              threshold: float = 0.65, confirm: bool = False, max_changed: float = 0.10,
+              add_missing: bool = False) -> dict:
     """Check every school in one schools.json against the report. See the module docstring.
 
     Settled entries are left alone:
@@ -494,11 +673,13 @@ def reconcile(schools_path: Path, msid_rows: list[dict], as_of: str,
         by_id.setdefault(_msid_col(r), r)
     schools = data.get("schools", [])
     placeholder = f"{dist}XXXX"
-    out = {k: [] for k in ("confirmed", "corrected", "status_changed", "review", "unresolved")}
+    out = {k: [] for k in ("confirmed", "corrected", "status_changed", "review", "unresolved", "facts")}
 
     def is_id(m) -> bool:
         return bool(re.fullmatch(r"\d{6}", m or ""))
 
+    listed = {s.get("msid") for s in schools}
+    gone = [k for k in _NEEDS if not any(_code(r, k) for r in rows)]          # columns this file does not have, or has empty
     noted = {i for i, s in enumerate(schools) if not is_id(s.get("msid")) and s.get("id_note")}
     protected = [i for i, s in enumerate(schools) if s.get("verified") and is_id(s.get("msid"))]
     kept = {schools[i]["msid"]: i for i in protected}
@@ -524,6 +705,10 @@ def reconcile(schools_path: Path, msid_rows: list[dict], as_of: str,
         if status and when:
             s["status_effective"] = when
         s["verified"] = as_of
+        if s.get("source") == _FROM_CODES and status == "open":
+            new = _changed(s, r, gone)                     # facts that came from FLDOE's codes: say when those change
+            if new:
+                out["facts"].append({"msid": s["msid"], "school": s["school_name"], "changes": new})
         if _tokens(_school_col(r)) != _tokens(s["school_name"]):
             s["official_name"] = _school_col(r)       # verified under this name: a later rename will show
         else:
@@ -563,20 +748,24 @@ def reconcile(schools_path: Path, msid_rows: list[dict], as_of: str,
         s, r = schools[i], cur_row[i]
         ours, now = _tokens(s["school_name"]), _cand_tokens(r) if r is not None else frozenset()
         # The same name on another ID: ours ("Evans High"), or else Florida's for this ID ("MAYNARD EVANS HIGH").
+        # Not one that has an entry here already: Seminole's virtual IDs share a name, and none replaces another.
         theirs = now or _tokens(s.get("official_name") or "")
-        ex = [x for x in exact[i] if _msid_col(x) != s["msid"]] or [
-            x for x in rows if theirs and _cand_tokens(x) == theirs and _msid_col(x) != s["msid"]
+        ex = [x for x in exact[i] if _msid_col(x) not in listed] or [
+            x for x in rows if theirs and _cand_tokens(x) == theirs and _msid_col(x) not in listed
             and _official_status(x)[0] == "open"]
         twin = _msid_col(ex[0]) if len(ex) == 1 else None
         if r is None:
             why = "this ID is not in the file" + (f"; this exact name is now on {twin}" if twin else "")
         elif twin and _official_status(r)[0] == "closed" and _official_status(ex[0])[0] == "open":
             why = f"Florida closed this ID and lists the same name, open, as {twin}: probably a new number"
-        elif now == ours or (now == _tokens(s.get("official_name") or "") and (now & ours) - _LEVELS):
+        elif now == ours or (now == _tokens(s.get("official_name") or "") and ((now & ours) - _LEVELS or s.get("id_evidence"))):
             assign(i, r, "verified")
             continue
         else:
-            why = "Florida's name for this ID has changed" + (f"; this exact name is now on {twin}" if twin else "")
+            why = ("our name for this ID and Florida's share no word. If they are one school, say in `id_evidence` how you know"
+                   if now == _tokens(s.get("official_name") or "") else "Florida's name for this ID has changed" if s.get("official_name") else
+                   "our name for this ID and Florida's differ: Florida changed it, or ours was edited (then put Florida's "
+                   "in `official_name`)") + (f"; this exact name is now on {twin}" if twin else "")
         review(i, why)
         held.append(i)
 
@@ -643,6 +832,60 @@ def reconcile(schools_path: Path, msid_rows: list[dict], as_of: str,
             "closest": (f"{_msid_col(near[0][1])} {_school_col(near[0][1])} "
                         f"[{_official_status(near[0][1])[0]}] {near[0][0]:.2f}") if near else None})
 
+    # Open schools the list lacks. A file that lacks the codes, or in which most of the schools we have would not
+    # count either (a damaged or reformatted column), cannot say: None.
+    total, used = len(schools), {s.get("msid") for s in schools}
+    ours = [_teaches(r)[0] for m, r in by_id.items() if m in used and _official_status(r)[0] == "open"]
+    cannot = (f"the file has nothing under {', '.join(k.upper() for k in gone)}" if gone else
+              "by its codes, most of the open schools we have would not count either" if sum(ours) < len(ours) / 2 else "")
+    missing, unjudged, fresh = None if cannot else [], [], {}
+    aside_all = data.get("not_schools", {})
+    bad_aside = not isinstance(aside_all, dict) or any(
+        not re.fullmatch(dist + r"\d{4}", str(k)) or not isinstance(v, str) or not v.strip() for k, v in aside_all.items())
+    aside_all = {} if bad_aside else aside_all
+    names: dict[frozenset[str], dict] = {}
+    for key in ("school_name", "official_name", "school_display_name", "former_names", "part_of"):
+        for s in schools:
+            for n in (s.get(key) or []) if key == "former_names" else [s.get(key) or ""]:
+                for form in {n, re.sub(r"\s*\([^()]*\)$", "", n)} - {""}:      # "Lake Virtual School (LVS)" is both
+                    names.setdefault(_tokens(form), s)
+    for mid, r in sorted(by_id.items()) if missing is not None else ():
+        counts, why = _teaches(r)
+        if mid in used or not counts:
+            if why and mid not in used:
+                # A person set it aside while Florida had not filled the row in. A code the tool does not know is another matter.
+                aside, since = why.startswith("Florida has not filled in") and aside_all.get(mid), _iso(r.get("date_opened"))
+                unjudged.append({"msid": mid, "school": _school_col(r), "aside": bool(aside), "why": why
+                                 + (f" (open since {since})" if since else "") + (f". Set aside here: {aside}" if aside else
+                                    ". Its line in `not_schools` does not cover a code the tool does not know" if mid in aside_all else "")})
+            continue
+        entry = _new_entry(r, dist, (schools[0] if schools else data).get("district_name") or data.get("district_name", ""), as_of)
+        twin, ended = names.get(_cand_tokens(r)), _iso(r.get("date_closed"))
+        ask = (f"{twin.get('msid')} {twin['school_name']} has this name too. Find out which one it is before adding it" if twin else
+               f"Florida calls it open but gives a closing date, {ended}. Find out before adding it" if ended and ended <= as_of else "")
+        same = fresh.get(_cand_tokens(r))
+        missing.append({"msid": mid, "school": entry["school_name"], "grades": entry["grades"], "town": entry["locale"],
+                        "added": add_missing and not ask, "ask": ask or same and f"same name as {same}. Give each a name of its own, or a `part_of`"})
+        fresh.setdefault(_cand_tokens(r), mid)
+        if missing[-1]["added"]:
+            schools.append(entry)
+
+    # A person's set-aside is taken out, and said, only when it is plainly over: the ID has an entry, is closed, or counts as
+    # a school now. Anything else is left alone: a typing mistake and an ID Florida dropped look the same.
+    have, counts_now = {s.get("msid") for s in schools}, {x["msid"] for x in missing or ()}
+    stale, strays = {}, []
+    for i, said in aside_all.items() if missing is not None else ():
+        why = ("it has an entry now" if i in have else "Florida closed it" if i in by_id and _official_status(by_id[i])[0] == "closed" else
+               "Florida has filled its row in, so it counts as a school now" if i in counts_now else "")
+        if why:
+            stale[i] = f"{why} (the line said: {said})"
+        elif i not in by_id:
+            strays.append(i)
+    for i in stale:
+        del data["not_schools"][i]
+    if not bad_aside and "not_schools" in data and not data["not_schools"]:
+        del data["not_schools"]
+
     holders: dict[str, list[str]] = {}
     for s in schools:
         if is_id(s.get("msid")):
@@ -650,11 +893,15 @@ def reconcile(schools_path: Path, msid_rows: list[dict], as_of: str,
     twice = {m: names for m, names in holders.items() if len(names) > 1}
     touched = len(out["corrected"]) + len(removed) + len(out["status_changed"]) + len(held)
     summary = {
-        "district": dist, "file": str(schools_path), "total": len(schools),
+        "district": dist, "file": str(schools_path), "total": total,
+        "added": sum(x["added"] for x in missing or ()), "missing": None if missing is None else sum(not x["added"] for x in missing),
         **{k: len(v) for k, v in out.items()}, "noted": len(noted), "removed": len(removed),
-        "touched": touched, "details": {**out, "removed": {schools[i]["school_name"]: m for i, m in removed.items()}},
+        "touched": touched, "cannot": cannot, "details": {**out, "missing": missing or [], "unjudged": unjudged, "stale": stale, "strays": strays, "removed": {schools[i]["school_name"]: m for i, m in removed.items()}},
     }
-    if not has_status:
+    if bad_aside:
+        summary["blocked"] = ('`not_schools` in this file must look like {"' + dist + '0011": "why it is not a school yet, and when you looked"}: '
+                              "a six-digit state ID of this district and the reason as text.")
+    elif not has_status:
         summary["blocked"] = ("this file does not say whether schools are open or closed (no such column, or mostly "
                               "empty), so it can only preview. Use FLDOE's School Verification Report (--fetch).")
     elif as_of < last_check:
@@ -663,19 +910,25 @@ def reconcile(schools_path: Path, msid_rows: list[dict], as_of: str,
     elif twice:
         summary["blocked"] = "two entries would carry the same ID: " + "; ".join(
             f"{m} ({' and '.join(names)})" for m, names in twice.items())
-    elif touched > max_changed * len(schools):
-        summary["blocked"] = (f"{touched} of {len(schools)} schools would change or could not be re-confirmed "
+    elif touched > max_changed * total:
+        summary["blocked"] = (f"{touched} of {total} schools would change or could not be re-confirmed "
                               f"(limit {max_changed:.0%}). Check the file; if it is right, re-run with a "
                               f"higher --max-changed.")
     if "blocked" not in summary:
+        left, unsure = summary["missing"], sum(not x["aside"] for x in unjudged)
+        # A check that could not tell is not a complete one: "complete" goes with the date in msid_provenance.
+        data["completeness"] = "partial" if left or unsure or cannot else "complete"
         auth = data.get("authority")
         if isinstance(auth, dict):
             # The state, not this run's changes: a second run on the same file must not alter a byte.
             auth["msid_provenance"] = (
                 f"Checked {as_of} against the FLDOE MSID School Verification Report "
                 f"({EDS_HOME} → Downloads) by tools/msid_lookup.py --reconcile: "
-                f"{summary['confirmed'] + summary['corrected']} MSIDs verified, "
-                f"{summary['review']} listed for review.")
+                f"{summary['confirmed'] + summary['corrected'] + summary['added']} MSIDs verified, "
+                f"{summary['review']} listed for review."
+                + (f" Which open schools are missing could not be checked: {cannot}." if missing is None else f" {left} open schools are not in this list yet." if left else
+                   f" {unsure} open IDs could not be judged (Florida left something blank, or a code is new)." if unsure else
+                   " Every open school Florida lists under this district's number is in this list (HARVESTING.md says what counts)."))
         summary["new_text"] = _text(data)              # what would be written; main() writes all districts at once
         if confirm:
             _write_all({schools_path: summary["new_text"]})
@@ -1095,6 +1348,233 @@ def self_test() -> int:
             SCHOOLS_DIR = real_dir
             del os.environ["TOS_TODAY"]
 
+        # Schools the list lacks. Two of the names below are entries already: one under the same ID, one not.
+        ck("grade codes: K-8, a high school with a pre-K class, a jail's 5-12, adults, and 'no grades'",
+           [_grades({"grade_code": c}) for c in ("25", "37", "63", "90", "99", "0", "")]
+           == [("K-8", ["ES", "MS"]), ("9-12", ["HS"]), ("5-12", ["MS", "HS"]), ("Adult", []), ("", []), ("", []), ("", [])])
+        ck("grade codes: K-6 is elementary, 6-8 and 5-8 are middle, PK alone is PK, 9-Adult is high",
+           [_grades({"grade_code": c})[1] for c in ("18", "67", "61", "1", "88")] == [["ES"], ["MS"], ["MS"], ["PK"], ["HS"]])
+        ck("names: FLDOE's capitals become a name a teacher recognises",
+           [_title(n) for n in ("APOPKA HIGH", "UCP EAST CHARTER", "BRIDGEPREP ACADEMY OF ST. CLOUD MIDDLE-HIGH SCHOOL",
+                                "MCKEEL ACADEMY MULBERRY", "CROSS PRAIRIE K-8", "THE POLK COUNTY SHERIFF'S CENTER",
+                                "PRE-K ESE SERVICES", "MAYNARD A TRAVISS TECHNICAL ACADEMY",
+                                "LINCOLN-MARTI SCHOOLS(ST CLOUD CAMPUS)", "ACADEMY OF ST.CLOUD", "JEAN O'DELL LEARNING CENTER", "OCPS ACADEMY")]
+           == ["Apopka High School", "UCP East Charter School", "Bridgeprep Academy of St. Cloud Middle-High School",
+               "McKeel Academy Mulberry", "Cross Prairie K-8", "The Polk County Sheriff's Center",
+               "Pre-K ESE Services", "Maynard A. Traviss Technical Academy", "Lincoln-Marti Schools (St. Cloud Campus)",
+               "Academy of St. Cloud", "Jean O'Dell Learning Center", "OCPS Academy"])
+        fields = ("district", "school", "school_name_long", "activity_code", "grade_code", "physical_address", "physical_city",
+                  "charter_schl_stat", "schl_func_setting", "primary_serv_type", "magnet_status", "magnet_specialty")
+        many = [dict(zip(fields, ("35", str(n), f"SCHOOL NUMBER{n} ELEMENTARY", "A", "8", "1 A ST", "TAVARES", "Z", "Z", "R", "Z", "Z")))
+                for n in range(1, 13)]
+        new = [dict(zip(fields, v)) for v in (
+            ("35", "101", "NEW LAKE HIGH", "A", "85", "1 B ST", "SAINT CLOUD", "Z", "Z", "R", "P", "D"),
+            ("35", "102", "NEW LAKE CHARTER", "A", "25", "1 B ST", "TAVARES", "R", "Z", "B", "Z", "Z"),
+            ("35", "7004", "LAKE VIRTUAL FRANCHISE", "A", "28", "1 B ST", "TAVARES", "Z", "V", "R", "Z", "Z"),
+            ("35", "104", "LAKE K-8", "A", "27", "1 B ST", "TAVARES", "Z", "Z", "R", "Z", "Z"),
+            ("35", "105", "SCHOOL NUMBER3 ELEMENTARY", "A", "8", "1 B ST", "TAVARES", "Z", "Z", "R", "Z", "Z"),      # an entry's name
+            ("35", "106", "FUTURE HIGH", "F", "85", "1 B ST", "TAVARES", "Z", "Z", "R", "Z", "Z"),
+            ("35", "107", "OLD HIGH", "C", "85", "1 B ST", "TAVARES", "Z", "Z", "R", "Z", "Z"),
+            ("35", "108", "ELEMENTARY - N LAKE", "A", "8", "", "", "Z", "Z", "R", "Z", "Z"),                          # nowhere yet
+            ("35", "109", "NO GRADES CENTER", "A", "99", "1 B ST", "TAVARES", "Z", "Z", "O", "Z", "Z"),
+            ("35", "9001", "LAKE DISTRICT OFFICE", "A", "28", "1 B ST", "TAVARES", "Z", "Z", "O", "Z", "Z"),
+            ("35", "9998", "HOME EDUC PROGRAM", "A", "28", "1 B ST", "TAVARES", "Z", "H", "O", "Z", "Z"))]
+        lk = tmp / "lake.json"
+        _write(lk, {"district_number": "35", "completeness": "seed", "authority": {}, "schools": [
+            {"msid": f"35{n:04d}", "district_name": "Lake", "school_name": f"School Number{n} Elementary", "status": "open"} for n in range(1, 13)]})
+        res = reconcile(lk, many + new, "2027-08-31", confirm=True)
+        doc = json.loads(lk.read_text(encoding="utf-8"))
+        ck("missing: the open schools the list lacks are named, and only those: not a planned or closed one, one without "
+           "an address or grades, the district office or home education",
+           [x["msid"] for x in res["details"]["missing"]] == ["350101", "350102", "350104", "350105", "357004"])
+        ck("...nothing is added unasked, and the file calls itself partial",
+           len(doc["schools"]) == 12 and doc["completeness"] == "partial" and "5 open schools are not in" in doc["authority"]["msid_provenance"])
+        res = reconcile(lk, many + new, "2027-08-31", confirm=True, add_missing=True)
+        doc = json.loads(lk.read_text(encoding="utf-8"))
+        by = {s["msid"]: s for s in doc["schools"]}
+        ck("--add-missing adds them, but not one whose name an entry already has (a renumbered school)",
+           sorted(set(by) - {f"35{n:04d}" for n in range(1, 13)}) == ["350101", "350102", "350104", "357004"]
+           and res["added"] == 4 and res["missing"] == 1 and doc["completeness"] == "partial")
+        ck("an added school has what FLDOE's codes say: type, levels, charter, magnet, town, and the district's name",
+           [(by[i]["type"], by[i]["levels"], by[i]["charter"]) for i in ("350101", "350102", "350104", "357004")]
+           == [("traditional", ["HS"], False), ("charter", ["ES", "MS"], True), ("combination", ["ES", "MS"], False),
+               ("virtual", ["ES", "MS", "HS"], False)]
+           and by["350101"]["locale"] == "St. Cloud" and by["350101"]["programs"][0]["focus"] == "International Baccalaureate"
+           and by["350101"]["district_name"] == "Lake" and by["350101"]["verified"] == "2027-08-31")
+        once = lk.read_text(encoding="utf-8")
+        reconcile(lk, many + new, "2027-08-31", confirm=True)
+        ck("...and a second run on the same file does not change a byte", lk.read_text(encoding="utf-8") == once)
+        res = reconcile(lk, many + [r for r in new if r["school"] not in ("105", "108")], "2027-08-31", confirm=True, add_missing=True)
+        ck("...a second run adds nothing, confirms what was added, and calls the list complete once nothing is missing",
+           res["added"] == 0 and res["missing"] == 0 and res["confirmed"] == 16 and json.loads(lk.read_text(encoding="utf-8"))["completeness"] == "complete")
+        lk.write_text(once, encoding="utf-8")
+        res = reconcile(lk, [{k: v for k, v in r.items() if k != "grade_code"} for r in many + new], "2027-08-31", confirm=True, add_missing=True)
+        ck("a file without grade codes cannot say what is missing: nothing is added, and the list is not complete",
+           res["missing"] is None and res["added"] == 0 and json.loads(lk.read_text(encoding="utf-8"))["completeness"] == "partial")
+        res = reconcile(lk, many[:4] + new, "2027-08-31", confirm=True, add_missing=True)
+        ck("the brake still holds: a file that lost most schools adds nothing either",
+           "blocked" in res and json.loads(lk.read_text(encoding="utf-8"))["schools"] == json.loads(once)["schools"])
+
+        lk.write_text(once, encoding="utf-8")
+        doc = json.loads(once)
+        doc["schools"] = doc["schools"][:12]
+        _write(lk, doc)
+        res = reconcile(lk, many[2:] + new, "2027-08-31", max_changed=0.15, add_missing=True)
+        ck("...and schools being added do not raise the limit: 2 of 12 lost is over 15%, whatever is added",
+           "2 of 12 schools" in res.get("blocked", ""))
+
+        # A list must never call itself complete because a school could not be judged.
+        def row(n, name="ODD SCHOOL", **change) -> dict:
+            return {**dict(zip(fields, ("35", str(n), name, "A", "8", "1 C ST", "TAVARES", "Z", "Z", "R", "Z", "Z"))), **change}
+
+        def tried(*extra, base=many, entries=(), **kw) -> tuple[dict, dict]:
+            """(result, file) of a run on the 12 plain schools, plus `entries` in the list and `extra` rows in the report."""
+            data = json.loads(once)
+            data["schools"] = data["schools"][:12] + [{"district_name": "Lake", "status": "open", "verified": "2027-08-01", **e} for e in entries]
+            data["completeness"] = "complete"
+            _write(lk, data)
+            res = reconcile(lk, [dict(r) for r in base] + list(extra), "2027-08-31", confirm=True, **{"add_missing": True, **kw})
+            return res, json.loads(lk.read_text(encoding="utf-8"))
+        for what, change in (("a grade code this tool does not know", {"grade_code": "130"}), ("a blank grade code", {"grade_code": ""}),
+                             ("a blank charter code", {"charter_schl_stat": ""}), ("a blank activity code", {"activity_code": ""}),
+                             ("grade code 0, not assigned yet", {"grade_code": "00"}), ("no address yet", {"physical_address": "N/A", "physical_city": "N/A"}),
+                             ("a charter code this tool does not know", {"charter_schl_stat": "X"}), ("a setting it does not know", {"schl_func_setting": "Q"}),
+                             ("a service type it does not know", {"primary_serv_type": "X"}), ("a magnet code it does not know", {"magnet_status": "X"})):
+            res, doc = tried(row(201, **change))
+            ck(f"not counted, but said so, and the list is not complete: {what}",
+               [x["msid"] for x in res["details"]["unjudged"]] == ["350201"] and res["added"] == 0 and doc["completeness"] == "partial")
+        data = json.loads(once)
+        _write(lk, {**data, "schools": data["schools"][:12], "not_schools": {"350201": "a number without a school (looked up 2027-08-30)"}})
+        res = reconcile(lk, many + [row(201, physical_address="", date_opened="07/01/2027")], "2027-08-31", confirm=True)
+        ck("...until a person sets it aside with a reason: still printed, no longer counted",
+           "open since 2027-07-01" in res["details"]["unjudged"][0]["why"] and "looked up" in res["details"]["unjudged"][0]["why"]
+           and json.loads(lk.read_text(encoding="utf-8"))["completeness"] == "complete")
+        res = reconcile(lk, many + [row(201, grade_code="130")], "2027-08-31", confirm=True)
+        now = json.loads(lk.read_text(encoding="utf-8"))
+        ck("...a set-aside does not cover a code the tool does not know: the list is partial again, the line stays, and the printout says so",
+           now["completeness"] == "partial" and now.get("not_schools") and not res["details"]["stale"] and "does not cover" in res["details"]["unjudged"][0]["why"])
+        aside = {"350201": "a number without a school (looked up 2027-08-30)"}
+        _write(lk, {**data, "schools": data["schools"][:12], "not_schools": dict(aside)})
+        res = reconcile(lk, many + [row(201)], "2027-08-31")
+        ck("...once Florida fills it in, it is missing again, and a preview says the line would go but keeps it",
+           res["missing"] == 1 and "counts as a school now" in res["details"]["stale"]["350201"] and json.loads(lk.read_text(encoding="utf-8"))["not_schools"] == aside)
+        res = reconcile(lk, many + [row(201)], "2027-08-31", confirm=True, add_missing=True)
+        left = json.loads(lk.read_text(encoding="utf-8"))
+        ck("...and when it is added, its line goes with it and its reason is printed, so the file passes the data check",
+           res["added"] == 1 and "not_schools" not in left and left["completeness"] == "complete"
+           and res["details"]["stale"]["350201"] == "it has an entry now (the line said: a number without a school (looked up 2027-08-30))")
+        _write(lk, {**data, "schools": data["schools"][:12], "not_schools": dict(aside)})
+        res = reconcile(lk, many + [row(201, physical_address="", activity_code="C", date_closed="06/30/2027")], "2027-08-31", confirm=True)
+        ck("...a set-aside ID that Florida has closed is taken out too", "closed it" in res["details"]["stale"]["350201"]
+           and "not_schools" not in json.loads(lk.read_text(encoding="utf-8")))
+        for what, rows_now, strays in (("Florida's file does not have (dropped, or mistyped)", many, ["350201"]),
+                                       ("Florida now calls planned", many + [row(201, physical_address="", activity_code="F")], [])):
+            _write(lk, {**data, "schools": data["schools"][:12], "not_schools": dict(aside)})
+            res = reconcile(lk, rows_now, "2027-08-31", confirm=True)
+            ck(f"...but a line for an ID that {what} is never deleted", not res["details"]["stale"] and res["details"]["strays"] == strays
+               and json.loads(lk.read_text(encoding="utf-8"))["not_schools"] == aside)
+        for bad in (["350201"], "350201", {"350201": True}, {"350201": " "}, {"35-0201": "why"}, {"350201 ": "why"}, {"480201": "why"}):
+            _write(lk, {**data, "schools": data["schools"][:12], "not_schools": bad})
+            res = reconcile(lk, many + [row(201, physical_address="")], "2027-08-31", confirm=True)
+            ck(f"`not_schools` written as {json.dumps(bad)}: refused in plain words, nothing written", "must look like" in res.get("blocked", "")
+               and json.loads(lk.read_text(encoding="utf-8"))["not_schools"] == bad)
+        ck("...and Excel's 8.0 is a grade code of 8", tried(row(201, grade_code="8.0"))[1]["schools"][-1]["grades"] == "PK-5")
+        for what, base in (("a renamed column", [{("street" if k == "physical_address" else k): v for k, v in r.items()} for r in many]),
+                           ("an emptied column", [{**r, "charter_schl_stat": ""} for r in many]),
+                           ("codes that make no sense", [{**r, "grade_code": "8X"} for r in many])):
+            res, doc = tried(row(201), base=base) if what != "a renamed column" else tried(base=base)
+            ck(f"{what}: it cannot say what is missing, says that, adds nothing, and the file no longer says complete",
+               res["missing"] is None and res["cannot"] and res["added"] == 0 and len(doc["schools"]) == 12
+               and doc["completeness"] == "partial" and "could not be checked" in doc["authority"]["msid_provenance"])
+        res, doc = tried(row(201, date_closed="06/30/2026"), row(202, "NEXT YEAR SCHOOL", date_closed="06/30/2028"))
+        ck("a school called open with a closing date in the past is left for a person; a date to come is not",
+           [(x["msid"], x["added"]) for x in res["details"]["missing"]] == [("350201", False), ("350202", True)] and doc["completeness"] == "partial")
+        res, _ = tried(row(201, "TWIN ACADEMY"), row(202, "TWIN ACADEMY"))
+        ck("two new schools with one name: both are added, and the second says so",
+           res["added"] == 2 and "same name as 350201" in res["details"]["missing"][1]["ask"] and not res["details"]["missing"][0]["ask"])
+        plain = {"msid": "350001", "school_name": "School Number1 Elementary"}
+        for key, value in (("former_names", ["Old Oak Elementary"]), ("school_display_name", "Old Oak Elementary"), ("part_of", "Old Oak Elementary (OOE)")):
+            data = json.loads(once)
+            data["schools"] = [{**s, **({key: value} if s["msid"] == plain["msid"] else {})} for s in data["schools"][:12]]
+            _write(lk, data)
+            res = reconcile(lk, many + [row(201, "OLD OAK ELEMENTARY")], "2027-08-31", add_missing=True)
+            ck(f"a new school whose name an entry has as {key} is left for a person", res["added"] == 0 and res["missing"] == 1)
+        shared = [{"msid": f"35700{n}", "school_name": f"Lake Online ({w})", "official_name": "A LAKE VIRTUAL SCHOOL"} for n, w in ((4, "Franchise"), (6, "Courses"))]
+        two = [row(7004, "A LAKE VIRTUAL SCHOOL", activity_code="C", date_closed="06/30/2027"), row(7006, "A LAKE VIRTUAL SCHOOL")]
+        res, doc = tried(*two, entries=shared)
+        ck("two entries share Florida's name and one closes: it is marked closed, not taken for a renumbered school",
+           res["review"] == 0 and [s["status"] for s in doc["schools"][-2:]] == ["closed", "open"])
+        pair = [{"msid": "350201", "school_name": "Oak Academy", "official_name": "OAK ACADEMY HIGH"},
+                {"msid": "350202", "school_name": "Oak Academy K-8", "official_name": "OAK ACADEMY"}]
+        res, doc = tried(row(201, "OAK ACADEMY HIGH", activity_code="C", date_closed="06/30/2027"), row(202, "OAK ACADEMY"), entries=pair)
+        ck("...also when Florida's name for the one that stays is our name for the one that closes",
+           res["review"] == 0 and [s["status"] for s in doc["schools"][-2:]] == ["closed", "open"])
+        mine = {"msid": "350201", "school_name": "Odd School", "type": "traditional", "levels": ["ES"], "grades": "PK-5", "charter": False}
+        res, doc = tried(row(201, grade_code="27", charter_schl_stat="R"), entries=[{**mine, "source": _FROM_CODES}])
+        ck("facts that came from FLDOE's codes: a change is named, and the entry is left as it is",
+           res["details"]["facts"][0]["changes"] == ["grades PK-5 -> PK-8", "levels ['ES'] -> ['ES', 'MS']", "charter False -> True",
+                                                     "type traditional -> charter"] and doc["schools"][-1]["grades"] == "PK-5" and res["review"] == 0)
+        for what, change, want in (("a code this tool does not know", {"grade_code": "130"}, "grade code 130"), ("no grades any more", {"grade_code": "99"}, "no grades"),
+                                   ("readable codes beside a blank one", {"grade_code": "27", "charter_schl_stat": "", "physical_address": ""}, "grades PK-5 -> PK-8")):
+            res, _ = tried(row(201, **change), entries=[{**mine, "source": _FROM_CODES}])
+            ck(f"...also {what}", want in "; ".join(res["details"]["facts"][0]["changes"]))
+        ck("...and a school whose codes did not change is not named", not tried(row(201), entries=[{**mine, "source": _FROM_CODES}])[0]["details"]["facts"])
+        for col in ("grade_code", "charter_schl_stat"):
+            less = lambda r: {k: v for k, v in r.items() if k != col}
+            res, _ = tried(less(row(201)), entries=[{**mine, "source": _FROM_CODES}], base=[less(r) for r in many])
+            ck(f"...and a column the whole file lacks ({col}) says nothing about one school", res["cannot"] and not res["details"]["facts"])
+        for what, change, want in (("a charter code this tool does not know", {"charter_schl_stat": "X"}, "CHARTER_SCHL_STAT X, which this tool does not know"),
+                                   ("a service type that went blank", {"primary_serv_type": ""}, "nothing under PRIMARY_SERV_TYPE")):
+            res, _ = tried(row(201, **change), entries=[{**mine, "source": _FROM_CODES}])
+            ck(f"...{what} is named, and is not read as a change of type", res["details"]["facts"][0]["changes"] == [want])
+        ck("...not for an entry whose facts come from somewhere else",
+           not tried(row(201, grade_code="27"), entries=[{**mine, "source": "The school's website"}])[0]["details"]["facts"])
+        res, _ = tried(row(201, "BRAND NEW NAME"), entries=[mine])
+        ck("a name that differs without an official_name on file is not blamed on Florida alone",
+           "or ours was edited" in res["details"]["review"][0]["why"])
+        apart = {"msid": "350201", "school_name": "PSI High", "official_name": "PATHWAYS CENTER"}
+        res, _ = tried(row(201, "PATHWAYS CENTER"), entries=[apart])
+        ck("a name that shares no word with Florida's is asked about, with the way to settle it", "id_evidence" in res["details"]["review"][0]["why"])
+        res, doc = tried(row(201, "PATHWAYS CENTER", activity_code="C", date_closed="06/30/2027"), entries=[{**apart, "id_evidence": "The district's page."}])
+        ck("...and once that is done it is one school: its closing is recorded", res["review"] == 0 and doc["schools"][-1]["status"] == "closed")
+        _write(lk, {"district_number": "35", "district_name": "Lake County", "authority": {}, "schools": []})
+        reconcile(lk, many, "2027-08-31", confirm=True, add_missing=True)
+        ck("an empty list takes the district's name from the file", {s["district_name"] for s in json.loads(lk.read_text(encoding="utf-8"))["schools"]} == {"Lake County"})
+        odd = tmp / "odd.tsv"
+        odd.write_bytes("DISTRICT\tSCHOOL\tSCHOOL_NAME_LONG\tACTIVITY_CODE\r\n35\t1\t\"BUDDY SMITH MIDDLE\tA\r\n35\t2\t\"HALL, \"\"BUD\"\" MIDDLE\"\tA\r\n"
+                        "35\t3\tJOS\u00c9 MART\u00cd ACADEMY\tA\r\n".encode("cp1252"))
+        ck("reading: a stray quote mark swallows nothing, Excel's quotes come off, Windows-1252 letters survive",
+           [_school_col(r) for r in load_msid_csv(odd)] == ['"BUDDY SMITH MIDDLE', 'HALL, "BUD" MIDDLE', "JOS\u00c9 MART\u00cd ACADEMY"])
+        lk.write_text(once, encoding="utf-8")
+        doc = json.loads(once)
+        doc["schools"] = doc["schools"][:12]
+        real_dir, SCHOOLS_DIR = SCHOOLS_DIR, tmp / "sd3"
+        os.environ["TOS_TODAY"] = "2027-09-01"
+        try:
+            import contextlib
+            (SCHOOLS_DIR / "lake").mkdir(parents=True)
+            _write(SCHOOLS_DIR / "lake" / "schools.json", doc)
+            src = tmp / "codes.tsv"
+            src.write_text("\t".join(f.upper() for f in fields) + "\n" + "".join("\t".join(r[f] for f in fields) + "\n" for r in many + new),
+                           encoding="utf-8")
+
+            def run(*flags) -> str:
+                text = io.StringIO()
+                with contextlib.redirect_stdout(text), contextlib.redirect_stderr(io.StringIO()):
+                    main(["--reconcile", "--district", "35", "--no-index", "--as-of", "2027-08-31", "--msid-file", str(src), *flags])
+                return text.getvalue()
+            seen, dry, old = run("--confirm"), run("--add-missing"), run("--add-missing", "--confirm", "--as-of", "2027-08-01")
+            added = run("--add-missing", "--confirm")
+            ck("nothing is called added unless it was: not by a preview, nor by a refused run",
+               all("  ADDED  " not in x and x.count("  WOULD ADD  ") == 4 and "0 added, 5 missing" in x for x in (dry, old)) and "BLOCKED" in old)
+            ck("the command line names what is missing, adds it only when told to, and says which one it left for a person",
+               seen.count("  MISSING  ") == 5 and "  ADDED  " not in seen and "0 added, 5 missing" in seen
+               and added.count("  ADDED  ") == 4 and "  ADDED  350101 New Lake High School (9-12, St. Cloud)" in added
+               and "has this name too" in added and "4 added, 1 missing" in added)
+        finally:
+            SCHOOLS_DIR = real_dir
+            del os.environ["TOS_TODAY"]
+
         # --fetch against a local stub: the cookie handshake, then the report; a non-report refused
         no_proxy = os.environ.get("no_proxy")
         os.environ["no_proxy"] = "127.0.0.1"                    # a school network's proxy must not see the stub
@@ -1169,10 +1649,12 @@ def _valid_date(d: str) -> bool:
 def _print_result(d: str, res: dict, state: str) -> None:
     """The summary line, then one line for everything that changed or that a person must look at.
     The harvest runners copy these lines, so keep their first words."""
+    done = bool(res.get("written"))           # nothing was added by a preview or a refused run, so do not say so
+    lacks = "unknown" if res["missing"] is None else res["missing"] + (0 if done else res["added"])
     print(f"District {d}: {res['confirmed'] + res['corrected']} matched of {res['total']} "
           f"({res['confirmed']} confirmed, {res['corrected']} corrected, {res['status_changed']} "
           f"status changes, {res['review']} for review, {res['unresolved']} unresolved, "
-          f"{res['noted']} with no single ID) {state}")
+          f"{res['noted']} with no single ID; {res['added'] if done else 0} added, {lacks} missing) {state}")
     gone = res["details"]["removed"]
     for x in res["details"]["corrected"]:
         print(f"  CHANGED  {x['school']}: {x['from']} -> {x['to']} (Florida: {x['official']})")
@@ -1185,6 +1667,20 @@ def _print_result(d: str, res: dict, state: str) -> None:
     for x in res["details"]["unresolved"]:
         lost = f"ID {gone[x['school']]} removed (it is {x['that_id_is']}); " if x["school"] in gone else ""
         print(f"  NO MATCH  {x['school']}: {lost}closest {x['closest']}")
+    for x in res["details"]["facts"]:
+        print(f"  FACTS  {x['msid']} {x['school']}: Florida's codes now say {'; '.join(x['changes'])}")
+    for x in res["details"]["missing"]:
+        print(f"  {'MISSING' if not x['added'] else 'ADDED' if done else 'WOULD ADD'}  {x['msid']} {x['school']} "
+              f"({x['grades']}, {x['town']})" + (f": {x['ask']}" if x["ask"] else ""))
+    for x in res["details"]["unjudged"]:
+        print(f"  NOT COUNTED  {x['msid']} {x['school']}: {x['why']}")
+    for i, why in res["details"]["stale"].items():
+        print(f"  SET ASIDE  {i}: no longer. Its line in `not_schools` {'was' if done else 'would be'} taken out, because {why}")
+    for i in res["details"]["strays"]:
+        print(f"  SET ASIDE  {i}: Florida's file has no such ID in this district. Check the number in `not_schools`; if Florida "
+              "dropped the ID, delete the line")
+    if res["cannot"]:
+        print(f"  NOT CHECKED  which open schools are missing: {res['cannot']}")
     if "blocked" in res:
         print(f"  BLOCKED  {res['blocked']}")
 
@@ -1194,6 +1690,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--fetch", action="store_true", help="Download the School Verification Report")
     p.add_argument("--reconcile", action="store_true",
                    help="ID-first check of every school against the report (dry-run unless --confirm)")
+    p.add_argument("--add-missing", action="store_true",
+                   help="with --reconcile: also add the open schools the list lacks")
     p.add_argument("--as-of", help="date the report was downloaded; stamped as `verified` "
                                    "(default: the file's own date)")
     p.add_argument("--inspect", action="store_true",
@@ -1222,6 +1720,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if not 0 <= args.max_changed <= 1:
         p.error("--max-changed is a share between 0 and 1")
+    if args.add_missing and args.inspect:
+        p.error("--add-missing goes with --reconcile")
     if args.match or args.apply or args.force:
         print("--match, --apply and --force now run the same check as --reconcile; --force has no other effect.",
               file=sys.stderr)
@@ -1252,6 +1752,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  school   -> _school_col()   = {_school_col(sample)!r}")
         print(f"  msid     -> _msid_col()     = {_msid_col(sample)!r}")
         print(f"  status   -> _official_status() = {_official_status(sample)!r}")
+        absent = [k.upper() for k in _NEEDS if k not in sample]
+        print(f"  codes for a new school: {'NOT in this file: ' + ', '.join(absent) if absent else 'all there'}")
         for d in districts:
             dist_rows = [r for r in msid_rows if _district_col(r).zfill(2) == d]
             print(f"\n=== DISTRICT {d}: {len(dist_rows)} MSID rows found ===")
@@ -1273,7 +1775,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"District {d}: no schools.json found")
             refused += 1
             continue
-        res = reconcile(path, msid_rows, as_of, threshold=args.threshold, max_changed=args.max_changed)
+        res = reconcile(path, msid_rows, as_of, threshold=args.threshold, max_changed=args.max_changed,
+                        add_missing=args.add_missing)
         refused += "error" in res or "blocked" in res
         found.append((d, path, res))
     write = args.confirm and not refused

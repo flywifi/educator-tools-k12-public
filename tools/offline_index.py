@@ -405,7 +405,7 @@ def _build_into(db: Path) -> tuple[dict, str, dict]:
         counts["courses"] = n
 
         # ---- schools ----
-        # `status` carries its date ("closed 2026-06-30"). `aka` holds display, official and former names
+        # `status` carries its date ("closed 2026-06-30"). `aka` holds display, group, official and former names
         # and IS searched, so "Cypress Park" finds Sally Ride Elementary. `id_note` is the line a teacher needs
         # when a school merged, reopened under a new ID, or covers several official IDs.
         conn.execute(f"CREATE {V} schools {using}(msid UNINDEXED, school_name, status UNINDEXED, aka, "
@@ -424,7 +424,7 @@ def _build_into(db: Path) -> tuple[dict, str, dict]:
                 if status != "open" and s.get("status_effective"):
                     status += " " + s["status_effective"]
                 aka = "; ".join(dict.fromkeys(
-                    n for n in [s.get("school_display_name"), s.get("official_name"),
+                    n for n in [s.get("school_display_name"), s.get("part_of"), s.get("official_name"),
                                 *(s.get("former_names") or [])] if n and n != name))
                 conn.execute("INSERT INTO schools VALUES (?,?,?,?,?,?,?,?,?,?,?)",
                              (s.get("msid", ""), name, status, aka, s.get("id_note", "") or "", dnum,

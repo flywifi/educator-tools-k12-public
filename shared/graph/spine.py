@@ -65,7 +65,7 @@ def _words(name: str | None) -> list[str]:
 
 def _names(school: dict) -> list[str]:
     return [n for n in [school.get("school_name"), school.get("school_display_name"), school.get("official_name"),
-                        *(school.get("former_names") or [])] if n]
+                        school.get("part_of"), *(school.get("former_names") or [])] if n]
 
 
 def _exactly(school: dict, saved_name: str | None) -> dict | None:
@@ -79,6 +79,19 @@ def _exactly(school: dict, saved_name: str | None) -> dict | None:
     hits = [s for s in schools.schools(school.get("_district_key")) if s.get("msid") != school.get("msid")
             and s.get("status") == "open" and mine in map(_words, _names(s))]
     return hits[0] if len(hits) == 1 else None
+
+
+def _also(school: dict, saved_name: str | None) -> list[dict]:
+    """The other open schools of this district that the saved name fits as well as this one: "Edward W. Bok Academy"
+    is short for a South and a North, and "Orange County Virtual School" is four state IDs. None when the saved
+    name is this school's own."""
+    import schools  # type: ignore
+    mine = _words(saved_name)
+    own = [n for n in _names(school) if n != school.get("part_of")]
+    if not mine or school.get("status") != "open" or mine in map(_words, own):
+        return []
+    return [s for s in schools.schools(school.get("_district_key")) if s.get("msid") != school.get("msid")
+            and s.get("status") == "open" and any(set(mine) <= set(_words(n)) for n in _names(s))]
 
 
 def _school_doubts(school: dict, saved_name: str | None, msid: str | None) -> list[str]:
@@ -95,6 +108,9 @@ def _school_doubts(school: dict, saved_name: str | None, msid: str | None) -> li
                    f"the ID {other['msid']}")
     elif mine and not any(mine <= set(_words(n)) or set(_words(n)) <= mine for n in _names(school)):
         out.append(f"the saved ID now belongs to {school.get('school_name')}, and the profile says {saved_name}")
+    elif also := _also(school, saved_name):
+        out.append(f"{saved_name} fits more than one school here. The saved ID is {school.get('school_name')}; the others are "
+                   + ", ".join(f"{s['school_name']} ({s['msid']})" for s in also[:8]) + ". Check which one is yours")
     if school.get("status") not in (None, "open"):
         out.append(f"{school.get('school_name')} is {school.get('status')}"
                    + (f" since {school['status_effective']}" if school.get("status_effective") else "")

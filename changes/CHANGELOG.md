@@ -6,6 +6,14 @@ All notable changes to the Teacher Operating System (TOS) ecosystem. Format foll
 ## [Unreleased]
 
 ### Added
+- **The school check now names every open school a list lacks, and can add it** (`tools/msid_lookup.py
+  --reconcile --add-missing`). The type, levels, grades, charter flag, magnet and town come from FLDOE's own
+  codes. `completeness` in each district's `schools.json` is now computed: `complete` means no open school under
+  the district's number was missing. An open ID it cannot judge is named, and keeps a list from calling itself complete:
+  one with a code new to the tool until the code is added, one Florida has not filled in until a person writes its entry
+  or sets it aside with a reason (`not_schools`).
+  Both harvest runners report what is missing; neither adds anything by itself.
+- **`part_of`**, a new optional field: the everyday name of a school that has several state IDs. School searches look in it.
 - **Decision records with minority reports for contested schools**
   (`canonical-sources/schools/school-decisions.json`, 31 records): where sources disagreed or several
   official schools fit, the choice, the reason, the reading that was not chosen and who could settle it.

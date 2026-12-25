@@ -119,7 +119,8 @@ def harvest(districts: list[str], do_resources: bool, do_push: bool) -> None:
         ])
         refused = rc != 0
         for line in out.splitlines():          # the summaries, every change, every school a person must look at
-            if line.startswith(("District ", "  CHANGED", "  STATUS", "  REVIEW", "  NO MATCH", "  BLOCKED")):
+            if line.startswith(("District ", "  CHANGED", "  STATUS", "  REVIEW", "  NO MATCH",
+                                "  MISSING", "  NOT COUNTED", "  SET ASIDE", "  NOT CHECKED", "  FACTS", "  BLOCKED")):
                 note("  " + line.strip())
         if rc not in (0, 2):
             note(f"  the check could not run (exit {rc}): " + " / ".join(out.strip().splitlines()[-3:]))

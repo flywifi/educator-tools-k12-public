@@ -165,6 +165,16 @@ def check() -> list[str]:
                 elif not any(n and n in records[ref].get("claim", "") for n in names):
                     problems.append(f"{key}: {name} points to decision {ref}, which is about another school")
         problems += [f"{key}: ID {m} is on {len(names)} schools: {', '.join(names)}" for m, names in seen.items() if len(names) > 1]
+        aside = idx.get("not_schools", {})
+        if not isinstance(aside, dict):
+            problems.append(f'{key}: not_schools must look like {{"{dist}0011": "why it is not a school yet, and when you looked"}}')
+        for m, why in aside.items() if isinstance(aside, dict) else ():
+            if not re.fullmatch(dist + r"[0-9]{4}", str(m)):
+                problems.append(f"{key}: not_schools: {m!r} is not a district-{dist} state ID")
+            elif m in seen:
+                problems.append(f"{key}: not_schools: {m} is set aside and is also listed as a school; delete its line in not_schools")
+            if not isinstance(why, str) or not why.strip():
+                problems.append(f"{key}: not_schools: {m} needs its reason as text")
         if by_msid(f"{dist}XXXX") is not None:
             problems.append(f"{key}: the placeholder {dist}XXXX resolves to a school (it must resolve to none)")
         own = next(((m, names[0]) for m, names in seen.items() if len(names) == 1), None)
@@ -197,7 +207,7 @@ def query(district=None, level=None, type=None, status=None, magnet=False, find=
         q = find.lower()
         rows = [s for s in rows if q == s.get("msid", "") or any(
             q in n.lower() for n in [s.get("school_name", ""), s.get("school_display_name") or "",
-                                     s.get("official_name") or "", *(s.get("former_names") or [])])]
+                                     s.get("official_name") or "", s.get("part_of") or "", *(s.get("former_names") or [])])]
     return rows
 
 
@@ -222,6 +232,7 @@ def stats() -> dict:
 def _fmt(s: dict) -> str:
     progs = ", ".join(p.get("program_name", "?") for p in s.get("programs", [])) or "-"
     extra = "".join(f"  {k}: {v}" for k, v in (("since", s.get("status") != "open" and s.get("status_effective")),
+                                               ("part of", s.get("part_of")),
                                                ("formerly", "; ".join(s.get("former_names") or [])),
                                                ("note", s.get("id_note"))) if v)
     return f"{s.get('msid','?'):8} [{s.get('status','?'):12}] {s.get('school_name','?')}  ({'/'.join(s.get('levels') or [])})  programs: {progs}{extra}"

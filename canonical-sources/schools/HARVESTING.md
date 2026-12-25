@@ -35,7 +35,8 @@ https://eds.fldoe.org/EDS/MasterSchoolID/. Its **Downloads** page offers the
 as a tab-separated file (named `.xls`). `--fetch` downloads it; or download it in a browser.
 
 The report also lists principals' names and e-mail addresses. `msid_lookup.py` reads only the
-school ID, name, activity code and dates, and `--fetch` saves the file under `.harvest-cache/`
+school ID, name, activity code and dates (for a school the list lacks, also its address, town and
+FLDOE's codes), and `--fetch` saves the file under `.harvest-cache/`
 (gitignored, never packaged): **never commit the raw file.**
 
 ```bash
@@ -60,7 +61,48 @@ printed by name. And nothing is written, for any district, when the file has no 
 browser-saved EDS list can only preview), is older than the last check, or would change more than 10%
 of a district, which is what a damaged or reformatted file looks like.
 
+**Schools the list lacks.** Every run prints each open school that Florida has and the list lacks as
+`MISSING`, and `completeness` says `complete` only when there is none. New schools open every August, so
+run it then. Add them after reading the list:
+
+```bash
+python3 tools/msid_lookup.py --reconcile --add-missing             # dry-run: what would be added
+python3 tools/msid_lookup.py --reconcile --add-missing --confirm   # add them + rebuild the index
+```
+
+An ID counts when it is open, has grades and a street address, and is not a number FLDOE keeps for something
+other than a school (scholarships, home education, migrant students, contracted residential services, the
+teen-parent child care program, the district office). Its four virtual-school numbers (7001, 7004, 7006, 7023) do
+count. A school that reports under another district's number, such as a state charter network or Florida Virtual
+School, is not on the list of the county it stands in. The type, levels, grades, charter flag, magnet and town come
+from FLDOE's codes, as its guide defines them (https://www.fldoe.org/core/fileparse.php/7574/urlt/0101172-msid.pdf).
+
+Read the new names afterwards. If you write one in other words, put FLDOE's name in `official_name`; other capitals
+(`BridgePrep`) need nothing. Where one school has several official IDs, give each entry the shared everyday name as
+`part_of`, in the same words, so a search for it finds them all.
+
+What to do with the other lines:
+- `MISSING` with a note after it: the tool will not add this one, because an entry has its name or because Florida
+  gives it a closing date. Find out which school it is. The same school under a new number: put the new ID in the old
+  entry. Another school: write its entry by hand (copy a nearby one; fill in ID, name, grades, levels, type, town).
+- `NOT COUNTED`: an open ID that could not be judged, so the list calls itself `partial`. A code the tool does not
+  know: look it up in the guide and add it to `_GRADES` (a grade code) or `_VALUES` (any other). Something Florida has
+  not filled in yet, such as the address: look the school up. If it is teaching, write its entry by hand. If it is only
+  a number Florida set aside, add it to `not_schools` at the top of the district's file, beside `completeness`:
+  `"not_schools": {"350011": "why it is not a school yet, and when you looked"}`. It stays on the printout and no
+  longer counts. When the ID gets an entry, or Florida fills the row in or closes it, the tool takes the line out again
+  and says so (`SET ASIDE`); a filled-in school then shows as `MISSING` like any other. A set-aside does not cover a
+  code the tool does not know.
+- `NOT CHECKED`: the file lacks the codes that say what is missing, so every list calls itself `partial` until a whole
+  file has been checked.
+- `FACTS`: the type, levels, grades or charter flag of an entry came from FLDOE's codes, and those now say something
+  else. Update the entry; or, if ours is right, say in its `source` where it comes from. Only entries whose `source`
+  is exactly `FLDOE School Verification Report` are compared. Towns and magnet programs are not.
+
 **What to do with a `REVIEW` line:**
+- *Our name for this ID and Florida's differ* (it has no `official_name` yet): if ours is the everyday name for the
+  same school, put Florida's in `official_name`. If the two share no word, also say in `id_evidence` how you know
+  they are one school. If Florida renamed it, do as in the next line.
 - *Florida's name for this ID has changed*: set the entry's `school_name` to the new name, keep the old
   one in `former_names`, and run again. (Where FLDOE's name only differs from the everyday one, as in
   "WILLIAM S MAXEY ELEMENTARY" for Maxey Elementary, the tool keeps it as `official_name` and does not ask.)
@@ -88,7 +130,7 @@ schools fit, assign none and write a decision record: `canonical-sources/schools
 `tools/local_harvest.py` chains the steps for all 7 Central FL districts + writes `HARVEST_REPORT.md`
 and (with `--push`) commits the results. If its `--fetch` step fails, it checks no school: download the
 report in a browser and run `msid_lookup.py --reconcile --confirm --msid-file <file>` yourself.
-`HARVEST_REPORT.md` lists every change and every school the check printed as `REVIEW` or `BLOCKED`; a
+`HARVEST_REPORT.md` lists every change and every line the check printed for a person (`REVIEW`, `MISSING`, `BLOCKED`); a
 refused run writes nothing and is never pushed. The runner's steps are token-free:
 
 1. `msid_lookup.py --reconcile` — check every district's MSIDs against the report

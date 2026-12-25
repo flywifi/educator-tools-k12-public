@@ -1,7 +1,7 @@
 {
   "_comment": "URL provenance registry. EVERY external http(s) URL hardcoded in tools/*.py and shared/**/*.py MUST be declared here with an honest status. This is the code-side analog of the source/verified provenance on data records — it exists because an AI operating this repo can confabulate plausible-looking URLs, so the system must force every URL to be consciously declared and catch any that aren't. Enforced by health.scan_url_provenance() + sync_check invariant #13. Status vocabulary: 'verified' = a human/tool confirmed this exact URL returns the expected content (record the date); 'well_known' = a documented public API/service endpoint (real service, standard path, not individually fetch-tested here); 'unverified' = used in code but NOT confirmed — may be wrong, treat as a guess until verified; 'example' = appears only in docstring/usage text, never fetched.",
   "version": "1.0.0",
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "policy": "An UNREGISTERED url in code is a hard drift failure (it may be fabricated). An 'unverified' url is allowed but surfaced — it must be confirmed (and re-statused) before anything relies on it. Never state an unverified url to a user as if it were confirmed.",
   "urls": [
     {
@@ -397,6 +397,12 @@
       "status": "verified",
       "checked": "2026-12-24",
       "note": "FLDOE's School Verification Report, the file tools/msid_lookup.py --fetch downloads (needs the session cookie of the EDS home page). It lists staff: never commit it."
+    },
+    {
+      "url": "https://www.fldoe.org/core/fileparse.php/7574/urlt/0101172-msid.pdf",
+      "status": "verified",
+      "checked": "2026-12-25",
+      "note": "FLDOE's Master School Identification (MSID) Application Guidelines, July 2026: what every code in the School Verification Report means and which school numbers are for special use. Read through a crawler service. Cited in tools/msid_lookup.py and canonical-sources/schools/HARVESTING.md."
     }
   ]
 }

@@ -13,7 +13,10 @@ campus, a transfer's destination). It is reference data, not a system of record.
 
 ## Layout
 - `canonical-sources/schools/<district>/schools.json` — the committed snapshot (e.g. `ocps/`). Validates against
-  `schools.schema.json`. Carries `completeness: seed | partial | complete` so coverage is never overstated.
+  `schools.schema.json`. `completeness` is `complete` when every open school that FLDOE lists under the
+  district's number is there; `msid_lookup.py --reconcile` sets it on every check. It says nothing about programs.
+  `not_schools` names open IDs that a person looked up and set aside, with the reason, while Florida has not filled
+  their row in; the tool takes a line out again when its ID has an entry, counts as a school or is closed.
 - `canonical-sources/schools/schools.py` — offline loader + query (list/filter by level/type/status, magnet lookup,
   MSID/name find, coverage stats), and `--check`, the integrity guard CI runs: no ID on two schools,
   every entry without an ID says why, every decision link resolves, every decision record fits the
@@ -28,8 +31,9 @@ campus, a transfer's destination). It is reference data, not a system of record.
   people still call the school. Both lookups search all of these.
 - `status` is `open`, `closed`, `planned`, or `consolidated` for a school that lives on inside
   another (`id_note` says where); `status_effective` is the date.
-- An entry with no ID of its own (a virtual school with four official programs, a ninth-grade
-  campus) keeps the `DDXXXX` placeholder, and `id_note` lists the official IDs. A placeholder never
+- Where Florida gives one school several IDs (a virtual school's four programs, a college's three
+  campuses), each ID is an entry, and `part_of` holds the everyday name. Every lookup finds them by it.
+- An entry with no ID of its own (a ninth-grade campus) keeps the `DDXXXX` placeholder, and `id_note` lists the official IDs. A placeholder never
   resolves to a school (`schools.by_msid`), because several entries share each one.
 - `id_evidence` says where a reviewed ID or name came from. When sources disagreed, or several
   official schools fit, `decision_id` points to the decision record and its minority report in
@@ -39,14 +43,14 @@ campus, a transfer's destination). It is reference data, not a system of record.
 Schools open and close regularly, so the index is **monitored, not assumed**: the source-currency engine
 (`tools/source_currency.py` + `canonical-sources/registries/ocps-schools.json`) watches the MSID file and the OCPS
 School Choice page and flags `changed / removed_404 / superseded / stale_age`. A flagged change is
-**advisory + human-verified** before the index is updated. Bulk population of the full ~200-school index
-is a crawl job (`tools/standards_refresh.py` / the traversal crawler — firecrawl renders the JS OCPS
-pages); the seed file here exists to exercise the engine until that runs.
+**advisory + human-verified** before the index is updated. The list of schools itself is checked with
+`tools/msid_lookup.py --fetch`, then `--reconcile` (`HARVESTING.md`): run it each August, when new schools open.
+Programs are not part of that check; they come from district and school pages.
 
 ## Governance
 - **Public, non-PII only.** Never store student data or unconsented staff PII here (staff is the separate,
   gated `shared/staff/` workstream).
 - **Provenance.** Every record carries `source` + `verified` (the date it was last checked against the
   authority). Unverified seed values are labelled and must not be relied on.
-- **Honest coverage.** `completeness` + `--stats` always disclose that the seed is a sample, not the
-  whole district. `human_review_required: true` on programmatic output.
+- **Honest coverage.** `completeness` is computed, never typed in: `complete` means no open school of the
+  district's own number was missing on the day in `authority.msid_provenance`. Programs are not covered.

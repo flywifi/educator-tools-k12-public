@@ -15,6 +15,7 @@
         "school_name": {"type": "string"},
         "school_display_name": {"type": "string"},
         "former_names": {"type": "array", "items": {"type": "string"}, "description": "earlier or unofficial names people still use; both lookups search them"},
+        "part_of": {"type": "string", "description": "the name people use for the whole, when Florida gives it several IDs ('Orange County Virtual School (OCVS)'); every lookup finds the entry by it"},
         "official_name": {"type": "string", "description": "FLDOE's name for this ID when it was last verified, kept when it differs from school_name; the re-check uses it to tell a rename from an everyday name"},
         "type": {"enum": ["traditional", "magnet", "charter", "choice", "career_technical", "exceptional", "virtual", "alternative", "combination", "other"]},
         "levels": {"type": "array", "items": {"enum": ["PK", "ES", "MS", "HS", "combo"]}},
@@ -57,7 +58,8 @@
         "snapshot": {"type": "string", "description": "school year, e.g. '2026-27'"},
         "generated": {"type": "string"},
         "authority": {"type": "object", "description": "where the canonical data lives (MSID + district magnet pages)"},
-        "completeness": {"enum": ["seed", "partial", "complete"], "description": "seed = representative sample to be populated from MSID; honest about coverage"},
+        "completeness": {"enum": ["seed", "partial", "complete"], "description": "set by tools/msid_lookup.py --reconcile: complete = every open school FLDOE lists under the district's number is here; partial = some are not, or could not be judged; seed = never checked. Says nothing about programs"},
+        "not_schools": {"type": "object", "additionalProperties": {"type": "string"}, "description": "open FLDOE IDs that are not schools yet, each with the reason a person set it aside; only for IDs FLDOE has not filled in"},
         "schools": {"type": "array", "items": {"$ref": "#/$defs/school"}}
       },
       "additionalProperties": true

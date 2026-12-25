@@ -298,7 +298,8 @@ def main(argv=None) -> int:
                         "--reconcile", "--district", DISTRICTS, "--confirm",
                         "--msid-file", str(src)])
         for line in out.splitlines():          # the summaries, every change, every school a person must look at
-            if line.startswith(("District ", "  CHANGED", "  STATUS", "  REVIEW", "  NO MATCH", "  BLOCKED")):
+            if line.startswith(("District ", "  CHANGED", "  STATUS", "  REVIEW", "  NO MATCH",
+                                "  MISSING", "  NOT COUNTED", "  SET ASIDE", "  NOT CHECKED", "  FACTS", "  BLOCKED")):
                 say("      " + line.strip())
         refused = rc != 0
         if rc not in (0, 2):
